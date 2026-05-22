@@ -4,6 +4,9 @@ project:
 website:
   title: "Datos Fiscalia"
   google-analytics: "G-P6YZKK0X3P"
+  repo-url: https://github.com/andres-chirinos/portales.mp.gob.bo
+  repo-actions: [edit, source, issue]
+  site-url: https://www.andreschirinos.com/portales.mp.gob.bo/
   navbar:
     left:
       - href: index.qmd
