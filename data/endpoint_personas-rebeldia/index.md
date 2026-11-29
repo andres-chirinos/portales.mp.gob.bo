@@ -1,115 +1,117 @@
 ---
-okf_version: "0.3"
+okf_version: '0.3'
 type: dcat:Dataset
 id: personas-rebeldia
 nature: tabular
-title: "Personas en Rebeldía (API) — Ministerio Público"
-description: "Registro público de personas declaradas en rebeldía extraído del endpoint JSON del Ministerio Público de Bolivia, con clave primaria subrogada row_hash y diccionario semántico OKF/SKOS."
-license: "CC0-1.0"
+title: Personas en Rebeldía (API) — Ministerio Público
+description: Registro público de personas declaradas en rebeldía extraído del endpoint
+  JSON del Ministerio Público de Bolivia, con clave primaria subrogada row_hash y
+  diccionario semántico OKF/SKOS.
+license: CC0-1.0
 status: active
 tags:
-  - justicia
-  - personas-rebeldia
-  - bolivia
-  - ministerio-publico
-  - datos-abiertos
+- justicia
+- personas-rebeldia
+- bolivia
+- ministerio-publico
+- datos-abiertos
 dimensions:
-  - fechaInicio
-  - edadHastaInicioProceso
-  - activo
+- fechaInicio
+- edadHastaInicioProceso
+- activo
 skos:
-  - "http://www.w3.org/ns/dcat#Dataset"
-  - "https://schema.org/Dataset"
-  - "https://schema.org/Person"
+- http://www.w3.org/ns/dcat#Dataset
+- https://schema.org/Dataset
+- https://schema.org/Person
 spatial:
   country: BO
   granularity: country
 temporal:
-  start: "1988-07-19T04:00:00Z"
+  start: '1988-07-19T04:00:00Z'
   frequency: daily
-  timezone: "America/La_Paz"
+  timezone: America/La_Paz
 generated:
-  by: "process:extract_mp_endpoints"
-  at: "2026-11-28T18:53:00Z"
+  by: process:extract_mp_endpoints
+  at: '2026-11-29T05:08:35Z'
 freshness:
   cadence: P1D
 sources:
-  - id: mp-personas-rebeldia-api
-    resource: "https://justicialibre-gw.mp.gob.bo/v1/portal-web/personas-rebeldia"
-    title: "API Portal Web Ministerio Público — Personas en Rebeldía"
+- id: mp-personas-rebeldia-api
+  resource: https://justicialibre-gw.mp.gob.bo/v1/portal-web/personas-rebeldia
+  title: API Portal Web Ministerio Público — Personas en Rebeldía
 contracts:
-  - type: datapackage
-    path: "./datapackage.yaml"
+- type: datapackage
+  path: ./datapackage.yaml
 policy: allow_all
 semantic_fields:
-  - field_name: row_hash
-    concept_id: "endpoint_personas-rebeldia:concepts/row_hash.md"
-    rdf_type: "https://schema.org/identifier"
-    aggregation_behavior: count
-  - field_name: fechaInicio
-    concept_id: "endpoint_personas-rebeldia:concepts/fecha_inicio.md"
-    rdf_type: "https://schema.org/startDate"
-    aggregation_behavior: none
-  - field_name: archivoMsFileId
-    concept_id: "endpoint_personas-rebeldia:concepts/archivos_rebeldia.md"
-    rdf_type: "https://schema.org/DigitalDocument"
-    aggregation_behavior: none
-  - field_name: casoCud
-    concept_id: "endpoint_personas-rebeldia:concepts/caso_cud.md"
-    rdf_type: "https://schema.org/identifier"
-    aggregation_behavior: count
-  - field_name: personaNombres
-    concept_id: "endpoint_personas-rebeldia:concepts/identidad_persona.md"
-    rdf_type: "https://schema.org/givenName"
-    aggregation_behavior: none
-  - field_name: personaPrimerApellido
-    concept_id: "endpoint_personas-rebeldia:concepts/identidad_persona.md"
-    rdf_type: "https://schema.org/familyName"
-    aggregation_behavior: none
-  - field_name: personaSegundoApellido
-    concept_id: "endpoint_personas-rebeldia:concepts/identidad_persona.md"
-    rdf_type: "https://schema.org/familyName"
-    aggregation_behavior: none
-  - field_name: personaCi
-    concept_id: "endpoint_personas-rebeldia:concepts/documento_identidad.md"
-    rdf_type: "https://schema.org/identifier"
-    aggregation_behavior: none
-  - field_name: personaSegipFotoMsFileId
-    concept_id: "endpoint_personas-rebeldia:concepts/archivos_rebeldia.md"
-    rdf_type: "https://schema.org/image"
-    aggregation_behavior: none
-  - field_name: edadHastaInicioProceso
-    concept_id: "endpoint_personas-rebeldia:concepts/edad_inicio_proceso.md"
-    rdf_type: "https://schema.org/QuantitativeValue"
-    aggregation_behavior: avg
-  - field_name: activo
-    concept_id: "endpoint_personas-rebeldia:concepts/estado_activo.md"
-    rdf_type: "https://schema.org/Boolean"
-    aggregation_behavior: none
-    value_labels:
-      - raw_value: "true"
-        concept_id: "endpoint_personas-rebeldia:concepts/estado_activo_vigente.md"
-        pref_label: "Vigente en portal"
-        notation: "true"
-      - raw_value: "false"
-        concept_id: "endpoint_personas-rebeldia:concepts/estado_activo_retirado.md"
-        pref_label: "Retirado del portal"
-        notation: "false"
-  - field_name: primera_vez_visto
-    concept_id: "endpoint_personas-rebeldia:concepts/trazabilidad_temporal.md"
-    rdf_type: "http://www.w3.org/ns/prov#generatedAtTime"
-    aggregation_behavior: none
-  - field_name: ultima_vez_visto
-    concept_id: "endpoint_personas-rebeldia:concepts/trazabilidad_temporal.md"
-    rdf_type: "http://www.w3.org/ns/prov#generatedAtTime"
-    aggregation_behavior: none
+- field_name: row_hash
+  concept_id: endpoint_personas-rebeldia:concepts/row_hash.md
+  rdf_type: https://schema.org/identifier
+  aggregation_behavior: count
+- field_name: fechaInicio
+  concept_id: endpoint_personas-rebeldia:concepts/fecha_inicio.md
+  rdf_type: https://schema.org/startDate
+  aggregation_behavior: none
+- field_name: archivoMsFileId
+  concept_id: endpoint_personas-rebeldia:concepts/archivos_rebeldia.md
+  rdf_type: https://schema.org/DigitalDocument
+  aggregation_behavior: none
+- field_name: casoCud
+  concept_id: endpoint_personas-rebeldia:concepts/caso_cud.md
+  rdf_type: https://schema.org/identifier
+  aggregation_behavior: count
+- field_name: personaNombres
+  concept_id: endpoint_personas-rebeldia:concepts/identidad_persona.md
+  rdf_type: https://schema.org/givenName
+  aggregation_behavior: none
+- field_name: personaPrimerApellido
+  concept_id: endpoint_personas-rebeldia:concepts/identidad_persona.md
+  rdf_type: https://schema.org/familyName
+  aggregation_behavior: none
+- field_name: personaSegundoApellido
+  concept_id: endpoint_personas-rebeldia:concepts/identidad_persona.md
+  rdf_type: https://schema.org/familyName
+  aggregation_behavior: none
+- field_name: personaCi
+  concept_id: endpoint_personas-rebeldia:concepts/documento_identidad.md
+  rdf_type: https://schema.org/identifier
+  aggregation_behavior: none
+- field_name: personaSegipFotoMsFileId
+  concept_id: endpoint_personas-rebeldia:concepts/archivos_rebeldia.md
+  rdf_type: https://schema.org/image
+  aggregation_behavior: none
+- field_name: edadHastaInicioProceso
+  concept_id: endpoint_personas-rebeldia:concepts/edad_inicio_proceso.md
+  rdf_type: https://schema.org/QuantitativeValue
+  aggregation_behavior: avg
+- field_name: activo
+  concept_id: endpoint_personas-rebeldia:concepts/estado_activo.md
+  rdf_type: https://schema.org/Boolean
+  aggregation_behavior: none
+  value_labels:
+  - raw_value: 'true'
+    concept_id: endpoint_personas-rebeldia:concepts/estado_activo_vigente.md
+    pref_label: Vigente en portal
+    notation: 'true'
+  - raw_value: 'false'
+    concept_id: endpoint_personas-rebeldia:concepts/estado_activo_retirado.md
+    pref_label: Retirado del portal
+    notation: 'false'
+- field_name: primera_vez_visto
+  concept_id: endpoint_personas-rebeldia:concepts/trazabilidad_temporal.md
+  rdf_type: http://www.w3.org/ns/prov#generatedAtTime
+  aggregation_behavior: none
+- field_name: ultima_vez_visto
+  concept_id: endpoint_personas-rebeldia:concepts/trazabilidad_temporal.md
+  rdf_type: http://www.w3.org/ns/prov#generatedAtTime
+  aggregation_behavior: none
 lineage:
-  version: "1.0.0"
-  updated_at: "2026-11-28T18:53:00Z"
+  version: 1.0.0
+  updated_at: '2026-11-29T05:08:35Z'
   transformations:
-    - step: extract_api
-      tool: "scripts/extract_mp_endpoints.py"
-      hash: "sha256:aabec5232afc67a4ee737881dff2b71d31719be081412e3d8796ce8da2a50ccc"
+  - step: extract_api
+    tool: scripts/extract_mp_endpoints.py
+    hash: sha256:aabec5232afc67a4ee737881dff2b71d31719be081412e3d8796ce8da2a50ccc
 ---
 
 # Personas en Rebeldía (API) — Ministerio Público
