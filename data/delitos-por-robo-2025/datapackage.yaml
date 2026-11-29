@@ -1,0 +1,294 @@
+profile: data-package
+name: delitos-por-robo-2025
+title: Delitos por Robo 2025
+description: Registros temporalizados y georreferenciados de delitos de robo y hurto
+  denunciados ante el Ministerio Público de Bolivia en la gestión 2025.
+version: 1.0.0
+license: CC0-1.0
+keywords:
+- robo
+- hurto
+- georreferenciacion
+- ministerio-publico
+- bolivia
+sources:
+- title: Portal Datos Abiertos Ministerio Público — Delitos por Robo 2025
+  path: https://portales.mp.gob.bo/datasets/delitos-por-robo-2025
+spatial:
+  country: BO
+  granularity: point
+temporal:
+  start: '2025-01-01T08:16:44Z'
+  end: '2025-12-31T23:17:14Z'
+  frequency: weekly
+  timezone: America/La_Paz
+quality:
+  status: curated
+  completeness: 0.8946
+  row_count: 29143
+resources:
+- name: delitos_por_robo_2025_csv
+  title: Delitos por Robo 2025 (CSV)
+  path: DELITOS_POR ROBO 2025_publico__1.csv
+  profile: tabular-data-resource
+  format: csv
+  mediatype: text/csv
+  encoding: utf-8
+  bytes: 6222311
+  bytes_count: 6222311
+  hash: sha256:7ee274a8a2ae795247f8e59b14df8345f5216a8f16e33f9f161be010b8094f81
+  hash_sha256: sha256:7ee274a8a2ae795247f8e59b14df8345f5216a8f16e33f9f161be010b8094f81
+  updated_at: '2026-11-28T18:05:00Z'
+  x-policy: allow_all
+  schema:
+    missingValues:
+    - ''
+    fields:
+    - name: hash
+      type: string
+      title: Hash del caso
+      description: Identificador alfanumérico anonimizado del caso (no necesariamente
+        único por desagregación de partes).
+      concept: concepts/identificador_caso.md
+      rdfType: https://schema.org/identifier
+      constraints:
+        required: true
+    - name: delito
+      type: string
+      title: Delito principal
+      description: Tipificación penal principal registrada en el caso.
+      concept: concepts/delito.md
+      rdfType: https://schema.org/category
+      valueLabels:
+        Robo, Art.331: Robo (Art. 331 CP)
+        Hurto, Art.326: Hurto (Art. 326 CP)
+        Robo agravado, Art.332: Robo agravado (Art. 332 CP)
+        Robo de minerales, Art. 331 Bis: Robo de minerales (Art. 331 Bis CP)
+        Hurto de uso, Art.328: Hurto de uso (Art. 328 CP)
+        Hurto de posesión, Art.329: Hurto de posesión (Art. 329 CP)
+        Hurto de Minerales, Art. 326 Bis: Hurto de minerales (Art. 326 Bis CP)
+        Robo agravado de minerales (332 bis): Robo agravado de minerales (Art. 332
+          Bis CP)
+        Hurto de cosa común, Art.327: Hurto de cosa común (Art. 327 CP)
+        Hurto o robo de armas,  Art.141 Sexter: Hurto o robo de armas (Art. 141 Sexter
+          CP)
+        Hurto o robo de armamento y munición de uso militar y policial, Art.141 septer: Hurto
+          o robo de armamento militar/policial (Art. 141 Septer CP)
+      value_mapping:
+        Robo, Art.331: concepts/delito_robo_art331.md
+        Hurto, Art.326: concepts/delito_hurto_art326.md
+        Robo agravado, Art.332: concepts/delito_robo_agravado_art332.md
+        Robo de minerales, Art. 331 Bis: concepts/delito_robo_minerales_art331bis.md
+        Hurto de uso, Art.328: concepts/delito_hurto_uso_art328.md
+        Hurto de posesión, Art.329: concepts/delito_hurto_posesion_art329.md
+        Hurto de Minerales, Art. 326 Bis: concepts/delito_hurto_minerales_art326bis.md
+        Robo agravado de minerales (332 bis): concepts/delito_robo_agravado_minerales_art332bis.md
+        Hurto de cosa común, Art.327: concepts/delito_hurto_cosa_comun_art327.md
+        Hurto o robo de armas,  Art.141 Sexter: concepts/delito_hurto_robo_armas_art141sexter.md
+        Hurto o robo de armamento y munición de uso militar y policial, Art.141 septer: concepts/delito_hurto_robo_armamento_art141septer.md
+      constraints:
+        required: true
+        enum:
+        - Robo, Art.331
+        - Hurto, Art.326
+        - Robo agravado, Art.332
+        - Robo de minerales, Art. 331 Bis
+        - Hurto de uso, Art.328
+        - Hurto de posesión, Art.329
+        - Hurto de Minerales, Art. 326 Bis
+        - Robo agravado de minerales (332 bis)
+        - Hurto de cosa común, Art.327
+        - Hurto o robo de armas,  Art.141 Sexter
+        - Hurto o robo de armamento y munición de uso militar y policial, Art.141
+          septer
+    - name: robo_modalidad
+      type: string
+      title: Modalidad de robo
+      description: Modus operandi del robo (actualmente poblado con marcador 'Proximamente'
+        en origen).
+      concept: concepts/robo_modalidad.md
+      rdfType: https://schema.org/category
+      constraints:
+        required: true
+    - name: bien_sustraido
+      type: string
+      title: Bien sustraído
+      description: Tipo de objeto o bien sustraído (actualmente poblado con marcador
+        'Proximamente' en origen).
+      concept: concepts/bien_sustraido.md
+      rdfType: https://schema.org/category
+      constraints:
+        required: true
+    - name: hecho_gestion
+      type: integer
+      title: Año del hecho
+      description: Año de ocurrencia del hecho (contiene valores atípicos históricos
+        o de digitación en origen).
+      concept: concepts/tiempo_hecho.md
+      rdfType: https://schema.org/Date
+      constraints:
+        required: true
+    - name: hecho_mes
+      type: integer
+      title: Mes del hecho
+      description: Mes calendario de ocurrencia del hecho (1 a 12).
+      concept: concepts/tiempo_hecho.md
+      rdfType: https://schema.org/Date
+      constraints:
+        required: true
+        minimum: 1
+        maximum: 12
+    - name: hecho_dia
+      type: integer
+      title: Día del hecho
+      description: Día del mes de ocurrencia del hecho (1 a 31).
+      concept: concepts/tiempo_hecho.md
+      rdfType: https://schema.org/Date
+      constraints:
+        required: true
+        minimum: 1
+        maximum: 31
+    - name: hecho_hora
+      type: integer
+      title: Hora del hecho
+      description: Hora del día de ocurrencia del hecho (0 a 23).
+      concept: concepts/tiempo_hecho.md
+      rdfType: https://schema.org/Date
+      constraints:
+        required: true
+        minimum: 0
+        maximum: 23
+    - name: hecho_departamento
+      type: string
+      title: Departamento del hecho
+      description: Departamento de Bolivia donde ocurrió el hecho.
+      concept: concepts/ubicacion_hecho.md
+      rdfType: https://schema.org/addressRegion
+      valueLabels:
+        SANTA CRUZ: Santa Cruz
+        LA PAZ: La Paz
+        COCHABAMBA: Cochabamba
+        TARIJA: Tarija
+        CHUQUISACA: Chuquisaca
+        POTOSI: Potosí
+        ORURO: Oruro
+        BENI: Beni
+        PANDO: Pando
+      value_mapping:
+        SANTA CRUZ: concepts/depto_santa_cruz.md
+        LA PAZ: concepts/depto_la_paz.md
+        COCHABAMBA: concepts/depto_cochabamba.md
+        TARIJA: concepts/depto_tarija.md
+        CHUQUISACA: concepts/depto_chuquisaca.md
+        POTOSI: concepts/depto_potosi.md
+        ORURO: concepts/depto_oruro.md
+        BENI: concepts/depto_beni.md
+        PANDO: concepts/depto_pando.md
+      constraints:
+        required: true
+        enum:
+        - SANTA CRUZ
+        - LA PAZ
+        - COCHABAMBA
+        - TARIJA
+        - CHUQUISACA
+        - POTOSI
+        - ORURO
+        - BENI
+        - PANDO
+    - name: hecho_municipio
+      type: string
+      title: Municipio del hecho
+      description: Municipio donde ocurrió el hecho.
+      concept: concepts/ubicacion_hecho.md
+      rdfType: https://schema.org/addressLocality
+      constraints:
+        required: true
+    - name: hecho_direccion
+      type: string
+      title: Dirección del hecho
+      description: Dirección o referencia textual del lugar donde ocurrió el hecho.
+      concept: concepts/ubicacion_hecho.md
+      rdfType: https://schema.org/streetAddress
+      constraints:
+        required: false
+    - name: hecho_latitud
+      type: number
+      title: Latitud del hecho
+      description: Coordenada geográfica (latitud decimal) registrada para el lugar
+        del hecho.
+      concept: concepts/coordenadas_hecho.md
+      rdfType: https://schema.org/latitude
+      constraints:
+        required: false
+    - name: hecho_longitud
+      type: number
+      title: Longitud del hecho
+      description: Coordenada geográfica (longitud decimal) registrada para el lugar
+        del hecho.
+      concept: concepts/coordenadas_hecho.md
+      rdfType: https://schema.org/longitude
+      constraints:
+        required: false
+    - name: denuncia_fecha_hora
+      type: datetime
+      format: '%d-%m-%Y %H:%M:%S'
+      title: Fecha y hora de la denuncia
+      description: Fecha y hora de registro formal de la denuncia en formato DD-MM-YYYY
+        HH:MM:SS.
+      concept: concepts/fecha_denuncia.md
+      rdfType: https://schema.org/DateTime
+      constraints:
+        required: true
+    - name: victima_sexo
+      type: string
+      title: Sexo de la víctima
+      description: Sexo registrado de la víctima (F o M).
+      concept: concepts/victima_demografia.md
+      rdfType: https://schema.org/gender
+      valueLabels:
+        F: Femenino
+        M: Masculino
+      value_mapping:
+        F: concepts/sexo_femenino.md
+        M: concepts/sexo_masculino.md
+      constraints:
+        required: false
+        enum:
+        - F
+        - M
+    - name: victima_edad
+      type: integer
+      title: Edad de la víctima
+      description: Edad registrada de la víctima (puede incluir valores negativos
+        o atípicos en origen).
+      concept: concepts/victima_demografia.md
+      rdfType: https://schema.org/Number
+      constraints:
+        required: false
+    - name: denunciado_sexo
+      type: string
+      title: Sexo del denunciado
+      description: Sexo registrado de la persona denunciada (F o M).
+      concept: concepts/denunciado_demografia.md
+      rdfType: https://schema.org/gender
+      valueLabels:
+        F: Femenino
+        M: Masculino
+      value_mapping:
+        F: concepts/sexo_femenino.md
+        M: concepts/sexo_masculino.md
+      constraints:
+        required: false
+        enum:
+        - F
+        - M
+    - name: denunciado_edad
+      type: integer
+      title: Edad del denunciado
+      description: Edad registrada de la persona denunciada (puede incluir valores
+        negativos o atípicos en origen).
+      concept: concepts/denunciado_demografia.md
+      rdfType: https://schema.org/Number
+      constraints:
+        required: false

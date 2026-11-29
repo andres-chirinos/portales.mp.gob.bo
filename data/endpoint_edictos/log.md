@@ -1,0 +1,9 @@
+# Bitácora de Cambios — Edictos del Ministerio Público
+
+## 2026-11-28
+- Estandarización del paquete bajo Open Knowledge Format (OKF/ODKF v0.3) con manifiesto raíz `index.md` (`dcat:Dataset`), `datapackage.yaml` y `datapackage.json` sincronizados.
+- Adopción de particionado mensual CSV (`edictos_2026-03.csv`, recurso `edictos_2026_03_csv`) para evitar exceder el límite de 100 MiB por archivo en GitHub dado el volumen total de la API (`585,700+` edictos históricos).
+- Deduplicación de las 5 páginas repetidas del snapshot inicial (`59` registros únicos en `2026-03`) y creación del diccionario semántico en `concepts/` (14 conceptos de columna y 15 conceptos de valor SKOS para `caso_actividad`, `ubicacion_departamento` y `activo`).
+
+## 2026-03-27
+- Extracción inicial de referencia desde `https://justicialibre-gw.mp.gob.bo/v1/portal-web/edictos` (página 1 de referencia, `59` edictos únicos entre IDs `608154` y `608212`).

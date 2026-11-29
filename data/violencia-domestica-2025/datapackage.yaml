@@ -1,0 +1,332 @@
+profile: data-package
+name: violencia-domestica-2025
+title: Violencia Doméstica 2025
+description: Registros temporalizados de denuncias por violencia familiar o doméstica
+  (Art. 272 Bis) publicados por el Ministerio Público de Bolivia en la gestión 2025.
+version: 1.0.0
+license: CC0-1.0
+keywords:
+- violencia-domestica
+- ley-348
+- justicia
+- ministerio-publico
+- bolivia
+sources:
+- title: Portal Datos Abiertos Ministerio Público — Violencia Doméstica 2025
+  path: https://portales.mp.gob.bo/datasets/violencia-domestica-2025
+spatial:
+  country: BO
+  granularity: municipality
+temporal:
+  start: '2025-01-01T00:48:20Z'
+  end: '2025-12-31T23:26:02Z'
+  frequency: weekly
+  timezone: America/La_Paz
+quality:
+  status: curated
+  completeness: 0.7547
+  row_count: 34536
+resources:
+- name: violencia_domestica_2025_csv
+  title: Violencia Doméstica 2025 (CSV)
+  path: VIOLENCIA_DOMESTICA 2025_publico__1.csv
+  profile: tabular-data-resource
+  format: csv
+  mediatype: text/csv
+  encoding: utf-8
+  bytes: 6020743
+  bytes_count: 6020743
+  hash: sha256:13c736904cc13089d954d1f93b2860e1950bf6884cedbed8ab16df8316c01a0e
+  hash_sha256: sha256:13c736904cc13089d954d1f93b2860e1950bf6884cedbed8ab16df8316c01a0e
+  updated_at: '2026-11-28T18:05:00Z'
+  x-policy: allow_all
+  schema:
+    missingValues:
+    - ''
+    fields:
+    - name: hash
+      type: string
+      title: Hash del caso
+      description: Identificador alfanumérico anonimizado del caso (no necesariamente
+        único por desagregación de partes).
+      concept: concepts/identificador_caso.md
+      rdfType: https://schema.org/identifier
+      constraints:
+        required: true
+    - name: delito
+      type: string
+      title: Delito principal
+      description: Tipificación penal principal registrada en el caso.
+      concept: concepts/delito.md
+      rdfType: https://schema.org/category
+      valueLabels:
+        Violencia Familiar o Doméstica, Art.272 Bis.: Violencia Familiar o Doméstica
+          (Art. 272 Bis CP)
+      value_mapping:
+        Violencia Familiar o Doméstica, Art.272 Bis.: concepts/delito_violencia_familiar_domestica.md
+      constraints:
+        required: true
+        enum:
+        - Violencia Familiar o Doméstica, Art.272 Bis.
+    - name: hecho_gestion
+      type: integer
+      title: Año del hecho
+      description: Año de ocurrencia del hecho (contiene valores atípicos históricos
+        o de digitación en origen).
+      concept: concepts/tiempo_hecho.md
+      rdfType: https://schema.org/Date
+      constraints:
+        required: false
+    - name: hecho_mes
+      type: integer
+      title: Mes del hecho
+      description: Mes calendario de ocurrencia del hecho (1 a 12).
+      concept: concepts/tiempo_hecho.md
+      rdfType: https://schema.org/Date
+      constraints:
+        required: false
+        minimum: 1
+        maximum: 12
+    - name: hecho_dia
+      type: integer
+      title: Día del hecho
+      description: Día del mes de ocurrencia del hecho (1 a 31).
+      concept: concepts/tiempo_hecho.md
+      rdfType: https://schema.org/Date
+      constraints:
+        required: false
+        minimum: 1
+        maximum: 31
+    - name: hecho_dia_semana
+      type: integer
+      title: Día de la semana del hecho
+      description: Día de la semana de ocurrencia del hecho (1 a 7).
+      concept: concepts/tiempo_hecho.md
+      rdfType: https://schema.org/Date
+      constraints:
+        required: false
+        minimum: 1
+        maximum: 7
+    - name: hecho_hora
+      type: integer
+      title: Hora del hecho
+      description: Hora del día de ocurrencia del hecho (0 a 23).
+      concept: concepts/tiempo_hecho.md
+      rdfType: https://schema.org/Date
+      constraints:
+        required: false
+        minimum: 0
+        maximum: 23
+    - name: hecho_departamento
+      type: string
+      title: Departamento del hecho
+      description: Departamento de Bolivia donde ocurrió el hecho.
+      concept: concepts/ubicacion_hecho.md
+      rdfType: https://schema.org/addressRegion
+      valueLabels:
+        SANTA CRUZ: Santa Cruz
+        LA PAZ: La Paz
+        COCHABAMBA: Cochabamba
+        TARIJA: Tarija
+        CHUQUISACA: Chuquisaca
+        POTOSI: Potosí
+        ORURO: Oruro
+        BENI: Beni
+        PANDO: Pando
+      value_mapping:
+        SANTA CRUZ: concepts/depto_santa_cruz.md
+        LA PAZ: concepts/depto_la_paz.md
+        COCHABAMBA: concepts/depto_cochabamba.md
+        TARIJA: concepts/depto_tarija.md
+        CHUQUISACA: concepts/depto_chuquisaca.md
+        POTOSI: concepts/depto_potosi.md
+        ORURO: concepts/depto_oruro.md
+        BENI: concepts/depto_beni.md
+        PANDO: concepts/depto_pando.md
+      constraints:
+        required: true
+        enum:
+        - SANTA CRUZ
+        - LA PAZ
+        - COCHABAMBA
+        - TARIJA
+        - CHUQUISACA
+        - POTOSI
+        - ORURO
+        - BENI
+        - PANDO
+    - name: hecho_municipio
+      type: string
+      title: Municipio del hecho
+      description: Municipio donde ocurrió el hecho.
+      concept: concepts/ubicacion_hecho.md
+      rdfType: https://schema.org/addressLocality
+      constraints:
+        required: true
+    - name: denuncia_fecha_hora
+      type: datetime
+      format: '%d-%m-%Y %H:%M:%S'
+      title: Fecha y hora de la denuncia
+      description: Fecha y hora de registro formal de la denuncia en formato DD-MM-YYYY
+        HH:MM:SS.
+      concept: concepts/fecha_denuncia.md
+      rdfType: https://schema.org/DateTime
+      constraints:
+        required: true
+    - name: agresor_sexo
+      type: string
+      title: Sexo del agresor
+      description: Sexo registrado de la persona agresora (F o M).
+      concept: concepts/agresor_demografia.md
+      rdfType: https://schema.org/gender
+      valueLabels:
+        F: Femenino
+        M: Masculino
+      value_mapping:
+        F: concepts/sexo_femenino.md
+        M: concepts/sexo_masculino.md
+      constraints:
+        required: false
+        enum:
+        - F
+        - M
+    - name: agresor_edad
+      type: integer
+      title: Edad del agresor
+      description: Edad registrada de la persona agresora (puede incluir valores negativos
+        o atípicos en origen).
+      concept: concepts/agresor_demografia.md
+      rdfType: https://schema.org/Number
+      constraints:
+        required: false
+    - name: agresor_nivel_educacion
+      type: string
+      title: Nivel de educación del agresor
+      description: Nivel de instrucción educativa de la persona agresora.
+      concept: concepts/nivel_educacion.md
+      rdfType: https://schema.org/educationalLevel
+      valueLabels:
+        Analfabeto: Sin instrucción / Analfabeto
+        Primaria: Educación Primaria
+        Secundaria: Educación Secundaria
+        Técnico: Formación Técnica
+        Licenciatura: Licenciatura Universitaria
+        Diplomado: Diplomado de Posgrado
+        Maestria: Maestría
+        Doctorado: Doctorado
+      value_mapping:
+        Analfabeto: concepts/educacion_analfabeto.md
+        Primaria: concepts/educacion_primaria.md
+        Secundaria: concepts/educacion_secundaria.md
+        Técnico: concepts/educacion_tecnico.md
+        Licenciatura: concepts/educacion_licenciatura.md
+        Diplomado: concepts/educacion_diplomado.md
+        Maestria: concepts/educacion_maestria.md
+        Doctorado: concepts/educacion_doctorado.md
+      constraints:
+        required: false
+        enum:
+        - Analfabeto
+        - Primaria
+        - Secundaria
+        - Técnico
+        - Licenciatura
+        - Diplomado
+        - Maestria
+        - Doctorado
+    - name: victima_sexo
+      type: string
+      title: Sexo de la víctima
+      description: Sexo registrado de la víctima (F o M).
+      concept: concepts/victima_demografia.md
+      rdfType: https://schema.org/gender
+      valueLabels:
+        F: Femenino
+        M: Masculino
+      value_mapping:
+        F: concepts/sexo_femenino.md
+        M: concepts/sexo_masculino.md
+      constraints:
+        required: false
+        enum:
+        - F
+        - M
+    - name: victima_edad
+      type: integer
+      title: Edad de la víctima
+      description: Edad registrada de la víctima (puede incluir valores negativos
+        o atípicos en origen).
+      concept: concepts/victima_demografia.md
+      rdfType: https://schema.org/Number
+      constraints:
+        required: false
+    - name: victima_discapacidad
+      type: string
+      title: Discapacidad de la víctima
+      description: Tipo de discapacidad registrada para la víctima.
+      concept: concepts/victima_discapacidad.md
+      rdfType: https://schema.org/category
+      valueLabels:
+        Visual: Discapacidad Visual
+        Intelectual: Discapacidad Intelectual
+        Mental o Psíquica: Discapacidad Mental o Psíquica
+        Auditiva: Discapacidad Auditiva
+        Física: Discapacidad Física
+      value_mapping:
+        Visual: concepts/discapacidad_visual.md
+        Intelectual: concepts/discapacidad_intelectual.md
+        Mental o Psíquica: concepts/discapacidad_mental_psiquica.md
+        Auditiva: concepts/discapacidad_auditiva.md
+        Física: concepts/discapacidad_fisica.md
+      constraints:
+        required: false
+        enum:
+        - Visual
+        - Intelectual
+        - Mental o Psíquica
+        - Auditiva
+        - Física
+    - name: victima_nivel_educacion
+      type: string
+      title: Nivel de educación de la víctima
+      description: Nivel de instrucción educativa de la víctima.
+      concept: concepts/nivel_educacion.md
+      rdfType: https://schema.org/educationalLevel
+      valueLabels:
+        Analfabeto: Sin instrucción / Analfabeto
+        Primaria: Educación Primaria
+        Secundaria: Educación Secundaria
+        Técnico: Formación Técnica
+        Licenciatura: Licenciatura Universitaria
+        Diplomado: Diplomado de Posgrado
+        Maestria: Maestría
+        Doctorado: Doctorado
+      value_mapping:
+        Analfabeto: concepts/educacion_analfabeto.md
+        Primaria: concepts/educacion_primaria.md
+        Secundaria: concepts/educacion_secundaria.md
+        Técnico: concepts/educacion_tecnico.md
+        Licenciatura: concepts/educacion_licenciatura.md
+        Diplomado: concepts/educacion_diplomado.md
+        Maestria: concepts/educacion_maestria.md
+        Doctorado: concepts/educacion_doctorado.md
+      constraints:
+        required: false
+        enum:
+        - Analfabeto
+        - Primaria
+        - Secundaria
+        - Técnico
+        - Licenciatura
+        - Diplomado
+        - Maestria
+        - Doctorado
+    - name: relato_victima
+      type: string
+      title: Relato de la víctima
+      description: Campo de relato de la víctima (100% nulo en el archivo público
+        por anonimización).
+      concept: concepts/relato_victima.md
+      rdfType: https://schema.org/description
+      constraints:
+        required: false

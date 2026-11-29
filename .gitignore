@@ -1,5 +1,16 @@
+.datamesh
+.datamesh/cache
 *_files*
 *.html
 /.quarto/
 **/*.quarto_ipynb
 _site/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/*/*_publico_*.json
+data/*/*_publico_*.xml
+data/endpoint_edictos/*_raw.json
+data/endpoint_personas-rebeldia/*_raw.json
+*.checkpoint.json

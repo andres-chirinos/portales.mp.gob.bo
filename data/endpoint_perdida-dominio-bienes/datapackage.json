@@ -1,15 +1,600 @@
 {
-  "profile": "tabular-data-package",
+  "profile": "data-package",
   "name": "perdida-dominio-bienes",
   "title": "Pérdida de Dominio de Bienes",
-  "description": "Dataset extraído del endpoint https://justicialibre-gw.mp.gob.bo/v1/portal-web/perdida-dominio-bienes",
+  "description": "Dataset extraído del endpoint https://justicialibre-gw.mp.gob.bo/v1/portal-web/perdida-dominio-bienes con esquema tabular Frictionless y anotaciones semánticas OKF/SKOS.",
+  "version": "1.0.0",
+  "license": "CC0-1.0",
+  "keywords": [
+    "perdida-dominio-bienes",
+    "ministerio-publico",
+    "bolivia",
+    "justicia"
+  ],
+  "sources": [
+    {
+      "title": "Portal Web Ministerio Público — Pérdida de Dominio de Bienes",
+      "path": "https://justicialibre-gw.mp.gob.bo/v1/portal-web/perdida-dominio-bienes"
+    }
+  ],
+  "spatial": {
+    "country": "BO",
+    "granularity": "municipality"
+  },
+  "temporal": {
+    "start": "2020-12-29T15:42:20Z",
+    "frequency": "daily",
+    "timezone": "America/La_Paz"
+  },
+  "quality": {
+    "status": "curated",
+    "completeness": 0.6508,
+    "row_count": 450
+  },
   "resources": [
     {
-      "path": "perdida-dominio-bienes.json",
-      "name": "perdida-dominio-bienes",
+      "name": "perdida_dominio_bienes_csv",
+      "title": "Pérdida de Dominio de Bienes (CSV)",
+      "path": "perdida-dominio-bienes.csv",
       "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 106549,
+      "bytes_count": 106549,
+      "hash": "sha256:500208462c1abbc4eb3ecf3ed081f01d8c54f240522b1352db8407d569cf301b",
+      "hash_sha256": "sha256:500208462c1abbc4eb3ecf3ed081f01d8c54f240522b1352db8407d569cf301b",
+      "updated_at": "2026-11-28T18:53:00Z",
+      "x-policy": "allow_all",
+      "schema": {
+        "missingValues": [
+          ""
+        ],
+        "primaryKey": "id",
+        "fields": [
+          {
+            "name": "id",
+            "type": "integer",
+            "title": "ID del bien",
+            "description": "Identificador numérico único del registro de bien en la API del Ministerio Público.",
+            "concept": "concepts/id_bien.md",
+            "rdfType": "https://schema.org/identifier",
+            "constraints": {
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "name": "estado",
+            "type": "boolean",
+            "title": "Estado en origen",
+            "description": "Indicador booleano del estado administrativo del bien en el sistema de origen.",
+            "concept": "concepts/estado_registro.md",
+            "rdfType": "https://schema.org/Boolean",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "nombre",
+            "type": "string",
+            "title": "Nombre del bien",
+            "description": "Denominación breve o descripción primaria del bien incautado.",
+            "concept": "concepts/nombre_bien.md",
+            "rdfType": "https://schema.org/name",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "observacion",
+            "type": "string",
+            "title": "Observación",
+            "description": "Notas administrativas o de custodia sobre el bien (nullable).",
+            "concept": "concepts/observacion_bien.md",
+            "rdfType": "https://schema.org/description",
+            "constraints": {
+              "required": false
+            }
+          },
+          {
+            "name": "publicado",
+            "type": "boolean",
+            "title": "Publicado en portal",
+            "description": "Indicador booleano de publicación del bien en el portal público.",
+            "concept": "concepts/estado_publicacion.md",
+            "rdfType": "https://schema.org/Boolean",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "municipioId",
+            "type": "integer",
+            "title": "ID del municipio",
+            "description": "Identificador numérico del municipio asociado al bien (nullable).",
+            "concept": "concepts/ubicacion_geografica.md",
+            "rdfType": "https://schema.org/Place",
+            "constraints": {
+              "required": false
+            }
+          },
+          {
+            "name": "creadoEn",
+            "type": "datetime",
+            "title": "Fecha de creación",
+            "description": "Marca temporal ISO 8601 UTC de creación del registro en origen.",
+            "concept": "concepts/fecha_creacion.md",
+            "rdfType": "https://schema.org/dateCreated",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "caso_cud",
+            "type": "string",
+            "title": "CUD del caso",
+            "description": "Código Único de Denuncia o expediente al que pertenece el bien.",
+            "concept": "concepts/caso_cud.md",
+            "rdfType": "https://schema.org/identifier",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "tipoBien_nombre",
+            "type": "string",
+            "title": "Tipo de bien",
+            "description": "Categoría del bien emitida por la API (CASA, AUTOMÓVILE, VAGONETA, etc.).",
+            "concept": "concepts/tipo_bien.md",
+            "rdfType": "https://schema.org/category",
+            "valueLabels": {
+              "CASA": "Casa / Vivienda",
+              "AUTOMÓVILE": "Automóvil",
+              "VAGONETA": "Vagoneta",
+              "CAMIONETA": "Camioneta",
+              "MOTOCICLETA": "Motocicleta",
+              "CAMION": "Camión",
+              "FINCAS": "Fincas / Predios rurales",
+              "TRACTO CAMION": "Tractocamión",
+              "AVIONETA": "Avioneta",
+              "LOTE": "Lote / Terreno urbano",
+              "DÓLARES": "Dólares estadounidenses",
+              "BOLIVIANOS": "Bolivianos (moneda nacional)"
+            },
+            "value_mapping": {
+              "CASA": "concepts/tipo_bien_casa.md",
+              "AUTOMÓVILE": "concepts/tipo_bien_automovil.md",
+              "VAGONETA": "concepts/tipo_bien_vagoneta.md",
+              "CAMIONETA": "concepts/tipo_bien_camioneta.md",
+              "MOTOCICLETA": "concepts/tipo_bien_motocicleta.md",
+              "CAMION": "concepts/tipo_bien_camion.md",
+              "FINCAS": "concepts/tipo_bien_fincas.md",
+              "TRACTO CAMION": "concepts/tipo_bien_tracto_camion.md",
+              "AVIONETA": "concepts/tipo_bien_avioneta.md",
+              "LOTE": "concepts/tipo_bien_lote.md",
+              "DÓLARES": "concepts/tipo_bien_dolares.md",
+              "BOLIVIANOS": "concepts/tipo_bien_bolivianos.md"
+            },
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "caracteristicasBienes",
+            "type": "string",
+            "title": "Características del bien (JSON)",
+            "description": "Arreglo JSON serializado como texto con características técnicas del bien.",
+            "concept": "concepts/caracteristicas_bienes.md",
+            "rdfType": "https://schema.org/additionalProperty",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "archivos",
+            "type": "string",
+            "title": "Archivos adjuntos (JSON)",
+            "description": "Arreglo JSON serializado como texto con metadatos de archivos o fotografías adjuntas.",
+            "concept": "concepts/archivos_bien.md",
+            "rdfType": "https://schema.org/associatedMedia",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "ubicacion_id",
+            "type": "integer",
+            "title": "ID de ubicación",
+            "description": "Identificador interno del registro de ubicación geográfica (nullable).",
+            "concept": "concepts/ubicacion_geografica.md",
+            "rdfType": "https://schema.org/identifier",
+            "constraints": {
+              "required": false
+            }
+          },
+          {
+            "name": "ubicacion_pais",
+            "type": "string",
+            "title": "País",
+            "description": "País donde radica el bien (nullable).",
+            "concept": "concepts/ubicacion_geografica.md",
+            "rdfType": "https://schema.org/addressCountry",
+            "constraints": {
+              "required": false
+            }
+          },
+          {
+            "name": "ubicacion_departamento",
+            "type": "string",
+            "title": "Departamento",
+            "description": "Departamento de Bolivia donde radica el bien (nullable).",
+            "concept": "concepts/ubicacion_departamento.md",
+            "rdfType": "https://schema.org/addressRegion",
+            "valueLabels": {
+              "TARIJA": "Tarija",
+              "BENI": "Beni",
+              "COCHABAMBA": "Cochabamba",
+              "SANTA CRUZ": "Santa Cruz",
+              "POTOSÍ": "Potosí"
+            },
+            "value_mapping": {
+              "TARIJA": "concepts/depto_tarija.md",
+              "BENI": "concepts/depto_beni.md",
+              "COCHABAMBA": "concepts/depto_cochabamba.md",
+              "SANTA CRUZ": "concepts/depto_santa_cruz.md",
+              "POTOSÍ": "concepts/depto_potosi.md"
+            },
+            "constraints": {
+              "required": false
+            }
+          },
+          {
+            "name": "ubicacion_municipio",
+            "type": "string",
+            "title": "Municipio",
+            "description": "Municipio donde radica el bien (nullable).",
+            "concept": "concepts/ubicacion_geografica.md",
+            "rdfType": "https://schema.org/addressLocality",
+            "constraints": {
+              "required": false
+            }
+          },
+          {
+            "name": "ubicacion_codigoMunicipio",
+            "type": "string",
+            "title": "Código de municipio",
+            "description": "Código municipal geográfico de 6 dígitos (nullable).",
+            "concept": "concepts/ubicacion_geografica.md",
+            "rdfType": "https://schema.org/identifier",
+            "constraints": {
+              "required": false
+            }
+          },
+          {
+            "name": "activo",
+            "type": "boolean",
+            "title": "Vigencia en portal",
+            "description": "Indica si el registro estuvo presente en la extracción más reciente.",
+            "concept": "concepts/estado_activo.md",
+            "rdfType": "https://schema.org/Boolean",
+            "valueLabels": {
+              "true": "Vigente en portal",
+              "false": "Retirado del portal"
+            },
+            "value_mapping": {
+              "true": "concepts/estado_activo_vigente.md",
+              "false": "concepts/estado_activo_retirado.md"
+            },
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "primera_vez_visto",
+            "type": "datetime",
+            "title": "Primera vez visto",
+            "description": "Marca temporal ISO 8601 UTC de la primera observación del registro.",
+            "concept": "concepts/trazabilidad_temporal.md",
+            "rdfType": "http://www.w3.org/ns/prov#generatedAtTime",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "ultima_vez_visto",
+            "type": "datetime",
+            "title": "Última vez visto",
+            "description": "Marca temporal ISO 8601 UTC de la última observación activa del registro.",
+            "concept": "concepts/trazabilidad_temporal.md",
+            "rdfType": "http://www.w3.org/ns/prov#generatedAtTime",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "perdida_dominio_bienes_json",
+      "title": "Pérdida de Dominio de Bienes (JSON)",
+      "path": "perdida-dominio-bienes.json",
+      "type": "json",
+      "profile": "data-resource",
       "format": "json",
-      "mediatype": "application/json"
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 311905,
+      "bytes_count": 311905,
+      "hash": "sha256:70af1259a5015a9856d4c5d5ae21095291252e635c7b93cdf9483d03e8bbdb50",
+      "hash_sha256": "sha256:70af1259a5015a9856d4c5d5ae21095291252e635c7b93cdf9483d03e8bbdb50",
+      "updated_at": "2026-11-28T18:53:00Z",
+      "x-policy": "allow_all",
+      "schema": {
+        "primaryKey": "id",
+        "fields": [
+          {
+            "name": "id",
+            "type": "integer",
+            "title": "ID del bien",
+            "description": "Identificador numérico único del registro de bien en la API del Ministerio Público.",
+            "concept": "concepts/id_bien.md",
+            "rdfType": "https://schema.org/identifier",
+            "constraints": {
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "name": "estado",
+            "type": "boolean",
+            "title": "Estado en origen",
+            "description": "Indicador booleano del estado administrativo del bien en el sistema de origen.",
+            "concept": "concepts/estado_registro.md",
+            "rdfType": "https://schema.org/Boolean",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "nombre",
+            "type": "string",
+            "title": "Nombre del bien",
+            "description": "Denominación breve o descripción primaria del bien incautado.",
+            "concept": "concepts/nombre_bien.md",
+            "rdfType": "https://schema.org/name",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "observacion",
+            "type": "string",
+            "title": "Observación",
+            "description": "Notas administrativas o de custodia sobre el bien (nullable).",
+            "concept": "concepts/observacion_bien.md",
+            "rdfType": "https://schema.org/description",
+            "constraints": {
+              "required": false
+            }
+          },
+          {
+            "name": "publicado",
+            "type": "boolean",
+            "title": "Publicado en portal",
+            "description": "Indicador booleano de publicación del bien en el portal público.",
+            "concept": "concepts/estado_publicacion.md",
+            "rdfType": "https://schema.org/Boolean",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "municipioId",
+            "type": "integer",
+            "title": "ID del municipio",
+            "description": "Identificador numérico del municipio asociado al bien (nullable).",
+            "concept": "concepts/ubicacion_geografica.md",
+            "rdfType": "https://schema.org/Place",
+            "constraints": {
+              "required": false
+            }
+          },
+          {
+            "name": "creadoEn",
+            "type": "datetime",
+            "title": "Fecha de creación",
+            "description": "Marca temporal ISO 8601 UTC de creación del registro en origen.",
+            "concept": "concepts/fecha_creacion.md",
+            "rdfType": "https://schema.org/dateCreated",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "caso_cud",
+            "type": "string",
+            "title": "CUD del caso",
+            "description": "Código Único de Denuncia o expediente al que pertenece el bien.",
+            "concept": "concepts/caso_cud.md",
+            "rdfType": "https://schema.org/identifier",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "tipoBien_nombre",
+            "type": "string",
+            "title": "Tipo de bien",
+            "description": "Categoría del bien emitida por la API (CASA, AUTOMÓVILE, VAGONETA, etc.).",
+            "concept": "concepts/tipo_bien.md",
+            "rdfType": "https://schema.org/category",
+            "valueLabels": {
+              "CASA": "Casa / Vivienda",
+              "AUTOMÓVILE": "Automóvil",
+              "VAGONETA": "Vagoneta",
+              "CAMIONETA": "Camioneta",
+              "MOTOCICLETA": "Motocicleta",
+              "CAMION": "Camión",
+              "FINCAS": "Fincas / Predios rurales",
+              "TRACTO CAMION": "Tractocamión",
+              "AVIONETA": "Avioneta",
+              "LOTE": "Lote / Terreno urbano",
+              "DÓLARES": "Dólares estadounidenses",
+              "BOLIVIANOS": "Bolivianos (moneda nacional)"
+            },
+            "value_mapping": {
+              "CASA": "concepts/tipo_bien_casa.md",
+              "AUTOMÓVILE": "concepts/tipo_bien_automovil.md",
+              "VAGONETA": "concepts/tipo_bien_vagoneta.md",
+              "CAMIONETA": "concepts/tipo_bien_camioneta.md",
+              "MOTOCICLETA": "concepts/tipo_bien_motocicleta.md",
+              "CAMION": "concepts/tipo_bien_camion.md",
+              "FINCAS": "concepts/tipo_bien_fincas.md",
+              "TRACTO CAMION": "concepts/tipo_bien_tracto_camion.md",
+              "AVIONETA": "concepts/tipo_bien_avioneta.md",
+              "LOTE": "concepts/tipo_bien_lote.md",
+              "DÓLARES": "concepts/tipo_bien_dolares.md",
+              "BOLIVIANOS": "concepts/tipo_bien_bolivianos.md"
+            },
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "caracteristicasBienes",
+            "type": "array",
+            "title": "Características del bien",
+            "description": "Arreglo JSON nativo con características técnicas del bien.",
+            "concept": "concepts/caracteristicas_bienes.md",
+            "rdfType": "https://schema.org/additionalProperty",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "archivos",
+            "type": "array",
+            "title": "Archivos adjuntos",
+            "description": "Arreglo JSON nativo con metadatos de archivos o fotografías adjuntas.",
+            "concept": "concepts/archivos_bien.md",
+            "rdfType": "https://schema.org/associatedMedia",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "ubicacion_id",
+            "type": "integer",
+            "title": "ID de ubicación",
+            "description": "Identificador interno del registro de ubicación geográfica (nullable).",
+            "concept": "concepts/ubicacion_geografica.md",
+            "rdfType": "https://schema.org/identifier",
+            "constraints": {
+              "required": false
+            }
+          },
+          {
+            "name": "ubicacion_pais",
+            "type": "string",
+            "title": "País",
+            "description": "País donde radica el bien (nullable).",
+            "concept": "concepts/ubicacion_geografica.md",
+            "rdfType": "https://schema.org/addressCountry",
+            "constraints": {
+              "required": false
+            }
+          },
+          {
+            "name": "ubicacion_departamento",
+            "type": "string",
+            "title": "Departamento",
+            "description": "Departamento de Bolivia donde radica el bien (nullable).",
+            "concept": "concepts/ubicacion_departamento.md",
+            "rdfType": "https://schema.org/addressRegion",
+            "valueLabels": {
+              "TARIJA": "Tarija",
+              "BENI": "Beni",
+              "COCHABAMBA": "Cochabamba",
+              "SANTA CRUZ": "Santa Cruz",
+              "POTOSÍ": "Potosí"
+            },
+            "value_mapping": {
+              "TARIJA": "concepts/depto_tarija.md",
+              "BENI": "concepts/depto_beni.md",
+              "COCHABAMBA": "concepts/depto_cochabamba.md",
+              "SANTA CRUZ": "concepts/depto_santa_cruz.md",
+              "POTOSÍ": "concepts/depto_potosi.md"
+            },
+            "constraints": {
+              "required": false
+            }
+          },
+          {
+            "name": "ubicacion_municipio",
+            "type": "string",
+            "title": "Municipio",
+            "description": "Municipio donde radica el bien (nullable).",
+            "concept": "concepts/ubicacion_geografica.md",
+            "rdfType": "https://schema.org/addressLocality",
+            "constraints": {
+              "required": false
+            }
+          },
+          {
+            "name": "ubicacion_codigoMunicipio",
+            "type": "string",
+            "title": "Código de municipio",
+            "description": "Código municipal geográfico de 6 dígitos (nullable).",
+            "concept": "concepts/ubicacion_geografica.md",
+            "rdfType": "https://schema.org/identifier",
+            "constraints": {
+              "required": false
+            }
+          },
+          {
+            "name": "activo",
+            "type": "boolean",
+            "title": "Vigencia en portal",
+            "description": "Indica si el registro estuvo presente en la extracción más reciente.",
+            "concept": "concepts/estado_activo.md",
+            "rdfType": "https://schema.org/Boolean",
+            "valueLabels": {
+              "true": "Vigente en portal",
+              "false": "Retirado del portal"
+            },
+            "value_mapping": {
+              "true": "concepts/estado_activo_vigente.md",
+              "false": "concepts/estado_activo_retirado.md"
+            },
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "primera_vez_visto",
+            "type": "datetime",
+            "title": "Primera vez visto",
+            "description": "Marca temporal ISO 8601 UTC de la primera observación del registro.",
+            "concept": "concepts/trazabilidad_temporal.md",
+            "rdfType": "http://www.w3.org/ns/prov#generatedAtTime",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "ultima_vez_visto",
+            "type": "datetime",
+            "title": "Última vez visto",
+            "description": "Marca temporal ISO 8601 UTC de la última observación activa del registro.",
+            "concept": "concepts/trazabilidad_temporal.md",
+            "rdfType": "http://www.w3.org/ns/prov#generatedAtTime",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
     }
   ]
 }

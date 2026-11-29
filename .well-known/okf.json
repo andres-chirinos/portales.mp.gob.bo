@@ -1,0 +1,21 @@
+{
+  "schema_version": "0.3.0",
+  "@context": "urn:okf:ns:v0.3",
+  "catalog": {
+    "name": "portales_mp_gob_bo",
+    "title": "Portales Ministerio Público Bolivia",
+    "description": "Catálogo federado de datos abiertos extraídos de portales.mp.gob.bo en Open Knowledge Format (OKF/ODKF v0.3).",
+    "type": "okf",
+    "catalog_url": "https://www.andreschirinos.com/portales.mp.gob.bo/llms.txt",
+    "version": "1.0.0"
+  },
+  "auth": {
+    "type": "none",
+    "required": false
+  },
+  "capabilities": {
+    "sql_query": true,
+    "knowledge_graph": true,
+    "tabular_query": true
+  }
+}

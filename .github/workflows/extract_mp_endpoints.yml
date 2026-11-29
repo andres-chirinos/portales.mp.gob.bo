@@ -1,0 +1,89 @@
+name: Extract MP Portal Endpoints
+
+on:
+  schedule:
+    - cron: "0 11 * * *"
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Endpoint target to extract"
+        required: false
+        default: "all"
+        type: choice
+        options:
+          - all
+          - perdida-dominio-bienes
+          - personas-rebeldia
+          - edictos
+      max_pages:
+        description: "Optional max pages override for edictos (default 200)"
+        required: false
+        default: "200"
+        type: string
+      dry_run:
+        description: "Run extraction and validation without committing changes"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-data-commit
+  cancel-in-progress: false
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+
+      - name: Extract Perdida de Dominio de Bienes
+        if: ${{ inputs.target == 'all' || inputs.target == 'perdida-dominio-bienes' || github.event_name == 'schedule' }}
+        run: python scripts/extract_mp_endpoints.py --endpoint perdida-dominio-bienes --update-log
+
+      - name: Extract Personas en Rebeldia
+        if: ${{ inputs.target == 'all' || inputs.target == 'personas-rebeldia' || github.event_name == 'schedule' }}
+        run: python scripts/extract_mp_endpoints.py --endpoint personas-rebeldia --update-log
+
+      - name: Extract Edictos (incremental newest pages)
+        if: ${{ inputs.target == 'all' || inputs.target == 'edictos' || github.event_name == 'schedule' }}
+        run: |
+          MAX_PAGES="${{ inputs.max_pages || '200' }}"
+          python scripts/extract_mp_endpoints.py --endpoint edictos --max-pages "${MAX_PAGES}" --stop-after-seen-pages 3 --update-log
+
+      - name: Validate Frictionless Data Packages
+        run: |
+          for pkg in \
+            data/endpoint_perdida-dominio-bienes/datapackage.yaml \
+            data/endpoint_personas-rebeldia/datapackage.yaml \
+            data/endpoint_edictos/datapackage.yaml; do
+            if [ -f "${pkg}" ]; then
+              frictionless validate "${pkg}"
+            fi
+          done
+
+      - name: Commit and push updated datasets
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          if git diff --quiet -- data/ && [ -z "$(git ls-files --others --exclude-standard -- data/)" ]; then
+            echo "No changes in data/."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git commit -m "chore(data): update mp endpoints [skip ci]"
+          git pull --rebase
+          git push

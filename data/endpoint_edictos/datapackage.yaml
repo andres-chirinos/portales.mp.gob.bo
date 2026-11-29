@@ -1,0 +1,234 @@
+profile: data-package
+name: edictos
+title: Edictos
+description: Dataset extraído del endpoint https://justicialibre-gw.mp.gob.bo/v1/portal-web/edictos, particionado mensualmente en CSV con esquema Frictionless y anotaciones semánticas OKF/SKOS.
+version: "1.0.0"
+license: CC0-1.0
+keywords:
+  - edictos
+  - ministerio-publico
+  - bolivia
+  - justicia
+sources:
+  - title: Portal Web Ministerio Público — Edictos
+    path: https://justicialibre-gw.mp.gob.bo/v1/portal-web/edictos
+spatial:
+  country: BO
+  granularity: municipality
+temporal:
+  start: "2026-03-27T17:40:45Z"
+  frequency: daily
+  timezone: America/La_Paz
+quality:
+  status: curated
+  completeness: 0.9991
+  row_count: 59
+resources:
+  - name: edictos_2026_03_csv
+    title: Edictos 2026-03 (CSV)
+    path: edictos_2026-03.csv
+    profile: tabular-data-resource
+    format: csv
+    mediatype: text/csv
+    encoding: utf-8
+    bytes: 20226
+    bytes_count: 20226
+    hash: sha256:d01cad55883871d93739572a1f8ec29c34276766550a738b8fbf4df7b58c3892
+    hash_sha256: sha256:d01cad55883871d93739572a1f8ec29c34276766550a738b8fbf4df7b58c3892
+    updated_at: "2026-11-28T18:53:00Z"
+    x-policy: allow_all
+    schema:
+      missingValues:
+        - ""
+      primaryKey: id
+      fields:
+        - name: id
+          type: integer
+          title: ID del edicto
+          description: Identificador numérico único del edicto en la API del Ministerio Público.
+          concept: concepts/id_edicto.md
+          rdfType: https://schema.org/identifier
+          constraints:
+            required: true
+            unique: true
+        - name: creadoEn
+          type: datetime
+          title: Fecha de creación
+          description: Marca temporal ISO 8601 UTC de creación del edicto.
+          concept: concepts/fecha_creacion.md
+          rdfType: https://schema.org/dateCreated
+          constraints:
+            required: true
+        - name: sujeto_nombreCompleto
+          type: string
+          title: Sujeto del edicto
+          description: Nombre completo de la persona notificada por edicto (nullable).
+          concept: concepts/sujeto_edicto.md
+          rdfType: https://schema.org/Person
+          constraints:
+            required: false
+        - name: solicitante_nombreCompleto
+          type: string
+          title: Solicitante
+          description: Nombre completo del fiscal o funcionario solicitante del edicto.
+          concept: concepts/actores_procesales.md
+          rdfType: https://schema.org/Person
+          constraints:
+            required: true
+        - name: notificador_nombreCompleto
+          type: string
+          title: Notificador
+          description: Nombre completo del notificador oficial asignado.
+          concept: concepts/actores_procesales.md
+          rdfType: https://schema.org/Person
+          constraints:
+            required: true
+        - name: caso_cud
+          type: string
+          title: CUD del caso
+          description: Código Único de Denuncia del expediente penal.
+          concept: concepts/caso_cud.md
+          rdfType: https://schema.org/identifier
+          constraints:
+            required: true
+        - name: caso_actividad
+          type: string
+          title: Actividad procesal
+          description: Categoría de actuación procesal notificada por edicto.
+          concept: concepts/caso_actividad.md
+          rdfType: https://schema.org/category
+          valueLabels:
+            Resolución Fiscal Rechazo 304 inc 3: Rechazo fiscal (Art. 304 inc. 3 CPP)
+            Citación: Citación procesal
+            Resolución Fiscal Rechazo 304 inc 4: Rechazo fiscal (Art. 304 inc. 4 CPP)
+            Objeción a Rechazo: Objeción a resolución de rechazo
+            Resolución de Sobreseimiento: Resolución de sobreseimiento
+            Resolución Fiscal Rechazo 304 inc 2: Rechazo fiscal (Art. 304 inc. 2 CPP)
+            Notificación por Edicto: Notificación genérica por edicto
+          value_mapping:
+            Resolución Fiscal Rechazo 304 inc 3: concepts/actividad_rechazo_304_3.md
+            Citación: concepts/actividad_citacion.md
+            Resolución Fiscal Rechazo 304 inc 4: concepts/actividad_rechazo_304_4.md
+            Objeción a Rechazo: concepts/actividad_objecion_rechazo.md
+            Resolución de Sobreseimiento: concepts/actividad_sobreseimiento.md
+            Resolución Fiscal Rechazo 304 inc 2: concepts/actividad_rechazo_304_2.md
+            Notificación por Edicto: concepts/actividad_notificacion_edicto.md
+          constraints:
+            required: true
+        - name: caso_descripcion
+          type: string
+          title: Descripción del caso
+          description: Texto libre con el resumen o referencia de la actuación notificada.
+          concept: concepts/caso_descripcion.md
+          rdfType: https://schema.org/description
+          constraints:
+            required: true
+        - name: caso_archivoId
+          type: string
+          title: ID de archivo del edicto
+          description: Identificador hexadecimal de 24 caracteres del documento PDF asociado.
+          concept: concepts/caso_archivo_id.md
+          rdfType: https://schema.org/DigitalDocument
+          constraints:
+            required: true
+            pattern: "^[0-9a-fA-F]{24}$"
+        - name: caso_institucionId
+          type: integer
+          title: ID de institución
+          description: Código numérico de la institución emisora (1 = Ministerio Público).
+          concept: concepts/caso_institucion_id.md
+          rdfType: https://schema.org/identifier
+          constraints:
+            required: true
+        - name: ubicacion_id
+          type: integer
+          title: ID de ubicación
+          description: Identificador interno de la sede o asiento territorial.
+          concept: concepts/ubicacion_geografica.md
+          rdfType: https://schema.org/identifier
+          constraints:
+            required: true
+        - name: ubicacion_pais
+          type: string
+          title: País
+          description: País de emisión del edicto.
+          concept: concepts/ubicacion_geografica.md
+          rdfType: https://schema.org/addressCountry
+          constraints:
+            required: true
+        - name: ubicacion_departamento
+          type: string
+          title: Departamento
+          description: Departamento de Bolivia donde se emite el edicto.
+          concept: concepts/ubicacion_departamento.md
+          rdfType: https://schema.org/addressRegion
+          valueLabels:
+            CHUQUISACA: Chuquisaca
+            ORURO: Oruro
+            LA PAZ: La Paz
+            POTOSÍ: Potosí
+            COCHABAMBA: Cochabamba
+            SANTA CRUZ: Santa Cruz
+          value_mapping:
+            CHUQUISACA: concepts/depto_chuquisaca.md
+            ORURO: concepts/depto_oruro.md
+            LA PAZ: concepts/depto_la_paz.md
+            POTOSÍ: concepts/depto_potosi.md
+            COCHABAMBA: concepts/depto_cochabamba.md
+            SANTA CRUZ: concepts/depto_santa_cruz.md
+          constraints:
+            required: true
+        - name: ubicacion_municipio
+          type: string
+          title: Municipio
+          description: Municipio del asiento fiscal emisor.
+          concept: concepts/ubicacion_geografica.md
+          rdfType: https://schema.org/addressLocality
+          constraints:
+            required: true
+        - name: ubicacion_codigoMunicipio
+          type: string
+          title: Código de municipio
+          description: Código geográfico municipal de 6 dígitos.
+          concept: concepts/ubicacion_geografica.md
+          rdfType: https://schema.org/identifier
+          constraints:
+            required: true
+        - name: ubicacion_oficina
+          type: string
+          title: Oficina o asiento fiscal
+          description: Edificio o asiento fiscal donde se emite el edicto.
+          concept: concepts/ubicacion_oficina.md
+          rdfType: https://schema.org/GovernmentOrganization
+          constraints:
+            required: true
+        - name: activo
+          type: boolean
+          title: Vigencia en portal
+          description: Indica si el registro estuvo presente en la extracción más reciente.
+          concept: concepts/estado_activo.md
+          rdfType: https://schema.org/Boolean
+          valueLabels:
+            "true": Vigente en portal
+            "false": Retirado del portal
+          value_mapping:
+            "true": concepts/estado_activo_vigente.md
+            "false": concepts/estado_activo_retirado.md
+          constraints:
+            required: true
+        - name: primera_vez_visto
+          type: datetime
+          title: Primera vez visto
+          description: Marca temporal ISO 8601 UTC de la primera observación del registro.
+          concept: concepts/trazabilidad_temporal.md
+          rdfType: http://www.w3.org/ns/prov#generatedAtTime
+          constraints:
+            required: true
+        - name: ultima_vez_visto
+          type: datetime
+          title: Última vez visto
+          description: Marca temporal ISO 8601 UTC de la última observación activa del registro.
+          concept: concepts/trazabilidad_temporal.md
+          rdfType: http://www.w3.org/ns/prov#generatedAtTime
+          constraints:
+            required: true

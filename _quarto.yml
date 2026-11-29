@@ -1,5 +1,15 @@
 project:
   type: website
+  render:
+    - "*.qmd"
+    - "data/**/*.qmd"
+    - "!data/**/index.md"
+    - "!data/**/log.md"
+    - "!data/**/concepts/*.md"
+  resources:
+    - "llms.txt"
+    - ".well-known/okf.json"
+    - "data/**"
 
 website:
   title: "Datos Fiscalia"
