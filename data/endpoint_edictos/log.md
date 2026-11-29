@@ -1,5 +1,9 @@
 # Bitácora de Cambios — Edictos del Ministerio Público
 
+## 2026-11-29
+
+- Actualización automática: 1059 registros totales (1059 activos), +1000 nuevos, 0 reactivados, 0 retirados (`activo=false`).
+
 ## 2026-11-28
 - Estandarización del paquete bajo Open Knowledge Format (OKF/ODKF v0.3) con manifiesto raíz `index.md` (`dcat:Dataset`), `datapackage.yaml` y `datapackage.json` sincronizados.
 - Adopción de particionado mensual CSV (`edictos_2026-03.csv`, recurso `edictos_2026_03_csv`) para evitar exceder el límite de 100 MiB por archivo en GitHub dado el volumen total de la API (`585,700+` edictos históricos).

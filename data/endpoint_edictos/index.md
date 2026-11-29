@@ -1,201 +1,215 @@
 ---
-okf_version: "0.3"
+okf_version: '0.3'
 type: dcat:Dataset
 id: edictos
 nature: tabular
-title: "Edictos — Ministerio Público"
-description: "Registro público de notificaciones y citaciones por edicto del Ministerio Público de Bolivia, particionado mensualmente en CSV con diccionario semántico OKF/SKOS."
-license: "CC0-1.0"
+title: Edictos — Ministerio Público
+description: Registro público de notificaciones y citaciones por edicto del Ministerio
+  Público de Bolivia, particionado mensualmente en CSV con diccionario semántico OKF/SKOS.
+license: CC0-1.0
 status: active
 tags:
-  - justicia
-  - edictos
-  - notificaciones
-  - bolivia
-  - ministerio-publico
-  - datos-abiertos
+- justicia
+- edictos
+- notificaciones
+- bolivia
+- ministerio-publico
+- datos-abiertos
 dimensions:
-  - creadoEn
-  - caso_actividad
-  - ubicacion_departamento
-  - activo
+- creadoEn
+- caso_actividad
+- ubicacion_departamento
+- activo
 skos:
-  - "http://www.w3.org/ns/dcat#Dataset"
-  - "https://schema.org/Dataset"
-  - "https://schema.org/GovernmentService"
+- http://www.w3.org/ns/dcat#Dataset
+- https://schema.org/Dataset
+- https://schema.org/GovernmentService
 spatial:
   country: BO
   granularity: municipality
 temporal:
-  start: "2026-03-27T17:40:45Z"
+  start: '2026-03-27T17:40:45Z'
   frequency: daily
-  timezone: "America/La_Paz"
+  timezone: America/La_Paz
 generated:
-  by: "process:extract_mp_endpoints"
-  at: "2026-11-28T18:53:00Z"
+  by: process:extract_mp_endpoints
+  at: '2026-11-29T04:52:16Z'
 freshness:
   cadence: P1D
 sources:
-  - id: mp-edictos-api
-    resource: "https://justicialibre-gw.mp.gob.bo/v1/portal-web/edictos"
-    title: "API Portal Web Ministerio Público — Edictos"
+- id: mp-edictos-api
+  resource: https://justicialibre-gw.mp.gob.bo/v1/portal-web/edictos
+  title: API Portal Web Ministerio Público — Edictos
 contracts:
-  - type: datapackage
-    path: "./datapackage.yaml"
+- type: datapackage
+  path: ./datapackage.yaml
 policy: allow_all
 semantic_fields:
-  - field_name: id
-    concept_id: "endpoint_edictos:concepts/id_edicto.md"
-    rdf_type: "https://schema.org/identifier"
-    aggregation_behavior: count
-  - field_name: creadoEn
-    concept_id: "endpoint_edictos:concepts/fecha_creacion.md"
-    rdf_type: "https://schema.org/dateCreated"
-    aggregation_behavior: none
-  - field_name: sujeto_nombreCompleto
-    concept_id: "endpoint_edictos:concepts/sujeto_edicto.md"
-    rdf_type: "https://schema.org/Person"
-    aggregation_behavior: none
-  - field_name: solicitante_nombreCompleto
-    concept_id: "endpoint_edictos:concepts/actores_procesales.md"
-    rdf_type: "https://schema.org/Person"
-    aggregation_behavior: none
-  - field_name: notificador_nombreCompleto
-    concept_id: "endpoint_edictos:concepts/actores_procesales.md"
-    rdf_type: "https://schema.org/Person"
-    aggregation_behavior: none
-  - field_name: caso_cud
-    concept_id: "endpoint_edictos:concepts/caso_cud.md"
-    rdf_type: "https://schema.org/identifier"
-    aggregation_behavior: count
-  - field_name: caso_actividad
-    concept_id: "endpoint_edictos:concepts/caso_actividad.md"
-    rdf_type: "https://schema.org/category"
-    aggregation_behavior: none
-    value_labels:
-      - raw_value: "Resolución Fiscal Rechazo 304 inc 3"
-        concept_id: "endpoint_edictos:concepts/actividad_rechazo_304_3.md"
-        pref_label: "Rechazo fiscal (Art. 304 inc. 3 CPP)"
-        notation: "Resolución Fiscal Rechazo 304 inc 3"
-      - raw_value: "Citación"
-        concept_id: "endpoint_edictos:concepts/actividad_citacion.md"
-        pref_label: "Citación procesal"
-        notation: "Citación"
-      - raw_value: "Resolución Fiscal Rechazo 304 inc 4"
-        concept_id: "endpoint_edictos:concepts/actividad_rechazo_304_4.md"
-        pref_label: "Rechazo fiscal (Art. 304 inc. 4 CPP)"
-        notation: "Resolución Fiscal Rechazo 304 inc 4"
-      - raw_value: "Objeción a Rechazo"
-        concept_id: "endpoint_edictos:concepts/actividad_objecion_rechazo.md"
-        pref_label: "Objeción a resolución de rechazo"
-        notation: "Objeción a Rechazo"
-      - raw_value: "Resolución de Sobreseimiento"
-        concept_id: "endpoint_edictos:concepts/actividad_sobreseimiento.md"
-        pref_label: "Resolución de sobreseimiento"
-        notation: "Resolución de Sobreseimiento"
-      - raw_value: "Resolución Fiscal Rechazo 304 inc 2"
-        concept_id: "endpoint_edictos:concepts/actividad_rechazo_304_2.md"
-        pref_label: "Rechazo fiscal (Art. 304 inc. 2 CPP)"
-        notation: "Resolución Fiscal Rechazo 304 inc 2"
-      - raw_value: "Notificación por Edicto"
-        concept_id: "endpoint_edictos:concepts/actividad_notificacion_edicto.md"
-        pref_label: "Notificación genérica por edicto"
-        notation: "Notificación por Edicto"
-  - field_name: caso_descripcion
-    concept_id: "endpoint_edictos:concepts/caso_descripcion.md"
-    rdf_type: "https://schema.org/description"
-    aggregation_behavior: none
-  - field_name: caso_archivoId
-    concept_id: "endpoint_edictos:concepts/caso_archivo_id.md"
-    rdf_type: "https://schema.org/DigitalDocument"
-    aggregation_behavior: none
-  - field_name: caso_institucionId
-    concept_id: "endpoint_edictos:concepts/caso_institucion_id.md"
-    rdf_type: "https://schema.org/identifier"
-    aggregation_behavior: none
-  - field_name: ubicacion_id
-    concept_id: "endpoint_edictos:concepts/ubicacion_geografica.md"
-    rdf_type: "https://schema.org/identifier"
-    aggregation_behavior: none
-  - field_name: ubicacion_pais
-    concept_id: "endpoint_edictos:concepts/ubicacion_geografica.md"
-    rdf_type: "https://schema.org/addressCountry"
-    aggregation_behavior: none
-  - field_name: ubicacion_departamento
-    concept_id: "endpoint_edictos:concepts/ubicacion_departamento.md"
-    rdf_type: "https://schema.org/addressRegion"
-    aggregation_behavior: none
-    value_labels:
-      - raw_value: "CHUQUISACA"
-        concept_id: "endpoint_edictos:concepts/depto_chuquisaca.md"
-        pref_label: "Chuquisaca"
-        alt_labels: ["CHUQUISACA", "Departamento de Chuquisaca"]
-        notation: "CHUQUISACA"
-      - raw_value: "ORURO"
-        concept_id: "endpoint_edictos:concepts/depto_oruro.md"
-        pref_label: "Oruro"
-        alt_labels: ["ORURO", "Departamento de Oruro"]
-        notation: "ORURO"
-      - raw_value: "LA PAZ"
-        concept_id: "endpoint_edictos:concepts/depto_la_paz.md"
-        pref_label: "La Paz"
-        alt_labels: ["LA PAZ", "Departamento de La Paz"]
-        notation: "LA PAZ"
-      - raw_value: "POTOSÍ"
-        concept_id: "endpoint_edictos:concepts/depto_potosi.md"
-        pref_label: "Potosí"
-        alt_labels: ["POTOSÍ", "POTOSI", "Departamento de Potosí"]
-        notation: "POTOSÍ"
-      - raw_value: "COCHABAMBA"
-        concept_id: "endpoint_edictos:concepts/depto_cochabamba.md"
-        pref_label: "Cochabamba"
-        alt_labels: ["COCHABAMBA", "Departamento de Cochabamba"]
-        notation: "COCHABAMBA"
-      - raw_value: "SANTA CRUZ"
-        concept_id: "endpoint_edictos:concepts/depto_santa_cruz.md"
-        pref_label: "Santa Cruz"
-        alt_labels: ["SANTA CRUZ", "Departamento de Santa Cruz"]
-        notation: "SANTA CRUZ"
-  - field_name: ubicacion_municipio
-    concept_id: "endpoint_edictos:concepts/ubicacion_geografica.md"
-    rdf_type: "https://schema.org/addressLocality"
-    aggregation_behavior: none
-  - field_name: ubicacion_codigoMunicipio
-    concept_id: "endpoint_edictos:concepts/ubicacion_geografica.md"
-    rdf_type: "https://schema.org/identifier"
-    aggregation_behavior: none
-  - field_name: ubicacion_oficina
-    concept_id: "endpoint_edictos:concepts/ubicacion_oficina.md"
-    rdf_type: "https://schema.org/GovernmentOrganization"
-    aggregation_behavior: none
-  - field_name: activo
-    concept_id: "endpoint_edictos:concepts/estado_activo.md"
-    rdf_type: "https://schema.org/Boolean"
-    aggregation_behavior: none
-    value_labels:
-      - raw_value: "true"
-        concept_id: "endpoint_edictos:concepts/estado_activo_vigente.md"
-        pref_label: "Vigente en portal"
-        notation: "true"
-      - raw_value: "false"
-        concept_id: "endpoint_edictos:concepts/estado_activo_retirado.md"
-        pref_label: "Retirado del portal"
-        notation: "false"
-  - field_name: primera_vez_visto
-    concept_id: "endpoint_edictos:concepts/trazabilidad_temporal.md"
-    rdf_type: "http://www.w3.org/ns/prov#generatedAtTime"
-    aggregation_behavior: none
-  - field_name: ultima_vez_visto
-    concept_id: "endpoint_edictos:concepts/trazabilidad_temporal.md"
-    rdf_type: "http://www.w3.org/ns/prov#generatedAtTime"
-    aggregation_behavior: none
+- field_name: id
+  concept_id: endpoint_edictos:concepts/id_edicto.md
+  rdf_type: https://schema.org/identifier
+  aggregation_behavior: count
+- field_name: creadoEn
+  concept_id: endpoint_edictos:concepts/fecha_creacion.md
+  rdf_type: https://schema.org/dateCreated
+  aggregation_behavior: none
+- field_name: sujeto_nombreCompleto
+  concept_id: endpoint_edictos:concepts/sujeto_edicto.md
+  rdf_type: https://schema.org/Person
+  aggregation_behavior: none
+- field_name: solicitante_nombreCompleto
+  concept_id: endpoint_edictos:concepts/actores_procesales.md
+  rdf_type: https://schema.org/Person
+  aggregation_behavior: none
+- field_name: notificador_nombreCompleto
+  concept_id: endpoint_edictos:concepts/actores_procesales.md
+  rdf_type: https://schema.org/Person
+  aggregation_behavior: none
+- field_name: caso_cud
+  concept_id: endpoint_edictos:concepts/caso_cud.md
+  rdf_type: https://schema.org/identifier
+  aggregation_behavior: count
+- field_name: caso_actividad
+  concept_id: endpoint_edictos:concepts/caso_actividad.md
+  rdf_type: https://schema.org/category
+  aggregation_behavior: none
+  value_labels:
+  - raw_value: Resolución Fiscal Rechazo 304 inc 3
+    concept_id: endpoint_edictos:concepts/actividad_rechazo_304_3.md
+    pref_label: Rechazo fiscal (Art. 304 inc. 3 CPP)
+    notation: Resolución Fiscal Rechazo 304 inc 3
+  - raw_value: Citación
+    concept_id: endpoint_edictos:concepts/actividad_citacion.md
+    pref_label: Citación procesal
+    notation: Citación
+  - raw_value: Resolución Fiscal Rechazo 304 inc 4
+    concept_id: endpoint_edictos:concepts/actividad_rechazo_304_4.md
+    pref_label: Rechazo fiscal (Art. 304 inc. 4 CPP)
+    notation: Resolución Fiscal Rechazo 304 inc 4
+  - raw_value: Objeción a Rechazo
+    concept_id: endpoint_edictos:concepts/actividad_objecion_rechazo.md
+    pref_label: Objeción a resolución de rechazo
+    notation: Objeción a Rechazo
+  - raw_value: Resolución de Sobreseimiento
+    concept_id: endpoint_edictos:concepts/actividad_sobreseimiento.md
+    pref_label: Resolución de sobreseimiento
+    notation: Resolución de Sobreseimiento
+  - raw_value: Resolución Fiscal Rechazo 304 inc 2
+    concept_id: endpoint_edictos:concepts/actividad_rechazo_304_2.md
+    pref_label: Rechazo fiscal (Art. 304 inc. 2 CPP)
+    notation: Resolución Fiscal Rechazo 304 inc 2
+  - raw_value: Notificación por Edicto
+    concept_id: endpoint_edictos:concepts/actividad_notificacion_edicto.md
+    pref_label: Notificación genérica por edicto
+    notation: Notificación por Edicto
+- field_name: caso_descripcion
+  concept_id: endpoint_edictos:concepts/caso_descripcion.md
+  rdf_type: https://schema.org/description
+  aggregation_behavior: none
+- field_name: caso_archivoId
+  concept_id: endpoint_edictos:concepts/caso_archivo_id.md
+  rdf_type: https://schema.org/DigitalDocument
+  aggregation_behavior: none
+- field_name: caso_institucionId
+  concept_id: endpoint_edictos:concepts/caso_institucion_id.md
+  rdf_type: https://schema.org/identifier
+  aggregation_behavior: none
+- field_name: ubicacion_id
+  concept_id: endpoint_edictos:concepts/ubicacion_geografica.md
+  rdf_type: https://schema.org/identifier
+  aggregation_behavior: none
+- field_name: ubicacion_pais
+  concept_id: endpoint_edictos:concepts/ubicacion_geografica.md
+  rdf_type: https://schema.org/addressCountry
+  aggregation_behavior: none
+- field_name: ubicacion_departamento
+  concept_id: endpoint_edictos:concepts/ubicacion_departamento.md
+  rdf_type: https://schema.org/addressRegion
+  aggregation_behavior: none
+  value_labels:
+  - raw_value: CHUQUISACA
+    concept_id: endpoint_edictos:concepts/depto_chuquisaca.md
+    pref_label: Chuquisaca
+    alt_labels:
+    - CHUQUISACA
+    - Departamento de Chuquisaca
+    notation: CHUQUISACA
+  - raw_value: ORURO
+    concept_id: endpoint_edictos:concepts/depto_oruro.md
+    pref_label: Oruro
+    alt_labels:
+    - ORURO
+    - Departamento de Oruro
+    notation: ORURO
+  - raw_value: LA PAZ
+    concept_id: endpoint_edictos:concepts/depto_la_paz.md
+    pref_label: La Paz
+    alt_labels:
+    - LA PAZ
+    - Departamento de La Paz
+    notation: LA PAZ
+  - raw_value: POTOSÍ
+    concept_id: endpoint_edictos:concepts/depto_potosi.md
+    pref_label: Potosí
+    alt_labels:
+    - POTOSÍ
+    - POTOSI
+    - Departamento de Potosí
+    notation: POTOSÍ
+  - raw_value: COCHABAMBA
+    concept_id: endpoint_edictos:concepts/depto_cochabamba.md
+    pref_label: Cochabamba
+    alt_labels:
+    - COCHABAMBA
+    - Departamento de Cochabamba
+    notation: COCHABAMBA
+  - raw_value: SANTA CRUZ
+    concept_id: endpoint_edictos:concepts/depto_santa_cruz.md
+    pref_label: Santa Cruz
+    alt_labels:
+    - SANTA CRUZ
+    - Departamento de Santa Cruz
+    notation: SANTA CRUZ
+- field_name: ubicacion_municipio
+  concept_id: endpoint_edictos:concepts/ubicacion_geografica.md
+  rdf_type: https://schema.org/addressLocality
+  aggregation_behavior: none
+- field_name: ubicacion_codigoMunicipio
+  concept_id: endpoint_edictos:concepts/ubicacion_geografica.md
+  rdf_type: https://schema.org/identifier
+  aggregation_behavior: none
+- field_name: ubicacion_oficina
+  concept_id: endpoint_edictos:concepts/ubicacion_oficina.md
+  rdf_type: https://schema.org/GovernmentOrganization
+  aggregation_behavior: none
+- field_name: activo
+  concept_id: endpoint_edictos:concepts/estado_activo.md
+  rdf_type: https://schema.org/Boolean
+  aggregation_behavior: none
+  value_labels:
+  - raw_value: 'true'
+    concept_id: endpoint_edictos:concepts/estado_activo_vigente.md
+    pref_label: Vigente en portal
+    notation: 'true'
+  - raw_value: 'false'
+    concept_id: endpoint_edictos:concepts/estado_activo_retirado.md
+    pref_label: Retirado del portal
+    notation: 'false'
+- field_name: primera_vez_visto
+  concept_id: endpoint_edictos:concepts/trazabilidad_temporal.md
+  rdf_type: http://www.w3.org/ns/prov#generatedAtTime
+  aggregation_behavior: none
+- field_name: ultima_vez_visto
+  concept_id: endpoint_edictos:concepts/trazabilidad_temporal.md
+  rdf_type: http://www.w3.org/ns/prov#generatedAtTime
+  aggregation_behavior: none
 lineage:
-  version: "1.0.0"
-  updated_at: "2026-11-28T18:53:00Z"
+  version: 1.0.0
+  updated_at: '2026-11-29T04:52:16Z'
   transformations:
-    - step: extract_api
-      tool: "scripts/extract_mp_endpoints.py"
-      hash: "sha256:aabec5232afc67a4ee737881dff2b71d31719be081412e3d8796ce8da2a50ccc"
+  - step: extract_api
+    tool: scripts/extract_mp_endpoints.py
+    hash: sha256:aabec5232afc67a4ee737881dff2b71d31719be081412e3d8796ce8da2a50ccc
 ---
 
 # Edictos — Ministerio Público

@@ -1,5 +1,9 @@
 # Bitácora de Cambios — Pérdida de Dominio de Bienes
 
+## 2026-11-29
+
+- Actualización automática: 814 registros totales (814 activos), +364 nuevos, 0 reactivados, 0 retirados (`activo=false`).
+
 ## 2026-11-28
 - Estandarización del paquete bajo Open Knowledge Format (OKF/ODKF v0.3) con manifiesto raíz `index.md` (`dcat:Dataset`), `datapackage.yaml` y `datapackage.json` sincronizados.
 - Creación del diccionario semántico en `concepts/` (14 conceptos de columna y 19 conceptos de valor SKOS para `tipoBien_nombre`, `ubicacion_departamento` y `activo`).

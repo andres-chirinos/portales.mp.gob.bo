@@ -31,7 +31,7 @@ temporal:
   timezone: America/La_Paz
 generated:
   by: process:extract_datasets
-  at: '2026-11-28T18:05:00Z'
+  at: '2026-11-29T04:53:43Z'
 freshness:
   cadence: P7D
 sources:
@@ -65,7 +65,7 @@ semantic_fields:
   aggregation_behavior: none
 lineage:
   version: 1.0.0
-  updated_at: '2026-11-28T18:05:00Z'
+  updated_at: '2026-11-29T04:53:43Z'
   transformations:
   - step: extract_datasets_portal
     tool: scripts/extract_datasets.py

@@ -29,7 +29,7 @@ Conjunto de tres campos de texto provenientes del subobjeto `persona` del endpoi
 | Columna | Origen en API | Nulabilidad | Notas de Calidad |
 | :--- | :--- | :--- | :--- |
 | `persona_nombres` | `persona.nombres` | No nulo | Texto en capitalización mixta (mayúsculas y minúsculas). |
-| `persona_primerApellido` | `persona.primerApellido` | No nulo | Texto en capitalización mixta. |
+| `persona_primerApellido` | `persona.primerApellido` | Nullable | Puede estar vacío o nulo en registros en vivo (8 de 573 filas); texto en capitalización mixta. |
 | `persona_segundoApellido` | `persona.segundoApellido` | Nullable | Puede estar vacío o nulo según registro civil; capitalización mixta. |
 
 [^mp-personas-desaparecidas-api]: API Portal Web Ministerio Público — Personas Desaparecidas.

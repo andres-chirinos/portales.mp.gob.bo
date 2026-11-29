@@ -24,8 +24,8 @@ Campo entero nullable (`persona.poblacionVulnerableId` en la respuesta JSON de l
 
 ## Estado de Documentación y Valores Observados
 
-- **Nulabilidad:** Altamente disperso (48 de 50 registros históricos en página 1 presentan valor `null`).
-- **Códigos numéricos observados:** `3` (en `id = 11`) y `4` (en `id = 67`).
+- **Nulabilidad:** Altamente disperso (528 de 573 registros presentan valor `null`).
+- **Códigos numéricos observados:** `3` (3 filas), `4` (28 filas), `6` (11 filas) y `7` (3 filas).
 - **Catálogo oficial pendiente:** Las etiquetas textuales correspondientes a cada identificador numérico en el portal del Ministerio Público no han sido verificadas contra el endpoint de catálogos en línea; por rigor documental, **no se asignan etiquetas inferidas** hasta confirmar el diccionario oficial desde un entorno con acceso de red al portal.
 
 [^mp-personas-desaparecidas-api]: API Portal Web Ministerio Público — Personas Desaparecidas.

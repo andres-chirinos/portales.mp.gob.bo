@@ -28,8 +28,8 @@
   },
   "quality": {
     "status": "curated",
-    "completeness": 0.9243,
-    "row_count": 50
+    "completeness": 0.9278,
+    "row_count": 573
   },
   "resources": [
     {
@@ -40,14 +40,16 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 10642,
-      "bytes_count": 10642,
-      "hash": "sha256:9b3d476af10b15fff975586e46f476cc9f70b59ca8c58527058bca1b3b260b1b",
+      "bytes": 116028,
+      "bytes_count": 116028,
+      "hash": "sha256:fe1208f4368ad940acdfc326eb6fbb2bda033f5cffd6c125dbfd09f63dee4ff7",
       "hash_sha256": "sha256:9b3d476af10b15fff975586e46f476cc9f70b59ca8c58527058bca1b3b260b1b",
-      "updated_at": "2026-11-28T17:35:15Z",
+      "updated_at": "2026-11-29T04:51:11Z",
       "x-policy": "allow_all",
       "schema": {
-        "missingValues": [""],
+        "missingValues": [
+          ""
+        ],
         "primaryKey": "id",
         "fields": [
           {
@@ -57,7 +59,10 @@
             "description": "Identificador numérico único del registro en la API del Ministerio Público.",
             "concept": "concepts/id_caso.md",
             "rdfType": "https://schema.org/identifier",
-            "constraints": { "required": true, "unique": true }
+            "constraints": {
+              "required": true,
+              "unique": true
+            }
           },
           {
             "name": "fechaDesaparecido",
@@ -66,7 +71,9 @@
             "description": "Fecha reportada de desaparición en formato ISO 8601 UTC.",
             "concept": "concepts/fecha_desaparecido.md",
             "rdfType": "https://schema.org/DateTime",
-            "constraints": { "required": true }
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "fotografiaMsFileId",
@@ -75,7 +82,10 @@
             "description": "Identificador hexadecimal de 24 caracteres de la fotografía principal del afiche.",
             "concept": "concepts/fotografia_ms_file_id.md",
             "rdfType": "https://schema.org/image",
-            "constraints": { "required": true, "pattern": "^[0-9a-fA-F]{24}$" }
+            "constraints": {
+              "required": true,
+              "pattern": "^[0-9a-fA-F]{24}$"
+            }
           },
           {
             "name": "nombrePersonaContacto",
@@ -84,7 +94,9 @@
             "description": "Nombre, unidad institucional o teléfono de contacto publicado en el portal.",
             "concept": "concepts/persona_contacto.md",
             "rdfType": "https://schema.org/ContactPoint",
-            "constraints": { "required": true }
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "persona_nombres",
@@ -93,16 +105,20 @@
             "description": "Nombres propios de la persona desaparecida.",
             "concept": "concepts/identidad_persona.md",
             "rdfType": "https://schema.org/givenName",
-            "constraints": { "required": true }
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "persona_primerApellido",
             "type": "string",
             "title": "Primer apellido",
-            "description": "Primer apellido de la persona desaparecida.",
+            "description": "Primer apellido de la persona desaparecida (nullable).",
             "concept": "concepts/identidad_persona.md",
             "rdfType": "https://schema.org/familyName",
-            "constraints": { "required": true }
+            "constraints": {
+              "required": false
+            }
           },
           {
             "name": "persona_segundoApellido",
@@ -111,7 +127,9 @@
             "description": "Segundo apellido de la persona desaparecida (nullable).",
             "concept": "concepts/identidad_persona.md",
             "rdfType": "https://schema.org/familyName",
-            "constraints": { "required": false }
+            "constraints": {
+              "required": false
+            }
           },
           {
             "name": "persona_sexo",
@@ -120,12 +138,21 @@
             "description": "Código de sexo registrado (F o M).",
             "concept": "concepts/persona_sexo.md",
             "rdfType": "https://schema.org/gender",
-            "valueLabels": { "F": "Femenino", "M": "Masculino" },
+            "valueLabels": {
+              "F": "Femenino",
+              "M": "Masculino"
+            },
             "value_mapping": {
               "F": "concepts/sexo_femenino.md",
               "M": "concepts/sexo_masculino.md"
             },
-            "constraints": { "required": true, "enum": ["F", "M"] }
+            "constraints": {
+              "required": true,
+              "enum": [
+                "F",
+                "M"
+              ]
+            }
           },
           {
             "name": "persona_poblacionVulnerableId",
@@ -134,7 +161,9 @@
             "description": "Identificador numérico opcional de población vulnerable (catálogo pendiente de verificación en vivo).",
             "concept": "concepts/poblacion_vulnerable.md",
             "rdfType": "https://schema.org/category",
-            "constraints": { "required": false }
+            "constraints": {
+              "required": false
+            }
           },
           {
             "name": "persona_fotoMsFileId",
@@ -143,7 +172,10 @@
             "description": "Identificador hexadecimal de 24 caracteres de la fotografía de persona (nullable).",
             "concept": "concepts/fotografia_ms_file_id.md",
             "rdfType": "https://schema.org/image",
-            "constraints": { "required": false, "pattern": "^[0-9a-fA-F]{24}$" }
+            "constraints": {
+              "required": false,
+              "pattern": "^[0-9a-fA-F]{24}$"
+            }
           },
           {
             "name": "persona_segipFotoMsFileId",
@@ -152,7 +184,10 @@
             "description": "Identificador hexadecimal de 24 caracteres de la fotografía de interoperabilidad SEGIP (nullable).",
             "concept": "concepts/fotografia_ms_file_id.md",
             "rdfType": "https://schema.org/image",
-            "constraints": { "required": false, "pattern": "^[0-9a-fA-F]{24}$" }
+            "constraints": {
+              "required": false,
+              "pattern": "^[0-9a-fA-F]{24}$"
+            }
           },
           {
             "name": "activo",
@@ -161,12 +196,17 @@
             "description": "Indica si el registro estuvo presente en la extracción más reciente.",
             "concept": "concepts/estado_activo.md",
             "rdfType": "https://schema.org/Boolean",
-            "valueLabels": { "true": "Vigente en portal", "false": "Retirado del portal" },
+            "valueLabels": {
+              "true": "Vigente en portal",
+              "false": "Retirado del portal"
+            },
             "value_mapping": {
               "true": "concepts/estado_activo_vigente.md",
               "false": "concepts/estado_activo_retirado.md"
             },
-            "constraints": { "required": true }
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "primera_vez_visto",
@@ -175,7 +215,9 @@
             "description": "Marca temporal ISO 8601 UTC de la primera observación del registro.",
             "concept": "concepts/trazabilidad_temporal.md",
             "rdfType": "http://www.w3.org/ns/prov#generatedAtTime",
-            "constraints": { "required": true }
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "ultima_vez_visto",
@@ -184,7 +226,9 @@
             "description": "Marca temporal ISO 8601 UTC de la última observación activa del registro.",
             "concept": "concepts/trazabilidad_temporal.md",
             "rdfType": "http://www.w3.org/ns/prov#generatedAtTime",
-            "constraints": { "required": true }
+            "constraints": {
+              "required": true
+            }
           }
         ]
       }
@@ -198,11 +242,11 @@
       "format": "json",
       "mediatype": "application/json",
       "encoding": "utf-8",
-      "bytes": 30540,
-      "bytes_count": 30540,
-      "hash": "sha256:182d2a2986be99aba707f529a46d14fea2e39d14c1725a523933d12be14bbaf3",
+      "bytes": 346603,
+      "bytes_count": 346603,
+      "hash": "sha256:b5698f92b11c862065a4c777ed0580d424fdc866974b9af4ce9b7dab1343cf05",
       "hash_sha256": "sha256:182d2a2986be99aba707f529a46d14fea2e39d14c1725a523933d12be14bbaf3",
-      "updated_at": "2026-11-28T17:35:15Z",
+      "updated_at": "2026-11-29T04:51:11Z",
       "x-policy": "allow_all",
       "schema": {
         "primaryKey": "id",
@@ -214,7 +258,10 @@
             "description": "Identificador numérico único del registro en la API del Ministerio Público.",
             "concept": "concepts/id_caso.md",
             "rdfType": "https://schema.org/identifier",
-            "constraints": { "required": true, "unique": true }
+            "constraints": {
+              "required": true,
+              "unique": true
+            }
           },
           {
             "name": "fechaDesaparecido",
@@ -223,7 +270,9 @@
             "description": "Fecha reportada de desaparición en formato ISO 8601 UTC.",
             "concept": "concepts/fecha_desaparecido.md",
             "rdfType": "https://schema.org/DateTime",
-            "constraints": { "required": true }
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "fotografiaMsFileId",
@@ -232,7 +281,10 @@
             "description": "Identificador hexadecimal de 24 caracteres de la fotografía principal del afiche.",
             "concept": "concepts/fotografia_ms_file_id.md",
             "rdfType": "https://schema.org/image",
-            "constraints": { "required": true, "pattern": "^[0-9a-fA-F]{24}$" }
+            "constraints": {
+              "required": true,
+              "pattern": "^[0-9a-fA-F]{24}$"
+            }
           },
           {
             "name": "nombrePersonaContacto",
@@ -241,7 +293,9 @@
             "description": "Nombre, unidad institucional o teléfono de contacto publicado en el portal.",
             "concept": "concepts/persona_contacto.md",
             "rdfType": "https://schema.org/ContactPoint",
-            "constraints": { "required": true }
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "persona_nombres",
@@ -250,16 +304,20 @@
             "description": "Nombres propios de la persona desaparecida.",
             "concept": "concepts/identidad_persona.md",
             "rdfType": "https://schema.org/givenName",
-            "constraints": { "required": true }
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "persona_primerApellido",
             "type": "string",
             "title": "Primer apellido",
-            "description": "Primer apellido de la persona desaparecida.",
+            "description": "Primer apellido de la persona desaparecida (nullable).",
             "concept": "concepts/identidad_persona.md",
             "rdfType": "https://schema.org/familyName",
-            "constraints": { "required": true }
+            "constraints": {
+              "required": false
+            }
           },
           {
             "name": "persona_segundoApellido",
@@ -268,7 +326,9 @@
             "description": "Segundo apellido de la persona desaparecida (nullable).",
             "concept": "concepts/identidad_persona.md",
             "rdfType": "https://schema.org/familyName",
-            "constraints": { "required": false }
+            "constraints": {
+              "required": false
+            }
           },
           {
             "name": "persona_sexo",
@@ -277,12 +337,21 @@
             "description": "Código de sexo registrado (F o M).",
             "concept": "concepts/persona_sexo.md",
             "rdfType": "https://schema.org/gender",
-            "valueLabels": { "F": "Femenino", "M": "Masculino" },
+            "valueLabels": {
+              "F": "Femenino",
+              "M": "Masculino"
+            },
             "value_mapping": {
               "F": "concepts/sexo_femenino.md",
               "M": "concepts/sexo_masculino.md"
             },
-            "constraints": { "required": true, "enum": ["F", "M"] }
+            "constraints": {
+              "required": true,
+              "enum": [
+                "F",
+                "M"
+              ]
+            }
           },
           {
             "name": "persona_poblacionVulnerableId",
@@ -291,7 +360,9 @@
             "description": "Identificador numérico opcional de población vulnerable (catálogo pendiente de verificación en vivo).",
             "concept": "concepts/poblacion_vulnerable.md",
             "rdfType": "https://schema.org/category",
-            "constraints": { "required": false }
+            "constraints": {
+              "required": false
+            }
           },
           {
             "name": "persona_fotoMsFileId",
@@ -300,7 +371,10 @@
             "description": "Identificador hexadecimal de 24 caracteres de la fotografía de persona (nullable).",
             "concept": "concepts/fotografia_ms_file_id.md",
             "rdfType": "https://schema.org/image",
-            "constraints": { "required": false, "pattern": "^[0-9a-fA-F]{24}$" }
+            "constraints": {
+              "required": false,
+              "pattern": "^[0-9a-fA-F]{24}$"
+            }
           },
           {
             "name": "persona_segipFotoMsFileId",
@@ -309,7 +383,10 @@
             "description": "Identificador hexadecimal de 24 caracteres de la fotografía de interoperabilidad SEGIP (nullable).",
             "concept": "concepts/fotografia_ms_file_id.md",
             "rdfType": "https://schema.org/image",
-            "constraints": { "required": false, "pattern": "^[0-9a-fA-F]{24}$" }
+            "constraints": {
+              "required": false,
+              "pattern": "^[0-9a-fA-F]{24}$"
+            }
           },
           {
             "name": "activo",
@@ -318,12 +395,17 @@
             "description": "Indica si el registro estuvo presente en la extracción más reciente.",
             "concept": "concepts/estado_activo.md",
             "rdfType": "https://schema.org/Boolean",
-            "valueLabels": { "true": "Vigente en portal", "false": "Retirado del portal" },
+            "valueLabels": {
+              "true": "Vigente en portal",
+              "false": "Retirado del portal"
+            },
             "value_mapping": {
               "true": "concepts/estado_activo_vigente.md",
               "false": "concepts/estado_activo_retirado.md"
             },
-            "constraints": { "required": true }
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "primera_vez_visto",
@@ -332,7 +414,9 @@
             "description": "Marca temporal ISO 8601 UTC de la primera observación del registro.",
             "concept": "concepts/trazabilidad_temporal.md",
             "rdfType": "http://www.w3.org/ns/prov#generatedAtTime",
-            "constraints": { "required": true }
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "ultima_vez_visto",
@@ -341,7 +425,9 @@
             "description": "Marca temporal ISO 8601 UTC de la última observación activa del registro.",
             "concept": "concepts/trazabilidad_temporal.md",
             "rdfType": "http://www.w3.org/ns/prov#generatedAtTime",
-            "constraints": { "required": true }
+            "constraints": {
+              "required": true
+            }
           }
         ]
       }
