@@ -1,0 +1,239 @@
+profile: data-package
+name: delitos-en-ambientes-digitales
+title: Delitos en Ambientes Digitales
+description: Registros temporalizados de denuncias por delitos cometidos contra niñas,
+  niños y adolescentes en ambientes digitales publicados por el Ministerio Público
+  de Bolivia.
+version: 1.0.0
+license: CC0-1.0
+keywords:
+- delitos-digitales
+- ciberdelitos
+- nna
+- ministerio-publico
+- bolivia
+- justicia
+sources:
+- title: Portal Datos Abiertos Ministerio Público — Delitos en Ambientes Digitales
+  path: https://portales.mp.gob.bo/datasets/delitos-en-ambientes-digitales
+spatial:
+  country: BO
+  granularity: municipality
+temporal:
+  start: '2025-09-09T13:16:14Z'
+  end: '2025-12-30T15:44:07Z'
+  frequency: weekly
+  timezone: America/La_Paz
+quality:
+  status: curated
+  completeness: 0.8418
+  row_count: 65
+resources:
+- name: delitos_ambientes_digitales_csv
+  title: Delitos en Ambientes Digitales (CSV)
+  path: DELITOS_EN AMBIENTES DIGITALES_publico__1.csv
+  profile: tabular-data-resource
+  format: csv
+  mediatype: text/csv
+  encoding: utf-8
+  bytes: 14885
+  bytes_count: 14885
+  hash: sha256:b8079811aaeda0d5c1aed4b412325f4fbcbec997a294d495ba5afd2ef8f13331
+  hash_sha256: sha256:b8079811aaeda0d5c1aed4b412325f4fbcbec997a294d495ba5afd2ef8f13331
+  updated_at: '2026-11-29T04:53:43Z'
+  x-policy: allow_all
+  schema:
+    missingValues:
+    - ''
+    fields:
+    - name: hash
+      type: string
+      title: Hash del caso
+      description: Identificador alfanumérico anonimizado del caso (no necesariamente
+        único por desagregación de partes).
+      concept: concepts/identificador_caso.md
+      rdfType: https://schema.org/identifier
+      constraints:
+        required: true
+    - name: delito
+      type: string
+      title: Delito principal
+      description: Tipificación penal principal registrada en el caso.
+      concept: concepts/delito.md
+      rdfType: https://schema.org/category
+      valueLabels:
+        Contacto con niñas, niños o adolescentes con fines sexuales a través de Tecnologías de la Información y Comunicación: Contacto
+          con NNA con fines sexuales vía TIC
+        Producción de material de abuso sexual de niña, niño o adolescente: Producción
+          de material de abuso sexual de NNA
+        Abuso sexual de niñas, niños o adolescentes por medios digitales: Abuso sexual
+          de NNA por medios digitales
+        Exposición a contenido sexual a niñas, niños o adolescentes: Exposición a
+          contenido sexual a NNA
+        Posesión o comercialización de material de abuso y explotación sexual de niña, niño o adolescente: Posesión
+          o comercialización de MASNNA
+      value_mapping:
+        Contacto con niñas, niños o adolescentes con fines sexuales a través de Tecnologías de la Información y Comunicación: concepts/delito_contacto_nna_tic.md
+        Producción de material de abuso sexual de niña, niño o adolescente: concepts/delito_produccion_masnna.md
+        Abuso sexual de niñas, niños o adolescentes por medios digitales: concepts/delito_abuso_sexual_digital_nna.md
+        Exposición a contenido sexual a niñas, niños o adolescentes: concepts/delito_exposicion_contenido_sexual_nna.md
+        Posesión o comercialización de material de abuso y explotación sexual de niña, niño o adolescente: concepts/delito_posesion_comercializacion_masnna.md
+      constraints:
+        required: true
+        enum:
+        - Contacto con niñas, niños o adolescentes con fines sexuales a través de
+          Tecnologías de la Información y Comunicación
+        - Producción de material de abuso sexual de niña, niño o adolescente
+        - Abuso sexual de niñas, niños o adolescentes por medios digitales
+        - Exposición a contenido sexual a niñas, niños o adolescentes
+        - Posesión o comercialización de material de abuso y explotación sexual de
+          niña, niño o adolescente
+    - name: hecho_gestion
+      type: integer
+      title: Año del hecho
+      description: Año de ocurrencia del hecho (contiene valores atípicos históricos
+        o de digitación en origen).
+      concept: concepts/tiempo_hecho.md
+      rdfType: https://schema.org/Date
+      constraints:
+        required: false
+    - name: hecho_mes
+      type: integer
+      title: Mes del hecho
+      description: Mes calendario de ocurrencia del hecho (1 a 12).
+      concept: concepts/tiempo_hecho.md
+      rdfType: https://schema.org/Date
+      constraints:
+        required: false
+        minimum: 1
+        maximum: 12
+    - name: hecho_dia
+      type: integer
+      title: Día del hecho
+      description: Día del mes de ocurrencia del hecho (1 a 31).
+      concept: concepts/tiempo_hecho.md
+      rdfType: https://schema.org/Date
+      constraints:
+        required: false
+        minimum: 1
+        maximum: 31
+    - name: hecho_hora
+      type: integer
+      title: Hora del hecho
+      description: Hora del día de ocurrencia del hecho (0 a 23).
+      concept: concepts/tiempo_hecho.md
+      rdfType: https://schema.org/Date
+      constraints:
+        required: false
+        minimum: 0
+        maximum: 23
+    - name: hecho_departamento
+      type: string
+      title: Departamento del hecho
+      description: Departamento de Bolivia donde ocurrió el hecho.
+      concept: concepts/ubicacion_hecho.md
+      rdfType: https://schema.org/addressRegion
+      valueLabels:
+        SANTA CRUZ: Santa Cruz
+        LA PAZ: La Paz
+        COCHABAMBA: Cochabamba
+        TARIJA: Tarija
+        CHUQUISACA: Chuquisaca
+        ORURO: Oruro
+        BENI: Beni
+      value_mapping:
+        SANTA CRUZ: concepts/depto_santa_cruz.md
+        LA PAZ: concepts/depto_la_paz.md
+        COCHABAMBA: concepts/depto_cochabamba.md
+        TARIJA: concepts/depto_tarija.md
+        CHUQUISACA: concepts/depto_chuquisaca.md
+        ORURO: concepts/depto_oruro.md
+        BENI: concepts/depto_beni.md
+      constraints:
+        required: true
+        enum:
+        - SANTA CRUZ
+        - LA PAZ
+        - COCHABAMBA
+        - TARIJA
+        - CHUQUISACA
+        - ORURO
+        - BENI
+    - name: hecho_municipio
+      type: string
+      title: Municipio del hecho
+      description: Municipio donde ocurrió el hecho.
+      concept: concepts/ubicacion_hecho.md
+      rdfType: https://schema.org/addressLocality
+      constraints:
+        required: true
+    - name: hecho_direccion
+      type: string
+      title: Dirección del hecho
+      description: Dirección o referencia textual del lugar donde ocurrió el hecho.
+      concept: concepts/ubicacion_hecho.md
+      rdfType: https://schema.org/streetAddress
+      constraints:
+        required: false
+    - name: denuncia_fecha_hora
+      type: datetime
+      format: '%d-%m-%Y %H:%M:%S'
+      title: Fecha y hora de la denuncia
+      description: Fecha y hora de registro formal de la denuncia en formato DD-MM-YYYY
+        HH:MM:SS.
+      concept: concepts/fecha_denuncia.md
+      rdfType: https://schema.org/DateTime
+      constraints:
+        required: true
+    - name: victima_sexo
+      type: string
+      title: Sexo de la víctima
+      description: Sexo registrado de la víctima (F o M).
+      concept: concepts/victima_demografia.md
+      rdfType: https://schema.org/gender
+      valueLabels:
+        F: Femenino
+        M: Masculino
+      value_mapping:
+        F: concepts/sexo_femenino.md
+        M: concepts/sexo_masculino.md
+      constraints:
+        required: false
+        enum:
+        - F
+        - M
+    - name: victima_edad
+      type: integer
+      title: Edad de la víctima
+      description: Edad registrada de la víctima (puede incluir valores negativos
+        o atípicos en origen).
+      concept: concepts/victima_demografia.md
+      rdfType: https://schema.org/Number
+      constraints:
+        required: false
+    - name: denunciado_sexo
+      type: string
+      title: Sexo del denunciado
+      description: Sexo registrado de la persona denunciada (F o M).
+      concept: concepts/denunciado_demografia.md
+      rdfType: https://schema.org/gender
+      valueLabels:
+        F: Femenino
+        M: Masculino
+      value_mapping:
+        F: concepts/sexo_femenino.md
+        M: concepts/sexo_masculino.md
+      constraints:
+        required: false
+        enum:
+        - F
+        - M
+    - name: denunciado_edad
+      type: integer
+      title: Edad del denunciado
+      description: Edad registrada de la persona denunciada (puede incluir valores
+        negativos o atípicos en origen).
+      concept: concepts/denunciado_demografia.md
+      rdfType: https://schema.org/Number
+      constraints:
+        required: false

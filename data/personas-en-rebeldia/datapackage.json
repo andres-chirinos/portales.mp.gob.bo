@@ -1,0 +1,116 @@
+{
+  "profile": "data-package",
+  "name": "personas-en-rebeldia",
+  "title": "Personas en Rebeldía (Portal Datasets)",
+  "description": "Listado público descargable de personas declaradas en rebeldía procesal publicado en la sección de Datasets del Ministerio Público de Bolivia.",
+  "version": "1.0.0",
+  "license": "CC0-1.0",
+  "keywords": [
+    "rebeldia",
+    "procesos-penales",
+    "justicia",
+    "ministerio-publico",
+    "bolivia"
+  ],
+  "sources": [
+    {
+      "title": "Portal Datos Abiertos Ministerio Público — Personas en Rebeldía (Portal Datasets)",
+      "path": "https://portales.mp.gob.bo/datasets/personas-en-rebeldia"
+    }
+  ],
+  "spatial": {
+    "country": "BO",
+    "granularity": "country"
+  },
+  "temporal": {
+    "start": "1988-07-19T00:00:00Z",
+    "end": "2029-03-17T00:00:00Z",
+    "frequency": "weekly",
+    "timezone": "America/La_Paz"
+  },
+  "quality": {
+    "status": "curated",
+    "completeness": 0.9984,
+    "row_count": 29838
+  },
+  "resources": [
+    {
+      "name": "personas_en_rebeldia_csv",
+      "title": "Personas en Rebeldía (Portal Datasets) (CSV)",
+      "path": "PERSONAS_EN REBELDIA_publico__1.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 2113478,
+      "bytes_count": 2113478,
+      "hash": "sha256:85251de3bb8ef47d46de5c3aced17193559a2f8d02ace1e39f3a6a0392d86081",
+      "hash_sha256": "sha256:85251de3bb8ef47d46de5c3aced17193559a2f8d02ace1e39f3a6a0392d86081",
+      "updated_at": "2026-11-29T04:53:43Z",
+      "x-policy": "allow_all",
+      "schema": {
+        "missingValues": [
+          ""
+        ],
+        "fields": [
+          {
+            "name": "fecha_inicio",
+            "type": "date",
+            "format": "%d/%m/%Y",
+            "title": "Fecha de inicio de rebeldía",
+            "description": "Fecha de declaratoria de rebeldía en formato D/M/YYYY sin ceros iniciales.",
+            "concept": "concepts/fecha_inicio_rebeldia.md",
+            "rdfType": "https://schema.org/Date",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "caso_cud",
+            "type": "string",
+            "title": "Código Único de Denuncia (enmascarado)",
+            "description": "Código Único de Denuncia (CUD) parcialmente enmascarado con asteriscos por privacidad.",
+            "concept": "concepts/caso_cud.md",
+            "rdfType": "https://schema.org/identifier",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "nombre_completo",
+            "type": "string",
+            "title": "Nombre completo",
+            "description": "Nombre completo de la persona declarada en rebeldía.",
+            "concept": "concepts/identidad_persona_rebelde.md",
+            "rdfType": "https://schema.org/name",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "persona_ci",
+            "type": "string",
+            "title": "Cédula de identidad (enmascarada)",
+            "description": "Documento de identidad parcialmente enmascarado con asteriscos.",
+            "concept": "concepts/identidad_persona_rebelde.md",
+            "rdfType": "https://schema.org/identifier",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "persona_edad",
+            "type": "integer",
+            "title": "Edad de la persona",
+            "description": "Edad registrada de la persona en fecha de denuncia (contiene atípicos -5 a 826 en origen).",
+            "concept": "concepts/identidad_persona_rebelde.md",
+            "rdfType": "https://schema.org/Number",
+            "constraints": {
+              "required": false
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

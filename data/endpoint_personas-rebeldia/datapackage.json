@@ -1,0 +1,213 @@
+{
+  "profile": "data-package",
+  "name": "personas-rebeldia",
+  "title": "Personas en Rebeldía (API)",
+  "description": "Dataset extraído del endpoint https://justicialibre-gw.mp.gob.bo/v1/portal-web/personas-rebeldia con esquema tabular Frictionless (CSV-only), clave primaria subrogada row_hash y anotaciones semánticas OKF/SKOS.",
+  "version": "1.0.0",
+  "license": "CC0-1.0",
+  "keywords": [
+    "personas-rebeldia",
+    "ministerio-publico",
+    "bolivia",
+    "justicia"
+  ],
+  "sources": [
+    {
+      "title": "Portal Web Ministerio Público — Personas en Rebeldía",
+      "path": "https://justicialibre-gw.mp.gob.bo/v1/portal-web/personas-rebeldia"
+    }
+  ],
+  "spatial": {
+    "country": "BO",
+    "granularity": "country"
+  },
+  "temporal": {
+    "start": "1988-07-19T04:00:00Z",
+    "frequency": "daily",
+    "timezone": "America/La_Paz"
+  },
+  "quality": {
+    "status": "curated",
+    "completeness": 0.9319,
+    "row_count": 33558
+  },
+  "resources": [
+    {
+      "name": "personas_rebeldia_csv",
+      "title": "Personas en Rebeldía (CSV)",
+      "path": "personas-rebeldia.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 5817067,
+      "bytes_count": 5817067,
+      "hash": "sha256:eec071c21156b46e8408772121f16faa970220db987149e4523f82fdb0e8f0f5",
+      "hash_sha256": "sha256:eec071c21156b46e8408772121f16faa970220db987149e4523f82fdb0e8f0f5",
+      "updated_at": "2026-11-29T05:08:35Z",
+      "x-policy": "allow_all",
+      "schema": {
+        "missingValues": [
+          ""
+        ],
+        "primaryKey": "row_hash",
+        "fields": [
+          {
+            "name": "row_hash",
+            "type": "string",
+            "title": "Hash subrogado de registro",
+            "description": "Identificador SHA-256 determinístico calculado sobre los campos canónicos de origen.",
+            "concept": "concepts/row_hash.md",
+            "rdfType": "https://schema.org/identifier",
+            "constraints": {
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "name": "fechaInicio",
+            "type": "datetime",
+            "title": "Fecha de inicio",
+            "description": "Fecha reportada de inicio del proceso o declaratoria de rebeldía (ISO 8601 UTC).",
+            "concept": "concepts/fecha_inicio.md",
+            "rdfType": "https://schema.org/startDate",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "archivoMsFileId",
+            "type": "string",
+            "title": "ID de archivo de rebeldía",
+            "description": "Identificador hexadecimal de 24 caracteres del documento de declaratoria (nullable).",
+            "concept": "concepts/archivos_rebeldia.md",
+            "rdfType": "https://schema.org/DigitalDocument",
+            "constraints": {
+              "required": false,
+              "pattern": "^[0-9a-fA-F]{24}$"
+            }
+          },
+          {
+            "name": "casoCud",
+            "type": "string",
+            "title": "CUD del caso",
+            "description": "Código Único de Denuncia del expediente penal.",
+            "concept": "concepts/caso_cud.md",
+            "rdfType": "https://schema.org/identifier",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "personaNombres",
+            "type": "string",
+            "title": "Nombres",
+            "description": "Nombres propios de la persona declarada en rebeldía.",
+            "concept": "concepts/identidad_persona.md",
+            "rdfType": "https://schema.org/givenName",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "personaPrimerApellido",
+            "type": "string",
+            "title": "Primer apellido",
+            "description": "Primer apellido de la persona declarada en rebeldía (nullable).",
+            "concept": "concepts/identidad_persona.md",
+            "rdfType": "https://schema.org/familyName",
+            "constraints": {
+              "required": false
+            }
+          },
+          {
+            "name": "personaSegundoApellido",
+            "type": "string",
+            "title": "Segundo apellido",
+            "description": "Segundo apellido de la persona declarada en rebeldía (nullable).",
+            "concept": "concepts/identidad_persona.md",
+            "rdfType": "https://schema.org/familyName",
+            "constraints": {
+              "required": false
+            }
+          },
+          {
+            "name": "personaCi",
+            "type": "string",
+            "title": "Cédula de identidad (enmascarada)",
+            "description": "Cédula de identidad con los primeros cuatro dígitos enmascarados en origen (****NNN).",
+            "concept": "concepts/documento_identidad.md",
+            "rdfType": "https://schema.org/identifier",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "personaSegipFotoMsFileId",
+            "type": "string",
+            "title": "ID de foto SEGIP",
+            "description": "Identificador hexadecimal de 24 caracteres de la fotografía SEGIP (nullable).",
+            "concept": "concepts/archivos_rebeldia.md",
+            "rdfType": "https://schema.org/image",
+            "constraints": {
+              "required": false,
+              "pattern": "^[0-9a-fA-F]{24}$"
+            }
+          },
+          {
+            "name": "edadHastaInicioProceso",
+            "type": "integer",
+            "title": "Edad al inicio del proceso",
+            "description": "Edad en años cumplidos registrada hasta el inicio del proceso (incluye outlier 826 en origen).",
+            "concept": "concepts/edad_inicio_proceso.md",
+            "rdfType": "https://schema.org/QuantitativeValue",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "activo",
+            "type": "boolean",
+            "title": "Vigencia en portal",
+            "description": "Indica si el registro estuvo presente en la extracción más reciente.",
+            "concept": "concepts/estado_activo.md",
+            "rdfType": "https://schema.org/Boolean",
+            "valueLabels": {
+              "true": "Vigente en portal",
+              "false": "Retirado del portal"
+            },
+            "value_mapping": {
+              "true": "concepts/estado_activo_vigente.md",
+              "false": "concepts/estado_activo_retirado.md"
+            },
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "primera_vez_visto",
+            "type": "datetime",
+            "title": "Primera vez visto",
+            "description": "Marca temporal ISO 8601 UTC de la primera observación del registro.",
+            "concept": "concepts/trazabilidad_temporal.md",
+            "rdfType": "http://www.w3.org/ns/prov#generatedAtTime",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "ultima_vez_visto",
+            "type": "datetime",
+            "title": "Última vez visto",
+            "description": "Marca temporal ISO 8601 UTC de la última observación activa del registro.",
+            "concept": "concepts/trazabilidad_temporal.md",
+            "rdfType": "http://www.w3.org/ns/prov#generatedAtTime",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

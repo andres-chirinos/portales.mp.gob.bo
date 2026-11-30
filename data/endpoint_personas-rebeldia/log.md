@@ -1,0 +1,13 @@
+# Bitácora de Cambios — Personas en Rebeldía (API)
+
+## 2026-11-29
+
+- Actualización automática: 33558 registros totales (30674 activos), +19516 nuevos, 0 reactivados, 2884 retirados (`activo=false`).
+
+## 2026-11-28
+- Estandarización del paquete bajo Open Knowledge Format (OKF/ODKF v0.3) con manifiesto raíz `index.md` (`dcat:Dataset`), `datapackage.yaml` y `datapackage.json` sincronizados (recurso tabular CSV-only `personas_rebeldia_csv`).
+- Generación determinística de la clave primaria subrogada `row_hash` sobre los campos canónicos de origen y deduplicación de `260` filas duplicadas intra-página (`14,302` -> `14,042` registros únicos en el corte local).
+- Creación del diccionario semántico en `concepts/` (9 conceptos de columna y 2 conceptos de valor SKOS para `activo`), documentando el valor atípico `edadHastaInicioProceso = 826` y fechas futuras de origen.
+
+## 2026-03-27
+- Extracción inicial de referencia desde `https://justicialibre-gw.mp.gob.bo/v1/portal-web/personas-rebeldia` (páginas 1–295 parciales, `14,302` filas antes de deduplicación).

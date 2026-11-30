@@ -1,0 +1,335 @@
+profile: data-package
+name: casos-registrados-2025
+title: Casos Registrados 2025
+description: Registros temporalizados de denuncias y casos penales ingresados en el
+  Ministerio Público de Bolivia durante la gestión 2025.
+version: 1.0.0
+license: CC0-1.0
+keywords:
+- casos-registrados
+- denuncias
+- justicia
+- ministerio-publico
+- bolivia
+sources:
+- title: Portal Datos Abiertos Ministerio Público — Casos Registrados 2025
+  path: https://portales.mp.gob.bo/datasets/casos-registrados-2025
+spatial:
+  country: BO
+  granularity: municipality
+temporal:
+  start: '2025-01-01T00:37:34Z'
+  end: '2025-12-31T23:49:52Z'
+  frequency: weekly
+  timezone: America/La_Paz
+quality:
+  status: curated
+  completeness: 0.8274
+  row_count: 161135
+resources:
+- name: casos_registrados_2025_csv
+  title: Casos Registrados 2025 (CSV)
+  path: CASOS_REGISTRADOS 2025_publico__1.csv
+  profile: tabular-data-resource
+  format: csv
+  mediatype: text/csv
+  encoding: utf-8
+  bytes: 32797504
+  bytes_count: 32797504
+  hash: sha256:64c780107d22046e190f3c875359e8a94fc17a620ce8db8d25c204bb78e36d81
+  hash_sha256: sha256:64c780107d22046e190f3c875359e8a94fc17a620ce8db8d25c204bb78e36d81
+  updated_at: '2026-11-29T04:53:43Z'
+  x-policy: allow_all
+  schema:
+    missingValues:
+    - ''
+    fields:
+    - name: hash
+      type: string
+      title: Hash del caso
+      description: Identificador alfanumérico anonimizado del caso (no necesariamente
+        único por desagregación de partes).
+      concept: concepts/identificador_caso.md
+      rdfType: https://schema.org/identifier
+      constraints:
+        required: true
+    - name: delito
+      type: string
+      title: Delito principal
+      description: Tipificación penal principal registrada en el caso.
+      concept: concepts/delito.md
+      rdfType: https://schema.org/category
+      constraints:
+        required: false
+    - name: hecho_gestion
+      type: integer
+      title: Año del hecho
+      description: Año de ocurrencia del hecho (contiene valores atípicos históricos
+        o de digitación en origen).
+      concept: concepts/tiempo_hecho.md
+      rdfType: https://schema.org/Date
+      constraints:
+        required: false
+    - name: hecho_mes
+      type: integer
+      title: Mes del hecho
+      description: Mes calendario de ocurrencia del hecho (1 a 12).
+      concept: concepts/tiempo_hecho.md
+      rdfType: https://schema.org/Date
+      constraints:
+        required: false
+        minimum: 1
+        maximum: 12
+    - name: hecho_dia
+      type: integer
+      title: Día del hecho
+      description: Día del mes de ocurrencia del hecho (1 a 31).
+      concept: concepts/tiempo_hecho.md
+      rdfType: https://schema.org/Date
+      constraints:
+        required: false
+        minimum: 1
+        maximum: 31
+    - name: hecho_dia_semana
+      type: integer
+      title: Día de la semana del hecho
+      description: Día de la semana de ocurrencia del hecho (1 a 7).
+      concept: concepts/tiempo_hecho.md
+      rdfType: https://schema.org/Date
+      constraints:
+        required: false
+        minimum: 1
+        maximum: 7
+    - name: hecho_hora
+      type: integer
+      title: Hora del hecho
+      description: Hora del día de ocurrencia del hecho (0 a 23).
+      concept: concepts/tiempo_hecho.md
+      rdfType: https://schema.org/Date
+      constraints:
+        required: false
+        minimum: 0
+        maximum: 23
+    - name: hecho_departamento
+      type: string
+      title: Departamento del hecho
+      description: Departamento de Bolivia donde ocurrió el hecho.
+      concept: concepts/ubicacion_hecho.md
+      rdfType: https://schema.org/addressRegion
+      valueLabels:
+        SANTA CRUZ: Santa Cruz
+        LA PAZ: La Paz
+        COCHABAMBA: Cochabamba
+        TARIJA: Tarija
+        CHUQUISACA: Chuquisaca
+        POTOSI: Potosí
+        ORURO: Oruro
+        BENI: Beni
+        PANDO: Pando
+      value_mapping:
+        SANTA CRUZ: concepts/depto_santa_cruz.md
+        LA PAZ: concepts/depto_la_paz.md
+        COCHABAMBA: concepts/depto_cochabamba.md
+        TARIJA: concepts/depto_tarija.md
+        CHUQUISACA: concepts/depto_chuquisaca.md
+        POTOSI: concepts/depto_potosi.md
+        ORURO: concepts/depto_oruro.md
+        BENI: concepts/depto_beni.md
+        PANDO: concepts/depto_pando.md
+      constraints:
+        required: false
+        enum:
+        - SANTA CRUZ
+        - LA PAZ
+        - COCHABAMBA
+        - TARIJA
+        - CHUQUISACA
+        - POTOSI
+        - ORURO
+        - BENI
+        - PANDO
+    - name: hecho_municipio
+      type: string
+      title: Municipio del hecho
+      description: Municipio donde ocurrió el hecho.
+      concept: concepts/ubicacion_hecho.md
+      rdfType: https://schema.org/addressLocality
+      constraints:
+        required: false
+    - name: hecho_direccion
+      type: string
+      title: Dirección del hecho
+      description: Dirección o referencia textual del lugar donde ocurrió el hecho.
+      concept: concepts/ubicacion_hecho.md
+      rdfType: https://schema.org/streetAddress
+      constraints:
+        required: false
+    - name: denuncia_fecha_hora
+      type: datetime
+      format: '%d-%m-%Y %H:%M:%S'
+      title: Fecha y hora de la denuncia
+      description: Fecha y hora de registro formal de la denuncia en formato DD-MM-YYYY
+        HH:MM:SS.
+      concept: concepts/fecha_denuncia.md
+      rdfType: https://schema.org/DateTime
+      constraints:
+        required: true
+    - name: registro_denuncia_gestion
+      type: integer
+      title: Año de registro de denuncia
+      description: Año de registro formal de la denuncia.
+      concept: concepts/fecha_denuncia.md
+      rdfType: https://schema.org/DateTime
+      constraints:
+        required: true
+        minimum: 2000
+        maximum: 2030
+    - name: registro_denuncia_mes
+      type: integer
+      title: Mes de registro de denuncia
+      description: Mes de registro formal de la denuncia (1 a 12).
+      concept: concepts/fecha_denuncia.md
+      rdfType: https://schema.org/DateTime
+      constraints:
+        required: true
+        minimum: 1
+        maximum: 12
+    - name: registro_denuncia_dia
+      type: integer
+      title: Día de registro de denuncia
+      description: Día del mes de registro formal de la denuncia (1 a 31).
+      concept: concepts/fecha_denuncia.md
+      rdfType: https://schema.org/DateTime
+      constraints:
+        required: true
+        minimum: 1
+        maximum: 31
+    - name: registro_denuncia_dia_semana
+      type: integer
+      title: Día de semana de registro de denuncia
+      description: Día de la semana de registro formal de la denuncia (1 a 7).
+      concept: concepts/fecha_denuncia.md
+      rdfType: https://schema.org/DateTime
+      constraints:
+        required: true
+        minimum: 1
+        maximum: 7
+    - name: registro_denuncia_hora
+      type: integer
+      title: Hora de registro de denuncia
+      description: Hora del día de registro formal de la denuncia (0 a 23).
+      concept: concepts/fecha_denuncia.md
+      rdfType: https://schema.org/DateTime
+      constraints:
+        required: true
+        minimum: 0
+        maximum: 23
+    - name: tipo_denuncia
+      type: string
+      title: Tipo de denuncia
+      description: Modalidad procesal de ingreso de la denuncia ante el Ministerio
+        Público.
+      concept: concepts/tipo_denuncia.md
+      rdfType: https://schema.org/category
+      valueLabels:
+        Escrita: Denuncia Escrita
+        Verbal: Denuncia Verbal
+        Acción directa: Acción Directa
+        De oficio: Denuncia De Oficio
+        Querella: Querella
+      value_mapping:
+        Escrita: concepts/tipo_denuncia_escrita.md
+        Verbal: concepts/tipo_denuncia_verbal.md
+        Acción directa: concepts/tipo_denuncia_accion_directa.md
+        De oficio: concepts/tipo_denuncia_de_oficio.md
+        Querella: concepts/tipo_denuncia_querella.md
+      constraints:
+        required: true
+        enum:
+        - Escrita
+        - Verbal
+        - Acción directa
+        - De oficio
+        - Querella
+    - name: Flagrancia
+      type: string
+      title: Flagrancia
+      description: Indicador de delito flagrante ('Si' cuando aplica; vacío en caso
+        contrario).
+      concept: concepts/flagrancia.md
+      rdfType: https://schema.org/Boolean
+      valueLabels:
+        Si: Sí (aplica condición)
+      value_mapping:
+        Si: concepts/indicador_si.md
+      constraints:
+        required: false
+        enum:
+        - Si
+    - name: Menores
+      type: string
+      title: Involucramiento de menores
+      description: Indicador de involucramiento de niñas, niños o adolescentes ('Si'
+        cuando aplica; vacío en caso contrario).
+      concept: concepts/involucramiento_menores.md
+      rdfType: https://schema.org/Boolean
+      valueLabels:
+        Si: Sí (aplica condición)
+      value_mapping:
+        Si: concepts/indicador_si.md
+      constraints:
+        required: false
+        enum:
+        - Si
+    - name: victima_sexo
+      type: string
+      title: Sexo de la víctima
+      description: Sexo registrado de la víctima (F o M).
+      concept: concepts/victima_demografia.md
+      rdfType: https://schema.org/gender
+      valueLabels:
+        F: Femenino
+        M: Masculino
+      value_mapping:
+        F: concepts/sexo_femenino.md
+        M: concepts/sexo_masculino.md
+      constraints:
+        required: false
+        enum:
+        - F
+        - M
+    - name: victima_edad
+      type: integer
+      title: Edad de la víctima
+      description: Edad registrada de la víctima (puede incluir valores negativos
+        o atípicos en origen).
+      concept: concepts/victima_demografia.md
+      rdfType: https://schema.org/Number
+      constraints:
+        required: false
+    - name: denunciado_sexo
+      type: string
+      title: Sexo del denunciado
+      description: Sexo registrado de la persona denunciada (F o M).
+      concept: concepts/denunciado_demografia.md
+      rdfType: https://schema.org/gender
+      valueLabels:
+        F: Femenino
+        M: Masculino
+      value_mapping:
+        F: concepts/sexo_femenino.md
+        M: concepts/sexo_masculino.md
+      constraints:
+        required: false
+        enum:
+        - F
+        - M
+    - name: denunciado_edad
+      type: integer
+      title: Edad del denunciado
+      description: Edad registrada de la persona denunciada (puede incluir valores
+        negativos o atípicos en origen).
+      concept: concepts/denunciado_demografia.md
+      rdfType: https://schema.org/Number
+      constraints:
+        required: false

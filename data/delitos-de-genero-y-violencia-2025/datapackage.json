@@ -1,0 +1,451 @@
+{
+  "profile": "data-package",
+  "name": "delitos-de-genero-y-violencia-2025",
+  "title": "Delitos de Género y Violencia 2025",
+  "description": "Conjunto de datos anual sobre denuncias registradas en el Ministerio Público por delitos de género, violencia y afectación a poblaciones vulnerables (gestión 2025).",
+  "version": "1.0.0",
+  "license": "CC0-1.0",
+  "keywords": [
+    "violencia",
+    "genero",
+    "justicia",
+    "ministerio-publico",
+    "bolivia"
+  ],
+  "sources": [
+    {
+      "title": "Portal Datos Abiertos Ministerio Público — Delitos de Género y Violencia 2025",
+      "path": "https://portales.mp.gob.bo/datasets/delitos-de-genero-y-violencia-2025"
+    }
+  ],
+  "spatial": {
+    "country": "BO",
+    "granularity": "municipality"
+  },
+  "temporal": {
+    "start": "2025-01-01T00:48:20Z",
+    "end": "2025-12-31T23:26:02Z",
+    "frequency": "weekly",
+    "timezone": "America/La_Paz"
+  },
+  "quality": {
+    "status": "curated",
+    "completeness": 0.8351,
+    "row_count": 39572
+  },
+  "resources": [
+    {
+      "name": "delitos_de_genero_y_violencia_2025_csv",
+      "title": "Delitos de Género y Violencia 2025 (CSV)",
+      "path": "DELITOS_DE GÃNERO Y VIOLENCIA 2025_publico__1.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 6698743,
+      "bytes_count": 6698743,
+      "hash": "sha256:294a8e388aab4ec1fcfda108291af4ff749364bc0280456ea3d7ab0e12938bdb",
+      "hash_sha256": "sha256:294a8e388aab4ec1fcfda108291af4ff749364bc0280456ea3d7ab0e12938bdb",
+      "updated_at": "2026-11-29T04:53:43Z",
+      "x-policy": "allow_all",
+      "schema": {
+        "missingValues": [
+          ""
+        ],
+        "fields": [
+          {
+            "name": "hash",
+            "type": "string",
+            "title": "Hash del caso",
+            "description": "Identificador alfanumérico anonimizado del caso (no necesariamente único por desagregación de partes).",
+            "concept": "concepts/identificador_caso.md",
+            "rdfType": "https://schema.org/identifier",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "delito",
+            "type": "string",
+            "title": "Delito principal",
+            "description": "Tipificación penal principal registrada en el caso (16 tipos penales).",
+            "concept": "concepts/delito.md",
+            "rdfType": "https://schema.org/category",
+            "valueLabels": {
+              "Violencia Familiar o Doméstica, Art.272 Bis.": "Violencia Familiar o Doméstica (Art. 272 Bis CP)",
+              "Violación, Art.308": "Violación (Art. 308 CP)",
+              "Abuso sexual, Art.312 Mod.": "Abuso Sexual (Art. 312 Mod. CP)",
+              "Violación de infante, niño, niña o adolescente, Art.308 bis": "Violación de Infante, Niño, Niña o Adolescente (Art. 308 Bis CP)",
+              "Estupro, Art.309": "Estupro (Art. 309 CP)",
+              "Trata de personas, Art. 281 Bis. Mod.": "Trata de Personas (Art. 281 Bis Mod. CP)",
+              "Corrupción Niño niña Adolescente, Art.318": "Corrupción de Niño, Niña o Adolescente (Art. 318 CP)",
+              "Feminicidio, Art.252 bis": "Feminicidio (Art. 252 Bis CP)",
+              "Acoso Sexual, Art.312 quater": "Acoso Sexual (Art. 312 Quáter CP)",
+              "Acoso Político contra Mujeres, Art.148 bis": "Acoso Político contra Mujeres (Art. 148 Bis CP)",
+              "Contacto con niñas, niños o adolescentes con fines sexuales a través de Tecnologías de la Información y Comunicación, Art. 312 Quinquies": "Contacto NNA con Fines Sexuales vía TIC (Art. 312 Quinquies CP)",
+              "Lesiones graves y leves, (Razón de Genero) Art.271": "Lesiones Graves y Leves por Razón de Género (Art. 271 CP)",
+              "Exposición a contenido sexual a niñas, niños o adolescentes, Art. 318 Bis": "Exposición a Contenido Sexual a NNA (Art. 318 Bis CP)",
+              "Abuso sexual de niñas, niños o adolescentes por medios digitales, Art. 312 Sexies": "Abuso Sexual NNA por Medios Digitales (Art. 312 Sexies CP)",
+              "Actos Sexuales Abusivos, Art.312 Bis.": "Actos Sexuales Abusivos (Art. 312 Bis CP)",
+              "Acoso Político, Art.238 p": "Acoso Político (Art. 238 CP)"
+            },
+            "value_mapping": {
+              "Violencia Familiar o Doméstica, Art.272 Bis.": "concepts/delito_violencia_familiar_domestica.md",
+              "Violación, Art.308": "concepts/delito_violacion_308.md",
+              "Abuso sexual, Art.312 Mod.": "concepts/delito_abuso_sexual_312.md",
+              "Violación de infante, niño, niña o adolescente, Art.308 bis": "concepts/delito_violacion_infante_nna_308_bis.md",
+              "Estupro, Art.309": "concepts/delito_estupro_309.md",
+              "Trata de personas, Art. 281 Bis. Mod.": "concepts/delito_trata_personas_281_bis.md",
+              "Corrupción Niño niña Adolescente, Art.318": "concepts/delito_corrupcion_nna_318.md",
+              "Feminicidio, Art.252 bis": "concepts/delito_feminicidio_252_bis.md",
+              "Acoso Sexual, Art.312 quater": "concepts/delito_acoso_sexual_312_quater.md",
+              "Acoso Político contra Mujeres, Art.148 bis": "concepts/delito_acoso_politico_mujeres_148_bis.md",
+              "Contacto con niñas, niños o adolescentes con fines sexuales a través de Tecnologías de la Información y Comunicación, Art. 312 Quinquies": "concepts/delito_contacto_nna_tic_312_quinquies.md",
+              "Lesiones graves y leves, (Razón de Genero) Art.271": "concepts/delito_lesiones_genero_271.md",
+              "Exposición a contenido sexual a niñas, niños o adolescentes, Art. 318 Bis": "concepts/delito_exposicion_sexual_nna_318_bis.md",
+              "Abuso sexual de niñas, niños o adolescentes por medios digitales, Art. 312 Sexies": "concepts/delito_abuso_sexual_digital_312_sexies.md",
+              "Actos Sexuales Abusivos, Art.312 Bis.": "concepts/delito_actos_sexuales_abusivos_312_bis.md",
+              "Acoso Político, Art.238 p": "concepts/delito_acoso_politico_238.md"
+            },
+            "constraints": {
+              "required": true,
+              "enum": [
+                "Violencia Familiar o Doméstica, Art.272 Bis.",
+                "Violación, Art.308",
+                "Abuso sexual, Art.312 Mod.",
+                "Violación de infante, niño, niña o adolescente, Art.308 bis",
+                "Estupro, Art.309",
+                "Trata de personas, Art. 281 Bis. Mod.",
+                "Corrupción Niño niña Adolescente, Art.318",
+                "Feminicidio, Art.252 bis",
+                "Acoso Sexual, Art.312 quater",
+                "Acoso Político contra Mujeres, Art.148 bis",
+                "Contacto con niñas, niños o adolescentes con fines sexuales a través de Tecnologías de la Información y Comunicación, Art. 312 Quinquies",
+                "Lesiones graves y leves, (Razón de Genero) Art.271",
+                "Exposición a contenido sexual a niñas, niños o adolescentes, Art. 318 Bis",
+                "Abuso sexual de niñas, niños o adolescentes por medios digitales, Art. 312 Sexies",
+                "Actos Sexuales Abusivos, Art.312 Bis.",
+                "Acoso Político, Art.238 p"
+              ]
+            }
+          },
+          {
+            "name": "hecho_gestion",
+            "type": "integer",
+            "title": "Año del hecho",
+            "description": "Año de ocurrencia del hecho (contiene valores atípicos históricos o de digitación en origen).",
+            "concept": "concepts/tiempo_hecho.md",
+            "rdfType": "https://schema.org/Date",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "hecho_mes",
+            "type": "integer",
+            "title": "Mes del hecho",
+            "description": "Mes calendario de ocurrencia del hecho (1 a 12).",
+            "concept": "concepts/tiempo_hecho.md",
+            "rdfType": "https://schema.org/Date",
+            "constraints": {
+              "required": true,
+              "minimum": 1,
+              "maximum": 12
+            }
+          },
+          {
+            "name": "hecho_dia",
+            "type": "integer",
+            "title": "Día del hecho",
+            "description": "Día del mes de ocurrencia del hecho (1 a 31).",
+            "concept": "concepts/tiempo_hecho.md",
+            "rdfType": "https://schema.org/Date",
+            "constraints": {
+              "required": true,
+              "minimum": 1,
+              "maximum": 31
+            }
+          },
+          {
+            "name": "hecho_dia_semana",
+            "type": "integer",
+            "title": "Día de la semana del hecho",
+            "description": "Día de la semana de ocurrencia del hecho (1 a 7).",
+            "concept": "concepts/tiempo_hecho.md",
+            "rdfType": "https://schema.org/Date",
+            "constraints": {
+              "required": true,
+              "minimum": 1,
+              "maximum": 7
+            }
+          },
+          {
+            "name": "hecho_hora",
+            "type": "integer",
+            "title": "Hora del hecho",
+            "description": "Hora del día de ocurrencia del hecho (0 a 23).",
+            "concept": "concepts/tiempo_hecho.md",
+            "rdfType": "https://schema.org/Date",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 23
+            }
+          },
+          {
+            "name": "hecho_departamento",
+            "type": "string",
+            "title": "Departamento del hecho",
+            "description": "Departamento de Bolivia donde ocurrió el hecho.",
+            "concept": "concepts/ubicacion_hecho.md",
+            "rdfType": "https://schema.org/addressRegion",
+            "valueLabels": {
+              "SANTA CRUZ": "Santa Cruz",
+              "LA PAZ": "La Paz",
+              "COCHABAMBA": "Cochabamba",
+              "TARIJA": "Tarija",
+              "CHUQUISACA": "Chuquisaca",
+              "POTOSI": "Potosí",
+              "ORURO": "Oruro",
+              "BENI": "Beni",
+              "PANDO": "Pando"
+            },
+            "value_mapping": {
+              "SANTA CRUZ": "concepts/depto_santa_cruz.md",
+              "LA PAZ": "concepts/depto_la_paz.md",
+              "COCHABAMBA": "concepts/depto_cochabamba.md",
+              "TARIJA": "concepts/depto_tarija.md",
+              "CHUQUISACA": "concepts/depto_chuquisaca.md",
+              "POTOSI": "concepts/depto_potosi.md",
+              "ORURO": "concepts/depto_oruro.md",
+              "BENI": "concepts/depto_beni.md",
+              "PANDO": "concepts/depto_pando.md"
+            },
+            "constraints": {
+              "required": true,
+              "enum": [
+                "SANTA CRUZ",
+                "LA PAZ",
+                "COCHABAMBA",
+                "TARIJA",
+                "CHUQUISACA",
+                "POTOSI",
+                "ORURO",
+                "BENI",
+                "PANDO"
+              ]
+            }
+          },
+          {
+            "name": "hecho_municipio",
+            "type": "string",
+            "title": "Municipio del hecho",
+            "description": "Municipio donde ocurrió el hecho.",
+            "concept": "concepts/ubicacion_hecho.md",
+            "rdfType": "https://schema.org/addressLocality",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "denuncia_fecha_hora",
+            "type": "datetime",
+            "format": "%d-%m-%Y %H:%M:%S",
+            "title": "Fecha y hora de la denuncia",
+            "description": "Fecha y hora de registro formal de la denuncia en formato DD-MM-YYYY HH:MM:SS.",
+            "concept": "concepts/fecha_denuncia.md",
+            "rdfType": "https://schema.org/DateTime",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "agresor_sexo",
+            "type": "string",
+            "title": "Sexo del agresor",
+            "description": "Sexo registrado de la persona agresora (F o M).",
+            "concept": "concepts/agresor_demografia.md",
+            "rdfType": "https://schema.org/gender",
+            "valueLabels": {
+              "F": "Femenino",
+              "M": "Masculino"
+            },
+            "value_mapping": {
+              "F": "concepts/sexo_femenino.md",
+              "M": "concepts/sexo_masculino.md"
+            },
+            "constraints": {
+              "required": false,
+              "enum": [
+                "F",
+                "M"
+              ]
+            }
+          },
+          {
+            "name": "agresor_edad",
+            "type": "integer",
+            "title": "Edad del agresor",
+            "description": "Edad registrada de la persona agresora (puede incluir valores negativos o atípicos en origen).",
+            "concept": "concepts/agresor_demografia.md",
+            "rdfType": "https://schema.org/Number",
+            "constraints": {
+              "required": false
+            }
+          },
+          {
+            "name": "agresor_nivel_educacion",
+            "type": "string",
+            "title": "Nivel de educación del agresor",
+            "description": "Nivel de instrucción educativa de la persona agresora.",
+            "concept": "concepts/nivel_educacion.md",
+            "rdfType": "https://schema.org/educationalLevel",
+            "valueLabels": {
+              "Analfabeto": "Sin instrucción / Analfabeto",
+              "Primaria": "Educación Primaria",
+              "Secundaria": "Educación Secundaria",
+              "Técnico": "Formación Técnica",
+              "Licenciatura": "Licenciatura Universitaria",
+              "Diplomado": "Diplomado de Posgrado",
+              "Maestria": "Maestría",
+              "Doctorado": "Doctorado",
+              "Post Doctorado": "Post Doctorado"
+            },
+            "value_mapping": {
+              "Analfabeto": "concepts/educacion_analfabeto.md",
+              "Primaria": "concepts/educacion_primaria.md",
+              "Secundaria": "concepts/educacion_secundaria.md",
+              "Técnico": "concepts/educacion_tecnico.md",
+              "Licenciatura": "concepts/educacion_licenciatura.md",
+              "Diplomado": "concepts/educacion_diplomado.md",
+              "Maestria": "concepts/educacion_maestria.md",
+              "Doctorado": "concepts/educacion_doctorado.md",
+              "Post Doctorado": "concepts/educacion_post_doctorado.md"
+            },
+            "constraints": {
+              "required": false,
+              "enum": [
+                "Analfabeto",
+                "Primaria",
+                "Secundaria",
+                "Técnico",
+                "Licenciatura",
+                "Diplomado",
+                "Maestria",
+                "Doctorado",
+                "Post Doctorado"
+              ]
+            }
+          },
+          {
+            "name": "victima_sexo",
+            "type": "string",
+            "title": "Sexo de la víctima",
+            "description": "Sexo registrado de la víctima (F o M).",
+            "concept": "concepts/victima_demografia.md",
+            "rdfType": "https://schema.org/gender",
+            "valueLabels": {
+              "F": "Femenino",
+              "M": "Masculino"
+            },
+            "value_mapping": {
+              "F": "concepts/sexo_femenino.md",
+              "M": "concepts/sexo_masculino.md"
+            },
+            "constraints": {
+              "required": false,
+              "enum": [
+                "F",
+                "M"
+              ]
+            }
+          },
+          {
+            "name": "victima_edad",
+            "type": "integer",
+            "title": "Edad de la víctima",
+            "description": "Edad registrada de la víctima (puede incluir valores negativos o atípicos en origen).",
+            "concept": "concepts/victima_demografia.md",
+            "rdfType": "https://schema.org/Number",
+            "constraints": {
+              "required": false
+            }
+          },
+          {
+            "name": "victima_discapacidad",
+            "type": "string",
+            "title": "Discapacidad de la víctima",
+            "description": "Tipo de discapacidad registrada para la víctima.",
+            "concept": "concepts/victima_discapacidad.md",
+            "rdfType": "https://schema.org/category",
+            "valueLabels": {
+              "Visual": "Discapacidad Visual",
+              "Intelectual": "Discapacidad Intelectual",
+              "Mental o Psíquica": "Discapacidad Mental o Psíquica",
+              "Auditiva": "Discapacidad Auditiva",
+              "Física": "Discapacidad Física"
+            },
+            "value_mapping": {
+              "Visual": "concepts/discapacidad_visual.md",
+              "Intelectual": "concepts/discapacidad_intelectual.md",
+              "Mental o Psíquica": "concepts/discapacidad_mental_psiquica.md",
+              "Auditiva": "concepts/discapacidad_auditiva.md",
+              "Física": "concepts/discapacidad_fisica.md"
+            },
+            "constraints": {
+              "required": false,
+              "enum": [
+                "Visual",
+                "Intelectual",
+                "Mental o Psíquica",
+                "Auditiva",
+                "Física"
+              ]
+            }
+          },
+          {
+            "name": "victima_nivel_educacion",
+            "type": "string",
+            "title": "Nivel de educación de la víctima",
+            "description": "Nivel de instrucción educativa de la víctima.",
+            "concept": "concepts/nivel_educacion.md",
+            "rdfType": "https://schema.org/educationalLevel",
+            "valueLabels": {
+              "Analfabeto": "Sin instrucción / Analfabeto",
+              "Primaria": "Educación Primaria",
+              "Secundaria": "Educación Secundaria",
+              "Técnico": "Formación Técnica",
+              "Licenciatura": "Licenciatura Universitaria",
+              "Diplomado": "Diplomado de Posgrado",
+              "Maestria": "Maestría",
+              "Doctorado": "Doctorado"
+            },
+            "value_mapping": {
+              "Analfabeto": "concepts/educacion_analfabeto.md",
+              "Primaria": "concepts/educacion_primaria.md",
+              "Secundaria": "concepts/educacion_secundaria.md",
+              "Técnico": "concepts/educacion_tecnico.md",
+              "Licenciatura": "concepts/educacion_licenciatura.md",
+              "Diplomado": "concepts/educacion_diplomado.md",
+              "Maestria": "concepts/educacion_maestria.md",
+              "Doctorado": "concepts/educacion_doctorado.md"
+            },
+            "constraints": {
+              "required": false,
+              "enum": [
+                "Analfabeto",
+                "Primaria",
+                "Secundaria",
+                "Técnico",
+                "Licenciatura",
+                "Diplomado",
+                "Maestria",
+                "Doctorado"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
