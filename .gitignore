@@ -14,3 +14,7 @@ data/*/*_publico_*.xml
 data/endpoint_edictos/*_raw.json
 data/endpoint_personas-rebeldia/*_raw.json
 *.checkpoint.json
+node_modules/
+dist/
+.astro/
+public/dashboard-data/

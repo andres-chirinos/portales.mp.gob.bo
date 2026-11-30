@@ -4,9 +4,15 @@
 Portal público de datos y documentación semántica compatible con Frictionless DataPackage, W3C DCAT v3, SKOS y DataMesh SDK.
 
 ## Documentación e Índices
-- [Portal Web Principal](index.qmd): Sitio Quarto con tableros interactivos y documentación de datasets del Ministerio Público.
-- [Tablero Delitos por Robo 2025](data/delitos-por-robo-2025/index.qmd): Tablero interactivo Quarto sobre delitos de robo y hurto.
-- [Tablero Violencia Doméstica 2025](data/violencia-domestica-2025/index.qmd): Tablero interactivo Quarto sobre violencia familiar o doméstica.
+- [Observatorio Principal — Abiertos y Cerrados 2025](./): Tablero interactivo Astro + Observable JS con cruce bidireccional de casos abiertos y cerrados 2025.
+- [Tablero Violencia Doméstica 2025](./violencia-domestica): Tablero interactivo sobre violencia familiar o doméstica cruzado con estado abierto/cerrado.
+- [Tablero Delitos de Género y Violencia 2025](./genero-violencia): Tablero interactivo sobre delitos de género y violencia cruzado con estado abierto/cerrado.
+- [Tablero Delitos por Robo 2025](./delitos-por-robo): Tablero interactivo georreferenciado sobre delitos de robo y hurto.
+- [Tablero Delitos en Ambientes Digitales](./ambientes-digitales): Tablero interactivo sobre delitos digitales contra niñas, niños y adolescentes.
+- [Tablero Personas en Rebeldía](./personas-rebeldia): Tablero interactivo sobre declaratorias de rebeldía procesal.
+- [Tablero Personas Desaparecidas](./personas-desaparecidas): Tablero interactivo sobre registro público de personas desaparecidas.
+- [Tablero Pérdida de Dominio de Bienes](./perdida-dominio): Tablero interactivo sobre bienes sujetos a pérdida de dominio.
+- [Tablero Edictos Judiciales](./edictos): Tablero interactivo sobre edictos judiciales y notificaciones penales.
 
 ## Catálogo Federado de Datasets (OKF/ODKF v0.3)
 

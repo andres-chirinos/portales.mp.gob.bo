@@ -1,0 +1,71 @@
+---
+import ChartCard from "../components/ChartCard.astro";
+import DashboardLayout from "../layouts/DashboardLayout.astro";
+import { VIEWS } from "../lib/views";
+
+const view = VIEWS.find((v) => v.id === "ambientes-digitales")!;
+---
+
+<DashboardLayout view={view}>
+  <div id="obs-kpis" class="obs-kpi-strip" aria-live="polite">
+    <div class="obs-kpi-cell"><span class="obs-kpi-label">Cargando…</span><span class="obs-kpi-value">—</span></div>
+  </div>
+
+  <div class="obs-grid">
+    <ChartCard
+      title="Tipos de delito digital: abiertos vs. cerrados"
+      subtitle="Los cinco delitos contra niñez y adolescencia en medios digitales."
+      cellId="chart-delitos"
+      span={12}
+    />
+
+    <ChartCard
+      title="Distribución departamental"
+      subtitle="Mapa interactivo por departamento."
+      cellId="chart-mapa"
+      controlsId="map-controls"
+      span={6}
+    />
+    <ChartCard
+      title="Denuncias vs. cierres por mes (2025)"
+      subtitle="Serie mensual."
+      cellId="chart-mensual"
+      span={6}
+    />
+
+    <ChartCard
+      title="Edad de víctimas por estado"
+      subtitle="Casos abiertos y cerrados por edad de la víctima."
+      cellId="chart-edad-victima"
+      span={6}
+    />
+    <ChartCard
+      title="Cruce sexo denunciado vs. sexo víctima"
+      subtitle="Matriz de partes."
+      cellId="chart-sexo-matriz"
+      span={6}
+    />
+
+    <ChartCard
+      title="Municipios registrados"
+      subtitle="Cobertura municipal."
+      cellId="chart-municipios"
+      span={6}
+    />
+    <ChartCard
+      title="Tipo de denuncia y estado"
+      subtitle="Forma en que se presentó la denuncia."
+      cellId="chart-tipo-denuncia"
+      span={6}
+    />
+
+    <ChartCard
+      title="Detalle de casos en ambientes digitales"
+      subtitle="Listado completo filtrado con su estado en Casos Cerrados 2025."
+      cellId="chart-tabla-digitales"
+      span={12}
+    />
+  </div>
+
+  <script src="../scripts/views/ambientes-digitales.ts"></script>
+</DashboardLayout>

@@ -1,0 +1,77 @@
+---
+import ChartCard from "../components/ChartCard.astro";
+import DashboardLayout from "../layouts/DashboardLayout.astro";
+import { VIEWS } from "../lib/views";
+
+const view = VIEWS.find((v) => v.id === "genero-violencia")!;
+---
+
+<DashboardLayout view={view}>
+  <div id="obs-kpis" class="obs-kpi-strip" aria-live="polite">
+    <div class="obs-kpi-cell"><span class="obs-kpi-label">Cargando…</span><span class="obs-kpi-value">—</span></div>
+  </div>
+
+  <div class="obs-grid">
+    <ChartCard
+      title="Tipos de delito: abiertos vs. cerrados"
+      subtitle="Principales delitos de género y violencia junto con su estado abierto o cerrado en 2025."
+      cellId="chart-delitos"
+      span={12}
+    />
+
+    <ChartCard
+      title="Denuncias vs. cierres por mes (2025)"
+      subtitle="Evolución mensual de ingresos y resoluciones."
+      cellId="chart-mensual"
+      span={6}
+    />
+    <ChartCard
+      title="Días hasta el cierre"
+      subtitle="Duración hasta el cierre en casos resueltos durante 2025."
+      cellId="chart-dias-cierre"
+      span={6}
+    />
+
+    <ChartCard
+      title="Distribución departamental"
+      subtitle="Mapa interactivo por departamento."
+      cellId="chart-mapa"
+      controlsId="map-controls"
+      span={6}
+    />
+    <ChartCard
+      title="Municipios con mayor incidencia"
+      subtitle="Casos abiertos, cerrados y tasa de cierre."
+      cellId="chart-municipios"
+      span={6}
+    />
+
+    <ChartCard
+      title="Edad de víctimas por estado"
+      subtitle="Distribución por edad según resolución del caso."
+      cellId="chart-edad-victima"
+      span={6}
+    />
+    <ChartCard
+      title="Cruce sexo agresor vs. sexo víctima"
+      subtitle="Matriz de partes declaradas."
+      cellId="chart-sexo-matriz"
+      span={6}
+    />
+
+    <ChartCard
+      title="Nivel educativo del agresor"
+      subtitle="Categorías reportadas en el registro."
+      cellId="chart-edu-agresor"
+      span={6}
+    />
+    <ChartCard
+      title="Tipo de denuncia y estado"
+      subtitle="Forma en que se presentó la denuncia."
+      cellId="chart-tipo-denuncia"
+      span={6}
+    />
+  </div>
+
+  <script src="../scripts/views/genero-violencia.ts"></script>
+</DashboardLayout>

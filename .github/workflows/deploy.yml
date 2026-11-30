@@ -1,0 +1,68 @@
+name: Build and Deploy Astro Observatory
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "src/**"
+      - "public/**"
+      - "data/**"
+      - "scripts/build_dashboard_data.py"
+      - "scripts/run_data_pipeline.mjs"
+      - "scripts/copy_okf_assets.mjs"
+      - "astro.config.mjs"
+      - "package.json"
+      - "package-lock.json"
+      - "llms.txt"
+      - ".well-known/okf.json"
+      - ".github/workflows/deploy.yml"
+  workflow_run:
+    workflows:
+      - "Extract Datasets Portal"
+      - "Extract MP Portal Endpoints"
+      - "Extract Personas Desaparecidas"
+    types:
+      - completed
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install npm dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build dashboard data and Astro static site
+        run: npm run build
+
+      - name: Deploy to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          keep_files: false

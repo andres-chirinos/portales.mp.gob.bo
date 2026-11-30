@@ -1,0 +1,41 @@
+---
+import ChartCard from "../components/ChartCard.astro";
+import DashboardLayout from "../layouts/DashboardLayout.astro";
+import { VIEWS } from "../lib/views";
+
+const view = VIEWS.find((v) => v.id === "personas-desaparecidas")!;
+---
+
+<DashboardLayout view={view}>
+  <div class="obs-note-banner">
+    <strong>Sobre estos datos:</strong> El registro público de Personas Desaparecidas no incluye departamento ni municipio, por lo que esta vista muestra la evolución por año, sexo, población vulnerable y tabla de búsqueda.
+  </div>
+
+  <div id="obs-kpis" class="obs-kpi-strip" aria-live="polite">
+    <div class="obs-kpi-cell"><span class="obs-kpi-label">Cargando…</span><span class="obs-kpi-value">—</span></div>
+  </div>
+
+  <div class="obs-grid">
+    <ChartCard
+      title="Reportes por año de desaparición y sexo"
+      subtitle="Tendencia anual de registros activos en el portal."
+      cellId="chart-anual"
+      span={7}
+    />
+    <ChartCard
+      title="Población vulnerable reportada"
+      subtitle="Categorización declarada en el registro."
+      cellId="chart-vulnerable"
+      span={5}
+    />
+
+    <ChartCard
+      title="Registro público de personas desaparecidas"
+      subtitle="Ordenado desde los reportes más recientes."
+      cellId="chart-tabla"
+      span={12}
+    />
+  </div>
+
+  <script src="../scripts/views/personas-desaparecidas.ts"></script>
+</DashboardLayout>

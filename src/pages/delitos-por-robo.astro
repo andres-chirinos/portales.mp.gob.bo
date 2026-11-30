@@ -1,0 +1,82 @@
+---
+import ChartCard from "../components/ChartCard.astro";
+import DashboardLayout from "../layouts/DashboardLayout.astro";
+import { VIEWS } from "../lib/views";
+
+const view = VIEWS.find((v) => v.id === "delitos-por-robo")!;
+---
+
+<DashboardLayout view={view}>
+  <div class="obs-note-banner">
+    <strong>Sobre estos datos:</strong> 25,326 registros tienen ubicación válida dentro de Bolivia (se excluyeron 22 coordenadas fuera del país). Los datos sobre modalidad del robo y bien sustraído aún no están disponibles en la fuente oficial.
+  </div>
+
+  <div id="obs-kpis" class="obs-kpi-strip" aria-live="polite">
+    <div class="obs-kpi-cell"><span class="obs-kpi-label">Cargando…</span><span class="obs-kpi-value">—</span></div>
+  </div>
+
+  <div class="obs-grid">
+    <ChartCard
+      title="Mapa de hechos reportados"
+      subtitle="Mapa de OpenStreetMap. Haz clic en cualquier punto para ver el detalle del caso."
+      cellId="chart-leaflet"
+      controlsId="leaflet-controls"
+      span={7}
+    />
+    <ChartCard
+      title="Agregado departamental"
+      subtitle="Totales, abiertos y tasa de cierre."
+      cellId="chart-mapa"
+      controlsId="map-controls"
+      span={5}
+    />
+
+    <ChartCard
+      title="Delitos de robo y hurto: abiertos vs. cerrados"
+      subtitle="Volumen y tasa de cierre por tipo de delito."
+      cellId="chart-delitos"
+      span={12}
+    />
+
+    <ChartCard
+      title="Denuncias vs. cierres por mes (2025)"
+      subtitle="Evolución mensual."
+      cellId="chart-mensual"
+      span={6}
+    />
+    <ChartCard
+      title="Patrón horario del hecho"
+      subtitle="Distribución por hora del día (00h–23h)."
+      cellId="chart-horario"
+      span={6}
+    />
+
+    <ChartCard
+      title="Edad de víctimas por estado"
+      subtitle="Casos abiertos y cerrados por edad de la víctima."
+      cellId="chart-edad-victima"
+      span={6}
+    />
+    <ChartCard
+      title="Cruce sexo denunciado vs. sexo víctima"
+      subtitle="Matriz de partes."
+      cellId="chart-sexo-matriz"
+      span={6}
+    />
+
+    <ChartCard
+      title="Municipios con más robos y hurtos"
+      subtitle="Tabla paginada por municipio."
+      cellId="chart-municipios"
+      span={6}
+    />
+    <ChartCard
+      title="Tipo de denuncia y estado"
+      subtitle="Forma en que se presentó la denuncia."
+      cellId="chart-tipo-denuncia"
+      span={6}
+    />
+  </div>
+
+  <script src="../scripts/views/delitos-por-robo.ts"></script>
+</DashboardLayout>

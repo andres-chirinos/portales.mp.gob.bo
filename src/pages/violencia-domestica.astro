@@ -1,0 +1,77 @@
+---
+import ChartCard from "../components/ChartCard.astro";
+import DashboardLayout from "../layouts/DashboardLayout.astro";
+import { VIEWS } from "../lib/views";
+
+const view = VIEWS.find((v) => v.id === "violencia-domestica")!;
+---
+
+<DashboardLayout view={view}>
+  <div id="obs-kpis" class="obs-kpi-strip" aria-live="polite">
+    <div class="obs-kpi-cell"><span class="obs-kpi-label">Cargando…</span><span class="obs-kpi-value">—</span></div>
+  </div>
+
+  <div class="obs-grid">
+    <ChartCard
+      title="Denuncias vs. cierres por mes (2025)"
+      subtitle="Cruce temporal de denuncias registradas y cierres concretados en 2025."
+      cellId="chart-mensual"
+      span={6}
+    />
+    <ChartCard
+      title="Patrón horario del hecho"
+      subtitle="Distribución de hechos según hora del día y estado procesal."
+      cellId="chart-horario"
+      span={6}
+    />
+
+    <ChartCard
+      title="Distribución departamental"
+      subtitle="Desagregación geográfica por departamento."
+      cellId="chart-mapa"
+      controlsId="map-controls"
+      span={6}
+    />
+    <ChartCard
+      title="Municipios con más denuncias"
+      subtitle="Abiertos vs. cerrados y porcentaje de resolución."
+      cellId="chart-municipios"
+      span={6}
+    />
+
+    <ChartCard
+      title="Edad de víctimas por estado"
+      subtitle="Edades diferenciadas entre casos abiertos y cerrados."
+      cellId="chart-edad-victima"
+      span={6}
+    />
+    <ChartCard
+      title="Cruce sexo agresor vs. sexo víctima"
+      subtitle="Matriz de frecuencia entre las partes declaradas."
+      cellId="chart-sexo-matriz"
+      span={6}
+    />
+
+    <ChartCard
+      title="Nivel educativo de víctimas"
+      subtitle="Principales categorías reportadas."
+      cellId="chart-edu-victima"
+      span={6}
+    />
+    <ChartCard
+      title="Discapacidad reportada en víctimas"
+      subtitle="Registros con condición de discapacidad declarada."
+      cellId="chart-discapacidad"
+      span={6}
+    />
+
+    <ChartCard
+      title="Forma de ingreso de la denuncia"
+      subtitle="Escrita, verbal, acción directa, de oficio o querella."
+      cellId="chart-tipo-denuncia"
+      span={12}
+    />
+  </div>
+
+  <script src="../scripts/views/violencia-domestica.ts"></script>
+</DashboardLayout>

@@ -1,0 +1,47 @@
+---
+import ChartCard from "../components/ChartCard.astro";
+import DashboardLayout from "../layouts/DashboardLayout.astro";
+import { VIEWS } from "../lib/views";
+
+const view = VIEWS.find((v) => v.id === "personas-rebeldia")!;
+---
+
+<DashboardLayout view={view}>
+  <div class="obs-note-banner">
+    <strong>Sobre estos datos:</strong> Esta vista muestra el registro público completo de Justicia Libre (33,558 registros). Cuando el código del caso incluye el código de distrito, se estima el departamento correspondiente.
+  </div>
+
+  <div id="obs-kpis" class="obs-kpi-strip" aria-live="polite">
+    <div class="obs-kpi-cell"><span class="obs-kpi-label">Cargando…</span><span class="obs-kpi-value">—</span></div>
+  </div>
+
+  <div class="obs-grid">
+    <ChartCard
+      title="Evolución anual de declaratorias"
+      subtitle="Registros según año de inicio del proceso (desde 2010), diferenciando estado activo e inactivo."
+      cellId="chart-anual"
+      span={7}
+    />
+    <ChartCard
+      title="Edad al inicio del proceso"
+      subtitle="Distribución por grupos de edad."
+      cellId="chart-edad"
+      span={5}
+    />
+
+    <ChartCard
+      title="Distribución departamental (estimada)"
+      subtitle="Solo incluye casos cuyo código de expediente permite identificar el departamento."
+      cellId="chart-mapa"
+      span={6}
+    />
+    <ChartCard
+      title="Formato del código de expediente"
+      subtitle="Proporción de casos con numeración nacional actual frente a códigos antiguos."
+      cellId="chart-cud-tipo"
+      span={6}
+    />
+  </div>
+
+  <script src="../scripts/views/personas-rebeldia.ts"></script>
+</DashboardLayout>

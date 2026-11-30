@@ -1,0 +1,71 @@
+---
+import ChartCard from "../components/ChartCard.astro";
+import DashboardLayout from "../layouts/DashboardLayout.astro";
+import { VIEWS } from "../lib/views";
+
+const view = VIEWS.find((v) => v.id === "abiertos-cerrados")!;
+---
+
+<DashboardLayout view={view}>
+  <div id="obs-kpis" class="obs-kpi-strip" aria-live="polite">
+    <div class="obs-kpi-cell"><span class="obs-kpi-label">Cargando…</span><span class="obs-kpi-value">—</span></div>
+  </div>
+
+  <div class="obs-grid">
+    <ChartCard
+      title="Cruce con Registros Temáticos 2025"
+      subtitle="Comparativo de casos abiertos y cerrados en los cuatro temas especializados (un mismo caso puede figurar en Violencia Doméstica y Género)."
+      cellId="chart-cruce-tematico"
+      span={7}
+      footnote="Porcentaje de cierre calculado sobre los casos ingresados en 2025."
+    />
+    <ChartCard
+      title="Tiempo hasta el cierre"
+      subtitle="Días transcurridos entre la denuncia y el cierre (casos de 2025 frente a años anteriores cerrados en 2025)."
+      cellId="chart-dias-cierre"
+      span={5}
+    />
+
+    <ChartCard
+      title="Distribución territorial"
+      subtitle="Cobertura nacional por departamento."
+      cellId="chart-mapa"
+      controlsId="map-controls"
+      span={6}
+    />
+    <ChartCard
+      title="Municipios con mayor volumen"
+      subtitle="Desglose de abiertos, cerrados y tasa de cierre por municipio."
+      cellId="chart-municipios"
+      span={6}
+    />
+
+    <ChartCard
+      title="Evolución mensual 2025: ingresos vs. cierres"
+      subtitle="Comparativo mensual de denuncias ingresadas y resoluciones de cierre durante 2025."
+      cellId="chart-mensual"
+      span={6}
+    />
+    <ChartCard
+      title="Top 14 delitos: abiertos vs. cerrados"
+      subtitle="Porcentaje entre paréntesis indica proporción de casos cerrados sobre el total del delito."
+      cellId="chart-top-delitos"
+      span={6}
+    />
+
+    <ChartCard
+      title="Tipo de denuncia y estado"
+      subtitle="Escrita, verbal, acción directa, de oficio y querella."
+      cellId="chart-tipo-denuncia"
+      span={6}
+    />
+    <ChartCard
+      title="Indicadores procesales y sexo de las partes"
+      subtitle="Flagrancia, casos con menores y desagregación por sexo declarado."
+      cellId="chart-perfil-especial"
+      span={6}
+    />
+  </div>
+
+  <script src="../scripts/views/abiertos-cerrados.ts"></script>
+</DashboardLayout>

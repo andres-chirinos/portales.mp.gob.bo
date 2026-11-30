@@ -1,0 +1,50 @@
+---
+import ChartCard from "../components/ChartCard.astro";
+import DashboardLayout from "../layouts/DashboardLayout.astro";
+import { VIEWS } from "../lib/views";
+
+const view = VIEWS.find((v) => v.id === "edictos")!;
+---
+
+<DashboardLayout view={view}>
+  <div id="obs-kpis" class="obs-kpi-strip" aria-live="polite">
+    <div class="obs-kpi-cell"><span class="obs-kpi-label">Cargando…</span><span class="obs-kpi-value">—</span></div>
+  </div>
+
+  <div class="obs-grid">
+    <ChartCard
+      title="Top 12 trámites notificados"
+      subtitle="Resoluciones fiscales, citaciones y actuaciones publicadas por edicto."
+      cellId="chart-actividades"
+      span={7}
+    />
+    <ChartCard
+      title="Distribución por mes de publicación"
+      subtitle="Volumen agrupado por mes de publicación del edicto."
+      cellId="chart-periodo"
+      span={5}
+    />
+
+    <ChartCard
+      title="Edictos por departamento"
+      subtitle="Ubicación oficial declarada en cada notificación."
+      cellId="chart-mapa"
+      span={6}
+    />
+    <ChartCard
+      title="Top 12 oficinas y asientos fiscales"
+      subtitle="Dependencias emisoras con mayor volumen de edictos."
+      cellId="chart-oficinas"
+      span={6}
+    />
+
+    <ChartCard
+      title="Listado de edictos judiciales"
+      subtitle="Detalle filtrable por actividad, departamento, municipio u oficina."
+      cellId="chart-tabla"
+      span={12}
+    />
+  </div>
+
+  <script src="../scripts/views/edictos.ts"></script>
+</DashboardLayout>

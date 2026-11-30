@@ -1,0 +1,43 @@
+---
+import ChartCard from "../components/ChartCard.astro";
+import DashboardLayout from "../layouts/DashboardLayout.astro";
+import { VIEWS } from "../lib/views";
+
+const view = VIEWS.find((v) => v.id === "perdida-dominio")!;
+---
+
+<DashboardLayout view={view}>
+  <div id="obs-kpis" class="obs-kpi-strip" aria-live="polite">
+    <div class="obs-kpi-cell"><span class="obs-kpi-label">Cargando…</span><span class="obs-kpi-value">—</span></div>
+  </div>
+
+  <div class="obs-grid">
+    <ChartCard
+      title="Principales tipos de bienes registrados"
+      subtitle="Top 12 categorías de bienes sujetos a pérdida de dominio."
+      cellId="chart-tipos"
+      span={6}
+    />
+    <ChartCard
+      title="Evolución anual de registros"
+      subtitle="Según fecha de creación en el sistema."
+      cellId="chart-anual"
+      span={6}
+    />
+
+    <ChartCard
+      title="Referencia territorial por departamento"
+      subtitle="Combina ubicación reportada en municipio (13 registros) con estimación según el código de caso."
+      cellId="chart-mapa"
+      span={6}
+    />
+    <ChartCard
+      title="Inventario filtrado de bienes"
+      subtitle="Listado paginado con código de caso y departamento."
+      cellId="chart-tabla"
+      span={6}
+    />
+  </div>
+
+  <script src="../scripts/views/perdida-dominio.ts"></script>
+</DashboardLayout>
