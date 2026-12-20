@@ -363,38 +363,54 @@ def load_existing_rows(
 
 def run_probe(
     cfg: EndpointConfig,
-    timeout: int = 10,
+    timeout: int = 15,
     proxy: str | None = None,
 ) -> dict[str, Any]:
     """Probe live API page 1 without mutating repository files."""
-    session = core.build_session(proxy=proxy, retries=1)
-    try:
-        resp = session.post(
-            cfg.api_url,
-            json={"size": core.DEFAULT_PAGE_SIZE, "page": 1, "where": {}},
-            headers={"Content-Type": "application/json"},
-            timeout=timeout,
+    candidates = core.iter_candidate_proxies(proxy)
+    last_report: dict[str, Any] = {"endpoint": cfg.slug, "url": cfg.api_url, "error": "No proxy candidates"}
+    for candidate in candidates:
+        probe_retries = 4 if candidate else 1
+        session = core.build_session(
+            proxy=candidate if candidate is not None else "",
+            retries=probe_retries,
+            backoff_factor=0.5,
         )
-        body = resp.json() if resp.ok else {}
-        resp_block = body.get("response") or {}
-        data = resp_block.get("data") or []
-        return {
-            "endpoint": cfg.slug,
-            "url": cfg.api_url,
-            "status_code": resp.status_code,
-            "pagination": resp_block.get("pagination"),
-            "page_1_count": len(data),
-            "sample_keys": sorted(data[0].keys()) if data and isinstance(data[0], dict) else [],
-        }
-    except requests.exceptions.ConnectTimeout as exc:
-        return {
-            "endpoint": cfg.slug,
-            "url": cfg.api_url,
-            "error": str(exc),
-            "hint": core.GEO_BLOCK_HINT,
-        }
-    except (requests.RequestException, ValueError) as exc:
-        return {"endpoint": cfg.slug, "url": cfg.api_url, "error": str(exc)}
+        try:
+            resp = session.post(
+                cfg.api_url,
+                json={"size": core.DEFAULT_PAGE_SIZE, "page": 1, "where": {}},
+                headers={"Content-Type": "application/json"},
+                timeout=timeout,
+            )
+            body = resp.json() if resp.ok else {}
+            resp_block = body.get("response") or {}
+            data = resp_block.get("data") or []
+            report: dict[str, Any] = {
+                "endpoint": cfg.slug,
+                "url": cfg.api_url,
+                "status_code": resp.status_code,
+                "pagination": resp_block.get("pagination"),
+                "page_1_count": len(data),
+                "sample_keys": sorted(data[0].keys()) if data and isinstance(data[0], dict) else [],
+            }
+            if candidate:
+                report["proxy"] = core.redact_proxy_url(candidate)
+            return report
+        except requests.exceptions.ConnectTimeout as exc:
+            last_report = {
+                "endpoint": cfg.slug,
+                "url": cfg.api_url,
+                "error": str(exc),
+                "hint": core.GEO_BLOCK_HINT,
+            }
+            if candidate:
+                last_report["proxy"] = core.redact_proxy_url(candidate)
+        except (requests.RequestException, ValueError) as exc:
+            last_report = {"endpoint": cfg.slug, "url": cfg.api_url, "error": str(exc)}
+            if candidate:
+                last_report["proxy"] = core.redact_proxy_url(candidate)
+    return last_report
 
 
 def process_endpoint(
@@ -444,27 +460,48 @@ def process_endpoint(
             deactivate_missing=True,
         )
     else:
-        session = core.build_session(proxy=getattr(args, "proxy", None))
+        candidates = core.iter_candidate_proxies(getattr(args, "proxy", None))
         max_pages = args.max_pages if args.max_pages is not None else cfg.default_max_pages
         checkpoint_path = args.checkpoint
         if checkpoint_path is not None and args.endpoint == "all":
             checkpoint_path = checkpoint_path / f"{cfg.slug}.checkpoint.json"
-        result = core.fetch_all_pages(
-            session=session,
-            api_url=cfg.api_url,
-            pk_fn=cfg.pk_fn,
-            page_size=args.page_size,
-            max_pages=max_pages,
-            start_page=args.start_page,
-            timeout=(
-                args.timeout
-                if getattr(args, "timeout", None) is not None
-                else core.DEFAULT_TIMEOUT
-            ),
-            known_pks=set(prev_by_pk.keys()) if prev_by_pk else None,
-            stop_after_seen_pages=args.stop_after_seen_pages,
-            checkpoint_file=checkpoint_path,
+        effective_timeout = (
+            args.timeout
+            if getattr(args, "timeout", None) is not None
+            else core.DEFAULT_TIMEOUT
         )
+        result: core.FetchResult | None = None
+        last_exc: Exception | None = None
+        for idx, candidate in enumerate(candidates):
+            session = core.build_session(
+                proxy=candidate if candidate is not None else ""
+            )
+            try:
+                result = core.fetch_all_pages(
+                    session=session,
+                    api_url=cfg.api_url,
+                    pk_fn=cfg.pk_fn,
+                    page_size=args.page_size,
+                    max_pages=max_pages,
+                    start_page=args.start_page,
+                    timeout=effective_timeout,
+                    known_pks=set(prev_by_pk.keys()) if prev_by_pk else None,
+                    stop_after_seen_pages=args.stop_after_seen_pages,
+                    checkpoint_file=checkpoint_path,
+                )
+                break
+            except requests.RequestException as exc:
+                last_exc = exc
+                if idx + 1 < len(candidates):
+                    print(
+                        f"[WARN] Endpoint '{cfg.slug}' failed via "
+                        f"{core.redact_proxy_url(candidate) or 'direct'}: {exc}. "
+                        "Trying next proxy...",
+                        file=sys.stderr,
+                    )
+                    continue
+                raise
+        assert result is not None
         raw_pages = result.raw_pages
         fetch_meta = {
             "pages_fetched": result.pages_fetched,

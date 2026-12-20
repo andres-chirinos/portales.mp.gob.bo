@@ -128,18 +128,53 @@ GEO_BLOCK_HINT = (
 )
 
 
+def parse_proxy_list(proxy: str | None = None) -> list[str]:
+    """Parse one or more comma/newline-separated proxy URLs from argument or MP_PROXY_URL."""
+    raw = proxy if proxy is not None else os.environ.get("MP_PROXY_URL", "")
+    seen: set[str] = set()
+    proxies: list[str] = []
+    for token in raw.replace("\n", ",").split(","):
+        cleaned = token.strip()
+        if cleaned and cleaned not in seen:
+            seen.add(cleaned)
+            proxies.append(cleaned)
+    return proxies
+
+
+def iter_candidate_proxies(proxy: str | None = None) -> list[str | None]:
+    """Return ordered list of proxy URLs to attempt, or [None] for direct connection."""
+    proxies = parse_proxy_list(proxy)
+    return list(proxies) if proxies else [None]
+
+
+def redact_proxy_url(proxy_url: str | None) -> str | None:
+    """Remove embedded credentials from a proxy URL before logging."""
+    if not proxy_url:
+        return None
+    if "@" not in proxy_url or "://" not in proxy_url:
+        return proxy_url
+    scheme, rest = proxy_url.split("://", 1)
+    _, host_part = rest.rsplit("@", 1)
+    return f"{scheme}://***@{host_part}"
+
+
 def build_session(
     proxy: str | None = None,
-    retries: int = 4,
+    retries: int | None = None,
+    backoff_factor: float = 1.0,
 ) -> requests.Session:
     """Create an HTTP session with exponential backoff retries and optional proxy."""
-    if retries > 0:
+    proxies = parse_proxy_list(proxy)
+    effective_proxy = proxies[0] if proxies else ""
+    effective_retries = (6 if effective_proxy else 4) if retries is None else retries
+    if effective_retries > 0:
         max_retries: Retry | int = Retry(
-            total=retries,
-            connect=retries,
-            read=retries,
-            status=retries,
-            backoff_factor=1.0,
+            total=effective_retries,
+            connect=effective_retries,
+            read=effective_retries,
+            status=effective_retries,
+            other=effective_retries,
+            backoff_factor=backoff_factor,
             status_forcelist=(429, 500, 502, 503, 504),
             allowed_methods=frozenset({"GET", "POST", "HEAD"}),
             raise_on_status=False,
@@ -150,7 +185,6 @@ def build_session(
     session = requests.Session()
     session.mount("https://", adapter)
     session.mount("http://", adapter)
-    effective_proxy = (proxy or os.environ.get("MP_PROXY_URL") or "").strip()
     if effective_proxy:
         session.proxies.update({"http": effective_proxy, "https": effective_proxy})
     session.headers.update(
@@ -791,36 +825,49 @@ def run_probe(
     proxy: str | None = None,
 ) -> int:
     """Inspect live dataset list, details, and file sizes without mutating disk."""
-    session = build_session(proxy=proxy, retries=1)
+    candidates = iter_candidate_proxies(proxy)
     filters = normalize_filter_tokens(dataset_filter)
-    try:
-        datasets = fetch_dataset_list(session=session, timeout=timeout)
-    except requests.exceptions.ConnectTimeout as exc:
-        print(
-            json.dumps(
-                {
-                    "portal_url": PORTAL_URL,
-                    "list_url": LIST_API_URL,
-                    "error": str(exc),
-                    "hint": GEO_BLOCK_HINT,
-                },
-                ensure_ascii=False,
-                indent=2,
-            )
+    datasets: list[dict[str, Any]] | None = None
+    active_session: requests.Session | None = None
+    active_proxy: str | None = None
+    last_error: dict[str, Any] = {
+        "portal_url": PORTAL_URL,
+        "list_url": LIST_API_URL,
+        "error": "No proxy candidates",
+    }
+
+    for candidate in candidates:
+        probe_retries = 4 if candidate else 1
+        session = build_session(
+            proxy=candidate if candidate is not None else "",
+            retries=probe_retries,
+            backoff_factor=0.5,
         )
-        return 1
-    except (requests.RequestException, ValueError) as exc:
-        print(
-            json.dumps(
-                {
-                    "portal_url": PORTAL_URL,
-                    "list_url": LIST_API_URL,
-                    "error": str(exc),
-                },
-                ensure_ascii=False,
-                indent=2,
-            )
-        )
+        try:
+            datasets = fetch_dataset_list(session=session, timeout=timeout)
+            active_session = session
+            active_proxy = candidate
+            break
+        except requests.exceptions.ConnectTimeout as exc:
+            last_error = {
+                "portal_url": PORTAL_URL,
+                "list_url": LIST_API_URL,
+                "error": str(exc),
+                "hint": GEO_BLOCK_HINT,
+            }
+            if candidate:
+                last_error["proxy"] = redact_proxy_url(candidate)
+        except (requests.RequestException, ValueError) as exc:
+            last_error = {
+                "portal_url": PORTAL_URL,
+                "list_url": LIST_API_URL,
+                "error": str(exc),
+            }
+            if candidate:
+                last_error["proxy"] = redact_proxy_url(candidate)
+
+    if datasets is None or active_session is None:
+        print(json.dumps(last_error, ensure_ascii=False, indent=2))
         return 1
 
     report_items: list[dict[str, Any]] = []
@@ -830,7 +877,7 @@ def run_probe(
             continue
         if filters and slug.lower() not in filters:
             continue
-        meta = fetch_dataset_detail(session=session, dataset_url=slug, timeout=timeout)
+        meta = fetch_dataset_detail(session=active_session, dataset_url=slug, timeout=timeout)
         if meta is None:
             report_items.append({"url": slug, "status": "skipped_422_or_empty"})
             continue
@@ -855,17 +902,14 @@ def run_probe(
             }
         )
 
-    print(
-        json.dumps(
-            {
-                "portal_url": PORTAL_URL,
-                "list_count": len(datasets),
-                "inspected": report_items,
-            },
-            ensure_ascii=False,
-            indent=2,
-        )
-    )
+    payload: dict[str, Any] = {
+        "portal_url": PORTAL_URL,
+        "list_count": len(datasets),
+        "inspected": report_items,
+    }
+    if active_proxy:
+        payload["proxy"] = redact_proxy_url(active_proxy)
+    print(json.dumps(payload, ensure_ascii=False, indent=2))
     return 0
 
 
@@ -918,7 +962,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--proxy",
         type=str,
         default=None,
-        help="Optional HTTP/HTTPS/SOCKS5 proxy URL (overrides MP_PROXY_URL).",
+        help="Optional HTTP/HTTPS/SOCKS proxy URL or comma-separated list (overrides MP_PROXY_URL).",
     )
     parser.add_argument(
         "--force",
@@ -978,13 +1022,38 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     formats = parse_formats(args.formats)
-    session = build_session(proxy=args.proxy)
+    candidates = iter_candidate_proxies(args.proxy)
     effective_timeout = args.timeout if args.timeout is not None else DEFAULT_TIMEOUT
-    try:
-        datasets = fetch_dataset_list(session=session, timeout=effective_timeout)
-    except requests.exceptions.ConnectTimeout as exc:
-        print(f"[ERROR] {exc}\n[HINT] {GEO_BLOCK_HINT}", file=sys.stderr)
-        return 1
+    session: requests.Session | None = None
+    datasets: list[dict[str, Any]] | None = None
+    for idx, candidate in enumerate(candidates):
+        candidate_session = build_session(proxy=candidate if candidate is not None else "")
+        try:
+            datasets = fetch_dataset_list(
+                session=candidate_session, timeout=effective_timeout
+            )
+            session = candidate_session
+            break
+        except requests.exceptions.ConnectTimeout as exc:
+            if idx + 1 < len(candidates):
+                print(
+                    f"[WARN] Datasets list failed via {redact_proxy_url(candidate) or 'direct'}: {exc}. "
+                    "Trying next proxy...",
+                    file=sys.stderr,
+                )
+                continue
+            print(f"[ERROR] {exc}\n[HINT] {GEO_BLOCK_HINT}", file=sys.stderr)
+            return 1
+        except requests.RequestException as exc:
+            if idx + 1 < len(candidates):
+                print(
+                    f"[WARN] Datasets list failed via {redact_proxy_url(candidate) or 'direct'}: {exc}. "
+                    "Trying next proxy...",
+                    file=sys.stderr,
+                )
+                continue
+            raise
+    assert session is not None and datasets is not None
     summary = []
     skipped_422: list[str] = []
 
