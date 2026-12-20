@@ -466,3 +466,51 @@ def test_extractor_workflows_parse_and_fallback_to_ubuntu() -> None:
     deploy = yaml.safe_load((workflows_dir / "deploy.yml").read_text(encoding="utf-8"))
     assert deploy["jobs"]["build-and-deploy"]["runs-on"] == "ubuntu-latest"
 
+
+def test_multi_proxy_parsing_and_failover(monkeypatch: object) -> None:
+    """run_probe fails over across comma-separated proxies and redacts credentials."""
+    import requests
+
+    assert core.parse_proxy_list("socks4://a:1, http://b:2 , socks4://a:1") == [
+        "socks4://a:1",
+        "http://b:2",
+    ]
+    assert core.redact_proxy_url("http://user:secret@1.2.3.4:8080") == "http://***@1.2.3.4:8080"
+
+    tried: list[str] = []
+
+    class _FailoverSession:
+        def __init__(self, proxy: str) -> None:
+            self.proxy = proxy
+
+        def post(self, *args: object, **kwargs: object) -> object:
+            tried.append(self.proxy)
+            if self.proxy == "socks4://dead:1":
+                raise requests.exceptions.ConnectionError("Connection reset by peer")
+            resp = _FakeResponse(
+                {
+                    "response": {
+                        "data": [{"id": 1}],
+                        "pagination": {"page": 1, "size": 50, "total": 1},
+                    }
+                }
+            )
+            resp.ok = True  # type: ignore[attr-defined]
+            return resp
+
+    monkeypatch.setattr(
+        core,
+        "build_session",
+        lambda proxy=None, **kwargs: _FailoverSession(proxy or ""),
+    )
+
+    report = cli.run_probe(
+        cli.ENDPOINTS["perdida-dominio-bienes"],
+        timeout=5,
+        proxy="socks4://dead:1,socks4://good:2",
+    )
+    assert tried == ["socks4://dead:1", "socks4://good:2"]
+    assert report["status_code"] == 200
+    assert report["proxy"] == "socks4://good:2"
+
+

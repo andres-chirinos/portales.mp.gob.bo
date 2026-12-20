@@ -86,18 +86,53 @@ def normalize_timestamp(value: str | None, fallback: str) -> str:
     return dt.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
 
 
+def parse_proxy_list(proxy: str | None = None) -> list[str]:
+    """Parse one or more comma/newline-separated proxy URLs from argument or MP_PROXY_URL."""
+    raw = proxy if proxy is not None else os.environ.get("MP_PROXY_URL", "")
+    seen: set[str] = set()
+    proxies: list[str] = []
+    for token in raw.replace("\n", ",").split(","):
+        cleaned = token.strip()
+        if cleaned and cleaned not in seen:
+            seen.add(cleaned)
+            proxies.append(cleaned)
+    return proxies
+
+
+def iter_candidate_proxies(proxy: str | None = None) -> list[str | None]:
+    """Return ordered list of proxy URLs to attempt, or [None] for direct connection."""
+    proxies = parse_proxy_list(proxy)
+    return list(proxies) if proxies else [None]
+
+
+def redact_proxy_url(proxy_url: str | None) -> str | None:
+    """Remove embedded credentials from a proxy URL before logging."""
+    if not proxy_url:
+        return None
+    if "@" not in proxy_url or "://" not in proxy_url:
+        return proxy_url
+    scheme, rest = proxy_url.split("://", 1)
+    _, host_part = rest.rsplit("@", 1)
+    return f"{scheme}://***@{host_part}"
+
+
 def build_session(
     proxy: str | None = None,
-    retries: int = 4,
+    retries: int | None = None,
+    backoff_factor: float = 1.0,
 ) -> requests.Session:
     """Create an HTTP session with exponential backoff retries and optional proxy."""
-    if retries > 0:
+    proxies = parse_proxy_list(proxy)
+    effective_proxy = proxies[0] if proxies else ""
+    effective_retries = (6 if effective_proxy else 4) if retries is None else retries
+    if effective_retries > 0:
         max_retries: Retry | int = Retry(
-            total=retries,
-            connect=retries,
-            read=retries,
-            status=retries,
-            backoff_factor=1.0,
+            total=effective_retries,
+            connect=effective_retries,
+            read=effective_retries,
+            status=effective_retries,
+            other=effective_retries,
+            backoff_factor=backoff_factor,
             status_forcelist=(429, 500, 502, 503, 504),
             allowed_methods=frozenset({"GET", "POST", "HEAD"}),
             raise_on_status=False,
@@ -108,7 +143,6 @@ def build_session(
     session = requests.Session()
     session.mount("https://", adapter)
     session.mount("http://", adapter)
-    effective_proxy = (proxy or os.environ.get("MP_PROXY_URL") or "").strip()
     if effective_proxy:
         session.proxies.update({"http": effective_proxy, "https": effective_proxy})
     session.headers.update(
@@ -547,63 +581,86 @@ def sync_okf_metadata(
 
 
 def run_probe(
-    timeout: int = 10,
+    timeout: int = 15,
     proxy: str | None = None,
 ) -> int:
     """Probe live portal HTML, API page 1, and sample photo URL without mutating files."""
-    session = build_session(proxy=proxy, retries=1)
+    candidates = iter_candidate_proxies(proxy)
     report: dict[str, Any] = {}
 
-    try:
-        portal_resp = session.get(PORTAL_URL, timeout=timeout)
-        report["portal"] = {
-            "url": PORTAL_URL,
-            "status_code": portal_resp.status_code,
-            "content_type": portal_resp.headers.get("Content-Type"),
-            "bytes": len(portal_resp.content),
-        }
-    except requests.exceptions.ConnectTimeout as exc:
-        report["portal"] = {"url": PORTAL_URL, "error": str(exc), "hint": GEO_BLOCK_HINT}
-    except requests.RequestException as exc:
-        report["portal"] = {"url": PORTAL_URL, "error": str(exc)}
-
-    sample_photo_id: str | None = None
-    try:
-        api_resp = session.post(
-            API_URL,
-            json={"size": DEFAULT_PAGE_SIZE, "page": 1, "where": {}},
-            headers={"Content-Type": "application/json"},
-            timeout=timeout,
+    for candidate in candidates:
+        probe_retries = 4 if candidate else 1
+        session = build_session(
+            proxy=candidate if candidate is not None else "",
+            retries=probe_retries,
+            backoff_factor=0.5,
         )
-        api_json = api_resp.json() if api_resp.ok else {}
-        resp_block = api_json.get("response") or {}
-        data = resp_block.get("data") or []
-        if data and isinstance(data[0], dict):
-            sample_photo_id = data[0].get("fotografiaMsFileId")
-        report["api"] = {
-            "url": API_URL,
-            "status_code": api_resp.status_code,
-            "pagination": resp_block.get("pagination"),
-            "page_1_count": len(data),
-            "sample_keys": sorted(data[0].keys()) if data else [],
-        }
-    except requests.exceptions.ConnectTimeout as exc:
-        report["api"] = {"url": API_URL, "error": str(exc), "hint": GEO_BLOCK_HINT}
-    except (requests.RequestException, ValueError) as exc:
-        report["api"] = {"url": API_URL, "error": str(exc)}
+        attempt_report: dict[str, Any] = {}
+        if candidate:
+            attempt_report["proxy"] = redact_proxy_url(candidate)
 
-    if sample_photo_id:
-        photo_url = f"{FILES_BASE_URL}/{sample_photo_id}"
         try:
-            photo_resp = session.head(photo_url, timeout=timeout, allow_redirects=True)
-            report["sample_photo"] = {
-                "url": photo_url,
-                "status_code": photo_resp.status_code,
-                "content_type": photo_resp.headers.get("Content-Type"),
-                "content_length": photo_resp.headers.get("Content-Length"),
+            portal_resp = session.get(PORTAL_URL, timeout=timeout)
+            attempt_report["portal"] = {
+                "url": PORTAL_URL,
+                "status_code": portal_resp.status_code,
+                "content_type": portal_resp.headers.get("Content-Type"),
+                "bytes": len(portal_resp.content),
+            }
+        except requests.exceptions.ConnectTimeout as exc:
+            attempt_report["portal"] = {
+                "url": PORTAL_URL,
+                "error": str(exc),
+                "hint": GEO_BLOCK_HINT,
             }
         except requests.RequestException as exc:
-            report["sample_photo"] = {"url": photo_url, "error": str(exc)}
+            attempt_report["portal"] = {"url": PORTAL_URL, "error": str(exc)}
+
+        sample_photo_id: str | None = None
+        try:
+            api_resp = session.post(
+                API_URL,
+                json={"size": DEFAULT_PAGE_SIZE, "page": 1, "where": {}},
+                headers={"Content-Type": "application/json"},
+                timeout=timeout,
+            )
+            api_json = api_resp.json() if api_resp.ok else {}
+            resp_block = api_json.get("response") or {}
+            data = resp_block.get("data") or []
+            if data and isinstance(data[0], dict):
+                sample_photo_id = data[0].get("fotografiaMsFileId")
+            attempt_report["api"] = {
+                "url": API_URL,
+                "status_code": api_resp.status_code,
+                "pagination": resp_block.get("pagination"),
+                "page_1_count": len(data),
+                "sample_keys": sorted(data[0].keys()) if data else [],
+            }
+        except requests.exceptions.ConnectTimeout as exc:
+            attempt_report["api"] = {
+                "url": API_URL,
+                "error": str(exc),
+                "hint": GEO_BLOCK_HINT,
+            }
+        except (requests.RequestException, ValueError) as exc:
+            attempt_report["api"] = {"url": API_URL, "error": str(exc)}
+
+        if sample_photo_id:
+            photo_url = f"{FILES_BASE_URL}/{sample_photo_id}"
+            try:
+                photo_resp = session.head(photo_url, timeout=timeout, allow_redirects=True)
+                attempt_report["sample_photo"] = {
+                    "url": photo_url,
+                    "status_code": photo_resp.status_code,
+                    "content_type": photo_resp.headers.get("Content-Type"),
+                    "content_length": photo_resp.headers.get("Content-Length"),
+                }
+            except requests.RequestException as exc:
+                attempt_report["sample_photo"] = {"url": photo_url, "error": str(exc)}
+
+        report = attempt_report
+        if "error" not in report.get("api", {}):
+            break
 
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0 if "error" not in report.get("api", {}) else 1
@@ -652,13 +709,13 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--timeout",
         type=int,
         default=None,
-        help="HTTP timeout in seconds (default: 30 for extraction, 10 for --probe).",
+        help="HTTP timeout in seconds (default: 30 for extraction, 15 for --probe).",
     )
     parser.add_argument(
         "--proxy",
         type=str,
         default=None,
-        help="Optional HTTP/HTTPS/SOCKS5 proxy URL (overrides MP_PROXY_URL).",
+        help="Optional HTTP/HTTPS/SOCKS proxy URL or comma-separated list (overrides MP_PROXY_URL).",
     )
     parser.add_argument(
         "--no-sync-metadata",
@@ -679,7 +736,7 @@ def main(argv: list[str] | None = None) -> int:
     data_dir: Path = args.data_dir
 
     if args.probe:
-        probe_timeout = args.timeout if args.timeout is not None else 10
+        probe_timeout = args.timeout if args.timeout is not None else 15
         return run_probe(timeout=probe_timeout, proxy=args.proxy)
 
     run_ts = utc_now_iso()
@@ -705,18 +762,39 @@ def main(argv: list[str] | None = None) -> int:
             preserve_existing_last_seen=True,
         )
     else:
-        session = build_session(proxy=args.proxy)
+        candidates = iter_candidate_proxies(args.proxy)
         effective_timeout = args.timeout if args.timeout is not None else DEFAULT_TIMEOUT
-        try:
-            fetched_items, raw_pages = fetch_all_pages(
-                session=session,
-                page_size=args.page_size,
-                max_pages=args.max_pages,
-                timeout=effective_timeout,
-            )
-        except requests.exceptions.ConnectTimeout as exc:
-            print(f"[ERROR] {exc}\n[HINT] {GEO_BLOCK_HINT}", file=sys.stderr)
-            return 1
+        fetched_items = []
+        raw_pages = []
+        for idx, candidate in enumerate(candidates):
+            session = build_session(proxy=candidate if candidate is not None else "")
+            try:
+                fetched_items, raw_pages = fetch_all_pages(
+                    session=session,
+                    page_size=args.page_size,
+                    max_pages=args.max_pages,
+                    timeout=effective_timeout,
+                )
+                break
+            except requests.exceptions.ConnectTimeout as exc:
+                if idx + 1 < len(candidates):
+                    print(
+                        f"[WARN] Fetch failed via {redact_proxy_url(candidate) or 'direct'}: {exc}. "
+                        "Trying next proxy...",
+                        file=sys.stderr,
+                    )
+                    continue
+                print(f"[ERROR] {exc}\n[HINT] {GEO_BLOCK_HINT}", file=sys.stderr)
+                return 1
+            except requests.RequestException as exc:
+                if idx + 1 < len(candidates):
+                    print(
+                        f"[WARN] Fetch failed via {redact_proxy_url(candidate) or 'direct'}: {exc}. "
+                        "Trying next proxy...",
+                        file=sys.stderr,
+                    )
+                    continue
+                raise
         rows, change_stats = merge_records(
             fetched_items,
             prev_by_id,

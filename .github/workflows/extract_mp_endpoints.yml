@@ -37,7 +37,7 @@ jobs:
   extract:
     runs-on: ${{ vars.EXTRACTOR_RUNNER || 'ubuntu-latest' }}
     env:
-      MP_PROXY_URL: ${{ secrets.MP_PROXY_URL || vars.MP_PROXY_URL || ((vars.EXTRACTOR_RUNNER == '' || vars.EXTRACTOR_RUNNER == 'ubuntu-latest') && 'socks4://190.104.8.142:14888' || '') }}
+      MP_PROXY_URL: ${{ secrets.MP_PROXY_URL || ((vars.EXTRACTOR_RUNNER == '' || vars.EXTRACTOR_RUNNER == 'ubuntu-latest') && (vars.MP_PROXY_URL != '' && format('{0},socks4://200.105.192.6:5678,http://200.58.180.75:999,http://49.0.190.114:3128', vars.MP_PROXY_URL) || 'socks4://190.104.8.142:14888,socks4://200.105.192.6:5678,http://200.58.180.75:999,http://49.0.190.114:3128') || vars.MP_PROXY_URL) }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -70,7 +70,7 @@ jobs:
           if [ "${PROBE_TARGET}" = "all" ]; then
             PROBE_TARGET="perdida-dominio-bienes"
           fi
-          python scripts/extract_mp_endpoints.py --endpoint "${PROBE_TARGET}" --probe --timeout 10
+          python scripts/extract_mp_endpoints.py --endpoint "${PROBE_TARGET}" --probe --timeout 15
 
       - name: Extract Perdida de Dominio de Bienes
         if: ${{ inputs.target == 'all' || inputs.target == 'perdida-dominio-bienes' || github.event_name == 'schedule' }}

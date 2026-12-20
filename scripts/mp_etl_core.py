@@ -72,18 +72,53 @@ def normalize_timestamp(value: str | None, fallback: str) -> str:
     return dt.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
 
 
+def parse_proxy_list(proxy: str | None = None) -> list[str]:
+    """Parse one or more comma/newline-separated proxy URLs from argument or MP_PROXY_URL."""
+    raw = proxy if proxy is not None else os.environ.get("MP_PROXY_URL", "")
+    seen: set[str] = set()
+    proxies: list[str] = []
+    for token in raw.replace("\n", ",").split(","):
+        cleaned = token.strip()
+        if cleaned and cleaned not in seen:
+            seen.add(cleaned)
+            proxies.append(cleaned)
+    return proxies
+
+
+def iter_candidate_proxies(proxy: str | None = None) -> list[str | None]:
+    """Return ordered list of proxy URLs to attempt, or [None] for direct connection."""
+    proxies = parse_proxy_list(proxy)
+    return list(proxies) if proxies else [None]
+
+
+def redact_proxy_url(proxy_url: str | None) -> str | None:
+    """Remove embedded credentials from a proxy URL before logging."""
+    if not proxy_url:
+        return None
+    if "@" not in proxy_url or "://" not in proxy_url:
+        return proxy_url
+    scheme, rest = proxy_url.split("://", 1)
+    _, host_part = rest.rsplit("@", 1)
+    return f"{scheme}://***@{host_part}"
+
+
 def build_session(
     proxy: str | None = None,
-    retries: int = 4,
+    retries: int | None = None,
+    backoff_factor: float = 1.0,
 ) -> requests.Session:
     """Create an HTTP session with exponential backoff retries and optional proxy."""
-    if retries > 0:
+    proxies = parse_proxy_list(proxy)
+    effective_proxy = proxies[0] if proxies else ""
+    effective_retries = (6 if effective_proxy else 4) if retries is None else retries
+    if effective_retries > 0:
         max_retries: Retry | int = Retry(
-            total=retries,
-            connect=retries,
-            read=retries,
-            status=retries,
-            backoff_factor=1.0,
+            total=effective_retries,
+            connect=effective_retries,
+            read=effective_retries,
+            status=effective_retries,
+            other=effective_retries,
+            backoff_factor=backoff_factor,
             status_forcelist=(429, 500, 502, 503, 504),
             allowed_methods=frozenset({"GET", "POST", "HEAD"}),
             raise_on_status=False,
@@ -94,7 +129,6 @@ def build_session(
     session = requests.Session()
     session.mount("https://", adapter)
     session.mount("http://", adapter)
-    effective_proxy = (proxy or os.environ.get("MP_PROXY_URL") or "").strip()
     if effective_proxy:
         session.proxies.update({"http": effective_proxy, "https": effective_proxy})
     session.headers.update(
