@@ -32,7 +32,7 @@ temporal:
   timezone: America/La_Paz
 generated:
   by: process:extract_mp_endpoints
-  at: '2026-11-29T05:08:35Z'
+  at: '2026-12-20T17:01:24Z'
 freshness:
   cadence: P1D
 sources:
@@ -107,11 +107,11 @@ semantic_fields:
   aggregation_behavior: none
 lineage:
   version: 1.0.0
-  updated_at: '2026-11-29T05:08:35Z'
+  updated_at: '2026-12-20T17:01:24Z'
   transformations:
   - step: extract_api
     tool: scripts/extract_mp_endpoints.py
-    hash: sha256:aabec5232afc67a4ee737881dff2b71d31719be081412e3d8796ce8da2a50ccc
+    hash: sha256:f5e3b177f6fa0e3a83c885d5f9f6855969c5d3c1400701a706549ffe88396a56
 ---
 
 # Personas en Rebeldía (API) — Ministerio Público
