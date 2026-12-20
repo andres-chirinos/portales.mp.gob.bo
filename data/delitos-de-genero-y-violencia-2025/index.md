@@ -4,8 +4,9 @@ type: dcat:Dataset
 id: delitos-de-genero-y-violencia-2025
 nature: tabular
 title: Delitos de Género y Violencia 2025 — Ministerio Público
-description: Registros temporalizados de denuncias por delitos de género, violencia familiar
-  y violencia sexual publicados por el Ministerio Público de Bolivia en la gestión 2025.
+description: Registros temporalizados de denuncias por delitos de género, violencia
+  familiar y violencia sexual publicados por el Ministerio Público de Bolivia en la
+  gestión 2025.
 license: CC0-1.0
 status: active
 tags:
@@ -36,13 +37,14 @@ temporal:
   timezone: America/La_Paz
 generated:
   by: process:extract_datasets
-  at: '2026-11-29T04:53:43Z'
+  at: '2026-12-20T17:20:27Z'
 freshness:
   cadence: P7D
 sources:
 - id: mp-datasets-delitos-de-genero-y-violencia-2025
   resource: https://portales.mp.gob.bo/datasets/delitos-de-genero-y-violencia-2025
-  title: Portal Datos Abiertos Ministerio Público — Delitos de Género y Violencia 2025
+  title: Portal Datos Abiertos Ministerio Público — Delitos de Género y Violencia
+    2025
 contracts:
 - type: datapackage
   path: ./datapackage.yaml
@@ -118,32 +120,36 @@ semantic_fields:
     alt_labels:
     - Acoso Político contra Mujeres Art. 148 bis
     notation: Acoso Político contra Mujeres, Art.148 bis
-  - raw_value: Contacto con niñas, niños o adolescentes con fines sexuales a través de Tecnologías
-      de la Información y Comunicación, Art. 312 Quinquies
+  - raw_value: Contacto con niñas, niños o adolescentes con fines sexuales a través
+      de Tecnologías de la Información y Comunicación, Art. 312 Quinquies
     concept_id: delitos-de-genero-y-violencia-2025:concepts/delito_contacto_nna_tic_312_quinquies.md
     pref_label: Contacto NNA con Fines Sexuales vía TIC (Art. 312 Quinquies CP)
     alt_labels:
     - Grooming TIC Art. 312 Quinquies
-    notation: Contacto con niñas, niños o adolescentes con fines sexuales a través de Tecnologías
-      de la Información y Comunicación, Art. 312 Quinquies
+    notation: Contacto con niñas, niños o adolescentes con fines sexuales a través
+      de Tecnologías de la Información y Comunicación, Art. 312 Quinquies
   - raw_value: Lesiones graves y leves, (Razón de Genero) Art.271
     concept_id: delitos-de-genero-y-violencia-2025:concepts/delito_lesiones_genero_271.md
     pref_label: Lesiones Graves y Leves por Razón de Género (Art. 271 CP)
     alt_labels:
     - Lesiones Razón de Género Art. 271
     notation: Lesiones graves y leves, (Razón de Genero) Art.271
-  - raw_value: Exposición a contenido sexual a niñas, niños o adolescentes, Art. 318 Bis
+  - raw_value: Exposición a contenido sexual a niñas, niños o adolescentes, Art. 318
+      Bis
     concept_id: delitos-de-genero-y-violencia-2025:concepts/delito_exposicion_sexual_nna_318_bis.md
     pref_label: Exposición a Contenido Sexual a NNA (Art. 318 Bis CP)
     alt_labels:
     - Exposición contenido sexual Art. 318 Bis
-    notation: Exposición a contenido sexual a niñas, niños o adolescentes, Art. 318 Bis
-  - raw_value: Abuso sexual de niñas, niños o adolescentes por medios digitales, Art. 312 Sexies
+    notation: Exposición a contenido sexual a niñas, niños o adolescentes, Art. 318
+      Bis
+  - raw_value: Abuso sexual de niñas, niños o adolescentes por medios digitales, Art.
+      312 Sexies
     concept_id: delitos-de-genero-y-violencia-2025:concepts/delito_abuso_sexual_digital_312_sexies.md
     pref_label: Abuso Sexual NNA por Medios Digitales (Art. 312 Sexies CP)
     alt_labels:
     - Abuso sexual digital Art. 312 Sexies
-    notation: Abuso sexual de niñas, niños o adolescentes por medios digitales, Art. 312 Sexies
+    notation: Abuso sexual de niñas, niños o adolescentes por medios digitales, Art.
+      312 Sexies
   - raw_value: Actos Sexuales Abusivos, Art.312 Bis.
     concept_id: delitos-de-genero-y-violencia-2025:concepts/delito_actos_sexuales_abusivos_312_bis.md
     pref_label: Actos Sexuales Abusivos (Art. 312 Bis CP)
@@ -474,11 +480,11 @@ semantic_fields:
     notation: Doctorado
 lineage:
   version: 1.0.0
-  updated_at: '2026-11-29T04:53:43Z'
+  updated_at: '2026-12-20T17:20:27Z'
   transformations:
   - step: extract_datasets_portal
     tool: scripts/extract_datasets.py
-    hash: sha256:d51a51398e3b45d5df5c1b2aa36882a914fe15bdea9211c03fcf9d2816437618
+    hash: sha256:de9942be31013ecd15bbc477464bafc43a0a42e7dcccf9b8ed21185140e4d8eb
 ---
 
 # Delitos de Género y Violencia 2025 — Ministerio Público
