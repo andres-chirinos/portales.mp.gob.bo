@@ -121,22 +121,38 @@ def normalize_filter_tokens(dataset_filter: str | None) -> set[str]:
     return expanded
 
 
-def build_session() -> requests.Session:
-    """Create an HTTP session with exponential backoff retries."""
-    retry = Retry(
-        total=4,
-        connect=4,
-        read=4,
-        status=4,
-        backoff_factor=1.0,
-        status_forcelist=(429, 500, 502, 503, 504),
-        allowed_methods=frozenset({"GET", "POST", "HEAD"}),
-        raise_on_status=False,
-    )
-    adapter = HTTPAdapter(max_retries=retry)
+GEO_BLOCK_HINT = (
+    "Connection timed out reaching MP/Fiscalia Bolivia servers (mp.gob.bo / fiscalia.gob.bo). "
+    "These hosts drop connections from non-Bolivian/cloud IPs. Run on a self-hosted runner "
+    "in Bolivia or configure MP_PROXY_URL / --proxy with a Bolivian proxy."
+)
+
+
+def build_session(
+    proxy: str | None = None,
+    retries: int = 4,
+) -> requests.Session:
+    """Create an HTTP session with exponential backoff retries and optional proxy."""
+    if retries > 0:
+        max_retries: Retry | int = Retry(
+            total=retries,
+            connect=retries,
+            read=retries,
+            status=retries,
+            backoff_factor=1.0,
+            status_forcelist=(429, 500, 502, 503, 504),
+            allowed_methods=frozenset({"GET", "POST", "HEAD"}),
+            raise_on_status=False,
+        )
+    else:
+        max_retries = 0
+    adapter = HTTPAdapter(max_retries=max_retries)
     session = requests.Session()
     session.mount("https://", adapter)
     session.mount("http://", adapter)
+    effective_proxy = (proxy or os.environ.get("MP_PROXY_URL") or "").strip()
+    if effective_proxy:
+        session.proxies.update({"http": effective_proxy, "https": effective_proxy})
     session.headers.update(
         {
             "User-Agent": "portales-mp-gob-bo-etl/1.0",
@@ -771,12 +787,41 @@ def discover_local_dataset_dirs(
 
 def run_probe(
     dataset_filter: str | None = None,
-    timeout: int = DEFAULT_TIMEOUT,
+    timeout: int = 15,
+    proxy: str | None = None,
 ) -> int:
     """Inspect live dataset list, details, and file sizes without mutating disk."""
-    session = build_session()
+    session = build_session(proxy=proxy, retries=1)
     filters = normalize_filter_tokens(dataset_filter)
-    datasets = fetch_dataset_list(session=session, timeout=timeout)
+    try:
+        datasets = fetch_dataset_list(session=session, timeout=timeout)
+    except requests.exceptions.ConnectTimeout as exc:
+        print(
+            json.dumps(
+                {
+                    "portal_url": PORTAL_URL,
+                    "list_url": LIST_API_URL,
+                    "error": str(exc),
+                    "hint": GEO_BLOCK_HINT,
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+        )
+        return 1
+    except (requests.RequestException, ValueError) as exc:
+        print(
+            json.dumps(
+                {
+                    "portal_url": PORTAL_URL,
+                    "list_url": LIST_API_URL,
+                    "error": str(exc),
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+        )
+        return 1
 
     report_items: list[dict[str, Any]] = []
     for entry in datasets:
@@ -864,6 +909,18 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Comma-separated formats to download in live mode (default: csv; or all).",
     )
     parser.add_argument(
+        "--timeout",
+        type=int,
+        default=None,
+        help="HTTP timeout in seconds (default: 60 for extraction, 15 for --probe).",
+    )
+    parser.add_argument(
+        "--proxy",
+        type=str,
+        default=None,
+        help="Optional HTTP/HTTPS/SOCKS5 proxy URL (overrides MP_PROXY_URL).",
+    )
+    parser.add_argument(
         "--force",
         action="store_true",
         help="Force re-download even when local file byte size matches upstream.",
@@ -885,7 +942,12 @@ def main(argv: list[str] | None = None) -> int:
     """CLI entrypoint."""
     args = parse_args(argv)
     if args.probe:
-        return run_probe(dataset_filter=args.dataset)
+        probe_timeout = args.timeout if args.timeout is not None else 15
+        return run_probe(
+            dataset_filter=args.dataset,
+            timeout=probe_timeout,
+            proxy=args.proxy,
+        )
 
     sync_ts = utc_now_iso()
     script_path = Path(__file__).resolve()
@@ -916,8 +978,13 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     formats = parse_formats(args.formats)
-    session = build_session()
-    datasets = fetch_dataset_list(session=session)
+    session = build_session(proxy=args.proxy)
+    effective_timeout = args.timeout if args.timeout is not None else DEFAULT_TIMEOUT
+    try:
+        datasets = fetch_dataset_list(session=session, timeout=effective_timeout)
+    except requests.exceptions.ConnectTimeout as exc:
+        print(f"[ERROR] {exc}\n[HINT] {GEO_BLOCK_HINT}", file=sys.stderr)
+        return 1
     summary = []
     skipped_422: list[str] = []
 
@@ -929,20 +996,31 @@ def main(argv: list[str] | None = None) -> int:
         if filters and clean_slug not in filters and slug.lower() not in filters:
             continue
 
-        meta = fetch_dataset_detail(session=session, dataset_url=slug)
+        try:
+            meta = fetch_dataset_detail(
+                session=session, dataset_url=slug, timeout=effective_timeout
+            )
+        except requests.exceptions.ConnectTimeout as exc:
+            print(f"[ERROR] {exc}\n[HINT] {GEO_BLOCK_HINT}", file=sys.stderr)
+            return 1
         if meta is None:
             skipped_422.append(slug)
             continue
 
         dataset_dir = resolve_dataset_dir(slug, data_root=args.data_root)
         dataset_dir.mkdir(parents=True, exist_ok=True)
-        downloads = download_dataset_files(
-            session=session,
-            meta=meta,
-            dataset_dir=dataset_dir,
-            formats=formats,
-            force=args.force,
-        )
+        try:
+            downloads = download_dataset_files(
+                session=session,
+                meta=meta,
+                dataset_dir=dataset_dir,
+                formats=formats,
+                force=args.force,
+                timeout=effective_timeout,
+            )
+        except requests.exceptions.ConnectTimeout as exc:
+            print(f"[ERROR] {exc}\n[HINT] {GEO_BLOCK_HINT}", file=sys.stderr)
+            return 1
 
         any_changed = any(d["changed"] for d in downloads)
         csv_path = _find_primary_csv(dataset_dir)

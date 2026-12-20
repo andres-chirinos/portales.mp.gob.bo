@@ -411,3 +411,58 @@ def test_edictos_monthly_partitions_and_metadata_sync(tmp_path: Path) -> None:
     assert "sha256:old" not in idx_text
     log_text = (tmp_path / "log.md").read_text(encoding="utf-8")
     assert "+3 nuevos" in log_text
+
+
+def test_build_session_proxy_and_retries(monkeypatch: object) -> None:
+    """build_session honors explicit proxy, MP_PROXY_URL env var, and retries=0."""
+    monkeypatch.setenv("MP_PROXY_URL", "socks5h://127.0.0.1:1080")
+    s_env = core.build_session(retries=0)
+    assert s_env.proxies["https"] == "socks5h://127.0.0.1:1080"
+    assert s_env.proxies["http"] == "socks5h://127.0.0.1:1080"
+
+    s_explicit = core.build_session(proxy="http://10.0.0.2:8080")
+    assert s_explicit.proxies["https"] == "http://10.0.0.2:8080"
+
+
+def test_run_probe_and_main_handle_connect_timeout(
+    monkeypatch: object, capsys: object
+) -> None:
+    """run_probe and main handle ConnectTimeout cleanly with geo-block hint."""
+    import requests
+
+    class _TimeoutSession:
+        def post(self, *args: object, **kwargs: object) -> object:
+            raise requests.exceptions.ConnectTimeout("connect timeout=10")
+
+    monkeypatch.setattr(core, "build_session", lambda **kwargs: _TimeoutSession())
+
+    report = cli.run_probe(cli.ENDPOINTS["perdida-dominio-bienes"], timeout=5)
+    assert report["endpoint"] == "perdida-dominio-bienes"
+    assert "connect timeout=10" in report["error"]
+    assert "Bolivia" in report["hint"]
+
+    rc = cli.main(["--endpoint", "perdida-dominio-bienes", "--timeout", "5"])
+    assert rc == 1
+    err = capsys.readouterr().err
+    assert "[HINT]" in err
+    assert "Bolivia" in err
+
+
+def test_extractor_workflows_parse_and_fallback_to_ubuntu() -> None:
+    """All extractor workflows are valid YAML defaulting to ubuntu-latest with EXTRACTOR_RUNNER override."""
+    workflows_dir = REPO_ROOT / ".github" / "workflows"
+    for name in (
+        "extract_mp_endpoints.yml",
+        "extract_personas_desaparecidas.yml",
+        "extract_datasets.yml",
+    ):
+        wf = yaml.safe_load((workflows_dir / name).read_text(encoding="utf-8"))
+        job = wf["jobs"]["extract"]
+        assert "vars.EXTRACTOR_RUNNER" in job["runs-on"]
+        assert "ubuntu-latest" in job["runs-on"]
+        assert "MP_PROXY_URL" in job["env"]
+        assert "concurrency" in wf
+
+    deploy = yaml.safe_load((workflows_dir / "deploy.yml").read_text(encoding="utf-8"))
+    assert deploy["jobs"]["build-and-deploy"]["runs-on"] == "ubuntu-latest"
+

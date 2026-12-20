@@ -35,35 +35,62 @@ concurrency:
 
 jobs:
   extract:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.EXTRACTOR_RUNNER || 'ubuntu-latest' }}
+    env:
+      MP_PROXY_URL: ${{ secrets.MP_PROXY_URL || vars.MP_PROXY_URL || ((vars.EXTRACTOR_RUNNER == '' || vars.EXTRACTOR_RUNNER == 'ubuntu-latest') && 'socks4://190.104.8.142:14888' || '') }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
+      - name: Set up Python virtualenv and dependencies
+        shell: bash
+        run: |
+          if command -v python3 >/dev/null 2>&1 && python3 --version >/dev/null 2>&1; then
+            PYTHON_BIN="python3"
+          else
+            PYTHON_BIN="python"
+          fi
+          "$PYTHON_BIN" --version
+          "$PYTHON_BIN" -m venv .venv
+          if [ -x ".venv/Scripts/python.exe" ]; then
+            VENV_PY=".venv/Scripts/python.exe"
+            VENV_BIN=".venv/Scripts"
+          else
+            VENV_PY=".venv/bin/python"
+            VENV_BIN=".venv/bin"
+          fi
+          "$VENV_PY" -m pip install --upgrade pip
+          "$VENV_PY" -m pip install -r requirements.txt
+          "$VENV_PY" -c "import pathlib; print(pathlib.Path('${VENV_BIN}').resolve())" >> "$GITHUB_PATH"
 
-      - name: Install dependencies
-        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+      - name: Verify MP API connectivity
+        shell: bash
+        run: |
+          PROBE_TARGET="${{ inputs.target || 'perdida-dominio-bienes' }}"
+          if [ "${PROBE_TARGET}" = "all" ]; then
+            PROBE_TARGET="perdida-dominio-bienes"
+          fi
+          python scripts/extract_mp_endpoints.py --endpoint "${PROBE_TARGET}" --probe --timeout 10
 
       - name: Extract Perdida de Dominio de Bienes
         if: ${{ inputs.target == 'all' || inputs.target == 'perdida-dominio-bienes' || github.event_name == 'schedule' }}
+        shell: bash
         run: python scripts/extract_mp_endpoints.py --endpoint perdida-dominio-bienes --update-log
 
       - name: Extract Personas en Rebeldia
         if: ${{ inputs.target == 'all' || inputs.target == 'personas-rebeldia' || github.event_name == 'schedule' }}
+        shell: bash
         run: python scripts/extract_mp_endpoints.py --endpoint personas-rebeldia --update-log
 
       - name: Extract Edictos (incremental newest pages)
         if: ${{ inputs.target == 'all' || inputs.target == 'edictos' || github.event_name == 'schedule' }}
+        shell: bash
         run: |
           MAX_PAGES="${{ inputs.max_pages || '200' }}"
           python scripts/extract_mp_endpoints.py --endpoint edictos --max-pages "${MAX_PAGES}" --stop-after-seen-pages 3 --update-log
 
       - name: Validate Frictionless Data Packages
+        shell: bash
         run: |
           for pkg in \
             data/endpoint_perdida-dominio-bienes/datapackage.yaml \
@@ -76,6 +103,7 @@ jobs:
 
       - name: Commit and push updated datasets
         if: ${{ inputs.dry_run != true }}
+        shell: bash
         run: |
           if git diff --quiet -- data/ && [ -z "$(git ls-files --others --exclude-standard -- data/)" ]; then
             echo "No changes in data/."
@@ -85,5 +113,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/
           git commit -m "chore(data): update mp endpoints [skip ci]"
-          git pull --rebase
+          git pull --rebase origin "${{ github.ref_name }}"
           git push

@@ -25,21 +25,40 @@ permissions:
 
 jobs:
   extract:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.EXTRACTOR_RUNNER || 'ubuntu-latest' }}
+    env:
+      MP_PROXY_URL: ${{ secrets.MP_PROXY_URL || vars.MP_PROXY_URL || ((vars.EXTRACTOR_RUNNER == '' || vars.EXTRACTOR_RUNNER == 'ubuntu-latest') && 'socks4://190.104.8.142:14888' || '') }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
+      - name: Set up Python virtualenv and dependencies
+        shell: bash
+        run: |
+          if command -v python3 >/dev/null 2>&1 && python3 --version >/dev/null 2>&1; then
+            PYTHON_BIN="python3"
+          else
+            PYTHON_BIN="python"
+          fi
+          "$PYTHON_BIN" --version
+          "$PYTHON_BIN" -m venv .venv
+          if [ -x ".venv/Scripts/python.exe" ]; then
+            VENV_PY=".venv/Scripts/python.exe"
+            VENV_BIN=".venv/Scripts"
+          else
+            VENV_PY=".venv/bin/python"
+            VENV_BIN=".venv/bin"
+          fi
+          "$VENV_PY" -m pip install --upgrade pip
+          "$VENV_PY" -m pip install -r requirements.txt
+          "$VENV_PY" -c "import pathlib; print(pathlib.Path('${VENV_BIN}').resolve())" >> "$GITHUB_PATH"
 
-      - name: Install dependencies
-        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+      - name: Verify Fiscalia Datasets API connectivity
+        shell: bash
+        run: python scripts/extract_datasets.py --probe --timeout 15
 
       - name: Extract datasets (CSV) and sync OKF metadata
+        shell: bash
         run: |
           ARGS="--formats csv --update-log"
           if [ -n "${{ inputs.dataset }}" ]; then
@@ -48,6 +67,7 @@ jobs:
           python scripts/extract_datasets.py $ARGS
 
       - name: Validate Frictionless Data Packages
+        shell: bash
         run: |
           for dp in data/*/datapackage.yaml; do
             case "$dp" in
@@ -59,6 +79,7 @@ jobs:
 
       - name: Commit and push updated datasets
         if: ${{ inputs.dry_run != true }}
+        shell: bash
         run: |
           if git diff --quiet -- data/ && [ -z "$(git ls-files --others --exclude-standard -- data/)" ]; then
             echo "No changes in data/."

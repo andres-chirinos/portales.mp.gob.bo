@@ -377,3 +377,30 @@ def test_sync_okf_metadata_preserves_curated_keys_and_updates_log(tmp_path: Path
     assert result_2 is not None
     assert result_2["changed"] is False
     assert "## 2026-11-29" not in (dataset_dir / "log.md").read_text(encoding="utf-8")
+
+
+def test_probe_and_main_handle_connect_timeout(
+    monkeypatch: object, capsys: object, tmp_path: Path
+) -> None:
+    """Datasets probe and live run report geo-block hint on ConnectTimeout."""
+    import requests
+
+    monkeypatch.setenv("MP_PROXY_URL", "http://127.0.0.1:9999")
+    s = etl.build_session(retries=0)
+    assert s.proxies["https"] == "http://127.0.0.1:9999"
+
+    class _TimeoutSession:
+        def post(self, *args: object, **kwargs: object) -> object:
+            raise requests.exceptions.ConnectTimeout("datasets timeout")
+
+    monkeypatch.setattr(etl, "build_session", lambda **kwargs: _TimeoutSession())
+
+    rc_probe = etl.main(["--probe", "--timeout", "5"])
+    assert rc_probe == 1
+    out = json.loads(capsys.readouterr().out)
+    assert "Bolivia" in out["hint"]
+
+    rc_live = etl.main(["--data-root", str(tmp_path), "--timeout", "5"])
+    assert rc_live == 1
+    assert "[HINT]" in capsys.readouterr().err
+
