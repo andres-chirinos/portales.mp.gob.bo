@@ -34,7 +34,7 @@ temporal:
   timezone: America/La_Paz
 generated:
   by: process:extract_datasets
-  at: '2026-11-29T04:53:43Z'
+  at: '2026-12-20T17:20:27Z'
 freshness:
   cadence: P7D
 sources:
@@ -303,11 +303,11 @@ semantic_fields:
   aggregation_behavior: none
 lineage:
   version: 1.0.0
-  updated_at: '2026-11-29T04:53:43Z'
+  updated_at: '2026-12-20T17:20:27Z'
   transformations:
   - step: extract_datasets_portal
     tool: scripts/extract_datasets.py
-    hash: sha256:d51a51398e3b45d5df5c1b2aa36882a914fe15bdea9211c03fcf9d2816437618
+    hash: sha256:de9942be31013ecd15bbc477464bafc43a0a42e7dcccf9b8ed21185140e4d8eb
 ---
 
 # Casos Registrados 2025 — Ministerio Público

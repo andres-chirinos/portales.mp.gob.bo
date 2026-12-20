@@ -1,8 +1,9 @@
 profile: data-package
 name: delitos-de-genero-y-violencia-2025
 title: Delitos de Género y Violencia 2025
-description: Conjunto de datos anual sobre denuncias registradas en el Ministerio Público por
-  delitos de género, violencia y afectación a poblaciones vulnerables (gestión 2025).
+description: Conjunto de datos anual sobre denuncias registradas en el Ministerio
+  Público por delitos de género, violencia y afectación a poblaciones vulnerables
+  (gestión 2025).
 version: 1.0.0
 license: CC0-1.0
 keywords:
@@ -12,7 +13,8 @@ keywords:
 - ministerio-publico
 - bolivia
 sources:
-- title: Portal Datos Abiertos Ministerio Público — Delitos de Género y Violencia 2025
+- title: Portal Datos Abiertos Ministerio Público — Delitos de Género y Violencia
+    2025
   path: https://portales.mp.gob.bo/datasets/delitos-de-genero-y-violencia-2025
 spatial:
   country: BO
@@ -38,7 +40,7 @@ resources:
   bytes_count: 6698743
   hash: sha256:294a8e388aab4ec1fcfda108291af4ff749364bc0280456ea3d7ab0e12938bdb
   hash_sha256: sha256:294a8e388aab4ec1fcfda108291af4ff749364bc0280456ea3d7ab0e12938bdb
-  updated_at: '2026-11-29T04:53:43Z'
+  updated_at: '2026-12-20T17:20:27Z'
   x-policy: allow_all
   schema:
     missingValues:
@@ -47,8 +49,8 @@ resources:
     - name: hash
       type: string
       title: Hash del caso
-      description: Identificador alfanumérico anonimizado del caso (no necesariamente único
-        por desagregación de partes).
+      description: Identificador alfanumérico anonimizado del caso (no necesariamente
+        único por desagregación de partes).
       concept: concepts/identificador_caso.md
       rdfType: https://schema.org/identifier
       constraints:
@@ -60,30 +62,32 @@ resources:
       concept: concepts/delito.md
       rdfType: https://schema.org/category
       valueLabels:
-        Violencia Familiar o Doméstica, Art.272 Bis.: Violencia Familiar o Doméstica (Art. 272
-          Bis CP)
+        Violencia Familiar o Doméstica, Art.272 Bis.: Violencia Familiar o Doméstica
+          (Art. 272 Bis CP)
         Violación, Art.308: Violación (Art. 308 CP)
         Abuso sexual, Art.312 Mod.: Abuso Sexual (Art. 312 Mod. CP)
-        Violación de infante, niño, niña o adolescente, Art.308 bis: Violación de Infante, Niño,
-          Niña o Adolescente (Art. 308 Bis CP)
+        Violación de infante, niño, niña o adolescente, Art.308 bis: Violación de
+          Infante, Niño, Niña o Adolescente (Art. 308 Bis CP)
         Estupro, Art.309: Estupro (Art. 309 CP)
-        Trata de personas, Art. 281 Bis. Mod.: Trata de Personas (Art. 281 Bis Mod. CP)
-        Corrupción Niño niña Adolescente, Art.318: Corrupción de Niño, Niña o Adolescente (Art.
-          318 CP)
+        Trata de personas, Art. 281 Bis. Mod.: Trata de Personas (Art. 281 Bis Mod.
+          CP)
+        Corrupción Niño niña Adolescente, Art.318: Corrupción de Niño, Niña o Adolescente
+          (Art. 318 CP)
         Feminicidio, Art.252 bis: Feminicidio (Art. 252 Bis CP)
         Acoso Sexual, Art.312 quater: Acoso Sexual (Art. 312 Quáter CP)
-        Acoso Político contra Mujeres, Art.148 bis: Acoso Político contra Mujeres (Art. 148
-          Bis CP)
-        ? Contacto con niñas, niños o adolescentes con fines sexuales a través de Tecnologías
-          de la Información y Comunicación, Art. 312 Quinquies
+        Acoso Político contra Mujeres, Art.148 bis: Acoso Político contra Mujeres
+          (Art. 148 Bis CP)
+        ? Contacto con niñas, niños o adolescentes con fines sexuales a través de
+          Tecnologías de la Información y Comunicación, Art. 312 Quinquies
         : Contacto NNA con Fines Sexuales vía TIC (Art. 312 Quinquies CP)
-        Lesiones graves y leves, (Razón de Genero) Art.271: Lesiones Graves y Leves por Razón
-          de Género (Art. 271 CP)
+        Lesiones graves y leves, (Razón de Genero) Art.271: Lesiones Graves y Leves
+          por Razón de Género (Art. 271 CP)
         Exposición a contenido sexual a niñas, niños o adolescentes, Art. 318 Bis: Exposición
           a Contenido Sexual a NNA (Art. 318 Bis CP)
         Abuso sexual de niñas, niños o adolescentes por medios digitales, Art. 312 Sexies: Abuso
           Sexual NNA por Medios Digitales (Art. 312 Sexies CP)
-        Actos Sexuales Abusivos, Art.312 Bis.: Actos Sexuales Abusivos (Art. 312 Bis CP)
+        Actos Sexuales Abusivos, Art.312 Bis.: Actos Sexuales Abusivos (Art. 312 Bis
+          CP)
         Acoso Político, Art.238 p: Acoso Político (Art. 238 CP)
       value_mapping:
         Violencia Familiar o Doméstica, Art.272 Bis.: concepts/delito_violencia_familiar_domestica.md
@@ -96,8 +100,8 @@ resources:
         Feminicidio, Art.252 bis: concepts/delito_feminicidio_252_bis.md
         Acoso Sexual, Art.312 quater: concepts/delito_acoso_sexual_312_quater.md
         Acoso Político contra Mujeres, Art.148 bis: concepts/delito_acoso_politico_mujeres_148_bis.md
-        ? Contacto con niñas, niños o adolescentes con fines sexuales a través de Tecnologías
-          de la Información y Comunicación, Art. 312 Quinquies
+        ? Contacto con niñas, niños o adolescentes con fines sexuales a través de
+          Tecnologías de la Información y Comunicación, Art. 312 Quinquies
         : concepts/delito_contacto_nna_tic_312_quinquies.md
         Lesiones graves y leves, (Razón de Genero) Art.271: concepts/delito_lesiones_genero_271.md
         Exposición a contenido sexual a niñas, niños o adolescentes, Art. 318 Bis: concepts/delito_exposicion_sexual_nna_318_bis.md
@@ -117,18 +121,19 @@ resources:
         - Feminicidio, Art.252 bis
         - Acoso Sexual, Art.312 quater
         - Acoso Político contra Mujeres, Art.148 bis
-        - Contacto con niñas, niños o adolescentes con fines sexuales a través de Tecnologías
-          de la Información y Comunicación, Art. 312 Quinquies
+        - Contacto con niñas, niños o adolescentes con fines sexuales a través de
+          Tecnologías de la Información y Comunicación, Art. 312 Quinquies
         - Lesiones graves y leves, (Razón de Genero) Art.271
         - Exposición a contenido sexual a niñas, niños o adolescentes, Art. 318 Bis
-        - Abuso sexual de niñas, niños o adolescentes por medios digitales, Art. 312 Sexies
+        - Abuso sexual de niñas, niños o adolescentes por medios digitales, Art. 312
+          Sexies
         - Actos Sexuales Abusivos, Art.312 Bis.
         - Acoso Político, Art.238 p
     - name: hecho_gestion
       type: integer
       title: Año del hecho
-      description: Año de ocurrencia del hecho (contiene valores atípicos históricos o de digitación
-        en origen).
+      description: Año de ocurrencia del hecho (contiene valores atípicos históricos
+        o de digitación en origen).
       concept: concepts/tiempo_hecho.md
       rdfType: https://schema.org/Date
       constraints:
@@ -223,7 +228,8 @@ resources:
       type: datetime
       format: '%d-%m-%Y %H:%M:%S'
       title: Fecha y hora de la denuncia
-      description: Fecha y hora de registro formal de la denuncia en formato DD-MM-YYYY HH:MM:SS.
+      description: Fecha y hora de registro formal de la denuncia en formato DD-MM-YYYY
+        HH:MM:SS.
       concept: concepts/fecha_denuncia.md
       rdfType: https://schema.org/DateTime
       constraints:
@@ -248,8 +254,8 @@ resources:
     - name: agresor_edad
       type: integer
       title: Edad del agresor
-      description: Edad registrada de la persona agresora (puede incluir valores negativos o
-        atípicos en origen).
+      description: Edad registrada de la persona agresora (puede incluir valores negativos
+        o atípicos en origen).
       concept: concepts/agresor_demografia.md
       rdfType: https://schema.org/Number
       constraints:
@@ -312,8 +318,8 @@ resources:
     - name: victima_edad
       type: integer
       title: Edad de la víctima
-      description: Edad registrada de la víctima (puede incluir valores negativos o atípicos
-        en origen).
+      description: Edad registrada de la víctima (puede incluir valores negativos
+        o atípicos en origen).
       concept: concepts/victima_demografia.md
       rdfType: https://schema.org/Number
       constraints:
