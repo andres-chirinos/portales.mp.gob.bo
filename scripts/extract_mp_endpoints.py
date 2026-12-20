@@ -367,7 +367,7 @@ def run_probe(
     proxy: str | None = None,
 ) -> dict[str, Any]:
     """Probe live API page 1 without mutating repository files."""
-    session = core.build_session(proxy=proxy, retries=0)
+    session = core.build_session(proxy=proxy, retries=1)
     try:
         resp = session.post(
             cfg.api_url,

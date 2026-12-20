@@ -791,7 +791,7 @@ def run_probe(
     proxy: str | None = None,
 ) -> int:
     """Inspect live dataset list, details, and file sizes without mutating disk."""
-    session = build_session(proxy=proxy, retries=0)
+    session = build_session(proxy=proxy, retries=1)
     filters = normalize_filter_tokens(dataset_filter)
     try:
         datasets = fetch_dataset_list(session=session, timeout=timeout)

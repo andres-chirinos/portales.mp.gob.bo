@@ -551,7 +551,7 @@ def run_probe(
     proxy: str | None = None,
 ) -> int:
     """Probe live portal HTML, API page 1, and sample photo URL without mutating files."""
-    session = build_session(proxy=proxy, retries=0)
+    session = build_session(proxy=proxy, retries=1)
     report: dict[str, Any] = {}
 
     try:

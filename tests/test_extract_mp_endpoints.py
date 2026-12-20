@@ -448,8 +448,8 @@ def test_run_probe_and_main_handle_connect_timeout(
     assert "Bolivia" in err
 
 
-def test_extractor_workflows_parse_and_target_self_hosted() -> None:
-    """All extractor workflows are valid YAML targeting configurable self-hosted runner."""
+def test_extractor_workflows_parse_and_fallback_to_ubuntu() -> None:
+    """All extractor workflows are valid YAML defaulting to ubuntu-latest with EXTRACTOR_RUNNER override."""
     workflows_dir = REPO_ROOT / ".github" / "workflows"
     for name in (
         "extract_mp_endpoints.yml",
@@ -458,7 +458,8 @@ def test_extractor_workflows_parse_and_target_self_hosted() -> None:
     ):
         wf = yaml.safe_load((workflows_dir / name).read_text(encoding="utf-8"))
         job = wf["jobs"]["extract"]
-        assert "self-hosted" in job["runs-on"]
+        assert "vars.EXTRACTOR_RUNNER" in job["runs-on"]
+        assert "ubuntu-latest" in job["runs-on"]
         assert "MP_PROXY_URL" in job["env"]
         assert "concurrency" in wf
 

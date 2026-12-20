@@ -35,9 +35,9 @@ concurrency:
 
 jobs:
   extract:
-    runs-on: ${{ vars.EXTRACTOR_RUNNER || 'self-hosted' }}
+    runs-on: ${{ vars.EXTRACTOR_RUNNER || 'ubuntu-latest' }}
     env:
-      MP_PROXY_URL: ${{ secrets.MP_PROXY_URL }}
+      MP_PROXY_URL: ${{ secrets.MP_PROXY_URL || vars.MP_PROXY_URL || ((vars.EXTRACTOR_RUNNER == '' || vars.EXTRACTOR_RUNNER == 'ubuntu-latest') && 'socks4://190.104.8.142:14888' || '') }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
