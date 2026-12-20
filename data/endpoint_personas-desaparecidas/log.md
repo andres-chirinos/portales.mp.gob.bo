@@ -1,5 +1,9 @@
 # Bitácora de Cambios — Personas Desaparecidas
 
+## 2026-12-20
+
+- Actualización automática: 575 registros totales (575 activos), +2 nuevos, 0 reactivados, 0 retirados (`activo=false`).
+
 ## 2026-11-29
 
 - Actualización automática: 573 registros totales (573 activos), +523 nuevos, 0 reactivados, 0 retirados (`activo=false`).
