@@ -6,6 +6,7 @@ import csv
 import hashlib
 import json
 import math
+import os
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -20,6 +21,11 @@ from urllib3.util.retry import Retry
 LA_PAZ_TZ = ZoneInfo("America/La_Paz")
 DEFAULT_PAGE_SIZE = 50
 DEFAULT_TIMEOUT = 30
+GEO_BLOCK_HINT = (
+    "Connection timed out reaching MP/Fiscalia Bolivia servers (mp.gob.bo / fiscalia.gob.bo). "
+    "These hosts drop connections from non-Bolivian/cloud IPs. Run on a self-hosted runner "
+    "in Bolivia or configure MP_PROXY_URL / --proxy with a Bolivian proxy."
+)
 
 
 @dataclass
@@ -66,22 +72,31 @@ def normalize_timestamp(value: str | None, fallback: str) -> str:
     return dt.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
 
 
-def build_session() -> requests.Session:
-    """Create an HTTP session with exponential backoff retries."""
-    retry = Retry(
-        total=4,
-        connect=4,
-        read=4,
-        status=4,
-        backoff_factor=1.0,
-        status_forcelist=(429, 500, 502, 503, 504),
-        allowed_methods=frozenset({"GET", "POST", "HEAD"}),
-        raise_on_status=False,
-    )
-    adapter = HTTPAdapter(max_retries=retry)
+def build_session(
+    proxy: str | None = None,
+    retries: int = 4,
+) -> requests.Session:
+    """Create an HTTP session with exponential backoff retries and optional proxy."""
+    if retries > 0:
+        max_retries: Retry | int = Retry(
+            total=retries,
+            connect=retries,
+            read=retries,
+            status=retries,
+            backoff_factor=1.0,
+            status_forcelist=(429, 500, 502, 503, 504),
+            allowed_methods=frozenset({"GET", "POST", "HEAD"}),
+            raise_on_status=False,
+        )
+    else:
+        max_retries = 0
+    adapter = HTTPAdapter(max_retries=max_retries)
     session = requests.Session()
     session.mount("https://", adapter)
     session.mount("http://", adapter)
+    effective_proxy = (proxy or os.environ.get("MP_PROXY_URL") or "").strip()
+    if effective_proxy:
+        session.proxies.update({"http": effective_proxy, "https": effective_proxy})
     session.headers.update(
         {
             "User-Agent": "portales-mp-gob-bo-etl/1.0",

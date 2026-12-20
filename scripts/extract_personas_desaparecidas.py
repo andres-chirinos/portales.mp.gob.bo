@@ -7,6 +7,7 @@ import csv
 import hashlib
 import json
 import math
+import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -26,6 +27,11 @@ LA_PAZ_TZ = ZoneInfo("America/La_Paz")
 DEFAULT_PAGE_SIZE = 50
 DEFAULT_MAX_PAGES = 200
 DEFAULT_TIMEOUT = 30
+GEO_BLOCK_HINT = (
+    "Connection timed out reaching MP/Fiscalia Bolivia servers (mp.gob.bo / fiscalia.gob.bo). "
+    "These hosts drop connections from non-Bolivian/cloud IPs. Run on a self-hosted runner "
+    "in Bolivia or configure MP_PROXY_URL / --proxy with a Bolivian proxy."
+)
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DATA_DIR = REPO_ROOT / "data" / "endpoint_personas-desaparecidas"
@@ -80,22 +86,31 @@ def normalize_timestamp(value: str | None, fallback: str) -> str:
     return dt.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
 
 
-def build_session() -> requests.Session:
-    """Create an HTTP session with exponential backoff retries."""
-    retry = Retry(
-        total=4,
-        connect=4,
-        read=4,
-        status=4,
-        backoff_factor=1.0,
-        status_forcelist=(429, 500, 502, 503, 504),
-        allowed_methods=frozenset({"GET", "POST", "HEAD"}),
-        raise_on_status=False,
-    )
-    adapter = HTTPAdapter(max_retries=retry)
+def build_session(
+    proxy: str | None = None,
+    retries: int = 4,
+) -> requests.Session:
+    """Create an HTTP session with exponential backoff retries and optional proxy."""
+    if retries > 0:
+        max_retries: Retry | int = Retry(
+            total=retries,
+            connect=retries,
+            read=retries,
+            status=retries,
+            backoff_factor=1.0,
+            status_forcelist=(429, 500, 502, 503, 504),
+            allowed_methods=frozenset({"GET", "POST", "HEAD"}),
+            raise_on_status=False,
+        )
+    else:
+        max_retries = 0
+    adapter = HTTPAdapter(max_retries=max_retries)
     session = requests.Session()
     session.mount("https://", adapter)
     session.mount("http://", adapter)
+    effective_proxy = (proxy or os.environ.get("MP_PROXY_URL") or "").strip()
+    if effective_proxy:
+        session.proxies.update({"http": effective_proxy, "https": effective_proxy})
     session.headers.update(
         {
             "User-Agent": "portales-mp-gob-bo-etl/1.0",
@@ -531,9 +546,12 @@ def sync_okf_metadata(
                 _prepend_log_entry(log_path, f"## {date_str}", summary)
 
 
-def run_probe(timeout: int = DEFAULT_TIMEOUT) -> int:
+def run_probe(
+    timeout: int = 10,
+    proxy: str | None = None,
+) -> int:
     """Probe live portal HTML, API page 1, and sample photo URL without mutating files."""
-    session = build_session()
+    session = build_session(proxy=proxy, retries=0)
     report: dict[str, Any] = {}
 
     try:
@@ -544,6 +562,8 @@ def run_probe(timeout: int = DEFAULT_TIMEOUT) -> int:
             "content_type": portal_resp.headers.get("Content-Type"),
             "bytes": len(portal_resp.content),
         }
+    except requests.exceptions.ConnectTimeout as exc:
+        report["portal"] = {"url": PORTAL_URL, "error": str(exc), "hint": GEO_BLOCK_HINT}
     except requests.RequestException as exc:
         report["portal"] = {"url": PORTAL_URL, "error": str(exc)}
 
@@ -567,6 +587,8 @@ def run_probe(timeout: int = DEFAULT_TIMEOUT) -> int:
             "page_1_count": len(data),
             "sample_keys": sorted(data[0].keys()) if data else [],
         }
+    except requests.exceptions.ConnectTimeout as exc:
+        report["api"] = {"url": API_URL, "error": str(exc), "hint": GEO_BLOCK_HINT}
     except (requests.RequestException, ValueError) as exc:
         report["api"] = {"url": API_URL, "error": str(exc)}
 
@@ -627,6 +649,18 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Safety cap on number of API pages fetched (default: 200).",
     )
     parser.add_argument(
+        "--timeout",
+        type=int,
+        default=None,
+        help="HTTP timeout in seconds (default: 30 for extraction, 10 for --probe).",
+    )
+    parser.add_argument(
+        "--proxy",
+        type=str,
+        default=None,
+        help="Optional HTTP/HTTPS/SOCKS5 proxy URL (overrides MP_PROXY_URL).",
+    )
+    parser.add_argument(
         "--no-sync-metadata",
         action="store_true",
         help="Skip updating datapackage.yaml, datapackage.json, and index.md stats.",
@@ -645,7 +679,8 @@ def main(argv: list[str] | None = None) -> int:
     data_dir: Path = args.data_dir
 
     if args.probe:
-        return run_probe()
+        probe_timeout = args.timeout if args.timeout is not None else 10
+        return run_probe(timeout=probe_timeout, proxy=args.proxy)
 
     run_ts = utc_now_iso()
 
@@ -670,12 +705,18 @@ def main(argv: list[str] | None = None) -> int:
             preserve_existing_last_seen=True,
         )
     else:
-        session = build_session()
-        fetched_items, raw_pages = fetch_all_pages(
-            session=session,
-            page_size=args.page_size,
-            max_pages=args.max_pages,
-        )
+        session = build_session(proxy=args.proxy)
+        effective_timeout = args.timeout if args.timeout is not None else DEFAULT_TIMEOUT
+        try:
+            fetched_items, raw_pages = fetch_all_pages(
+                session=session,
+                page_size=args.page_size,
+                max_pages=args.max_pages,
+                timeout=effective_timeout,
+            )
+        except requests.exceptions.ConnectTimeout as exc:
+            print(f"[ERROR] {exc}\n[HINT] {GEO_BLOCK_HINT}", file=sys.stderr)
+            return 1
         rows, change_stats = merge_records(
             fetched_items,
             prev_by_id,

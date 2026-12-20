@@ -358,3 +358,33 @@ def test_sync_okf_metadata_preserves_curated_keys_and_body(tmp_path: Path) -> No
     assert log_out.startswith("## 2026-11-28\n")
     assert "## 2026-03-27" in log_out
     assert json_path.exists()
+
+
+def test_probe_and_main_handle_connect_timeout(
+    monkeypatch: object, capsys: object, tmp_path: Path
+) -> None:
+    """Personas desaparecidas probe and live run report geo-block hint on ConnectTimeout."""
+    import requests
+
+    monkeypatch.setenv("MP_PROXY_URL", "http://127.0.0.1:8888")
+    s = etl.build_session(retries=0)
+    assert s.proxies["https"] == "http://127.0.0.1:8888"
+
+    class _TimeoutSession:
+        def get(self, *args: object, **kwargs: object) -> object:
+            raise requests.exceptions.ConnectTimeout("portal timeout")
+
+        def post(self, *args: object, **kwargs: object) -> object:
+            raise requests.exceptions.ConnectTimeout("api timeout")
+
+    monkeypatch.setattr(etl, "build_session", lambda **kwargs: _TimeoutSession())
+
+    rc_probe = etl.main(["--probe", "--timeout", "5"])
+    assert rc_probe == 1
+    out = json.loads(capsys.readouterr().out)
+    assert "Bolivia" in out["api"]["hint"]
+
+    rc_live = etl.main(["--data-dir", str(tmp_path), "--timeout", "5"])
+    assert rc_live == 1
+    assert "[HINT]" in capsys.readouterr().err
+

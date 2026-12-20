@@ -11,6 +11,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable
 
+import requests
+
 if __package__ is None or __package__ == "":
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -359,9 +361,13 @@ def load_existing_rows(
     return rows_by_pk
 
 
-def run_probe(cfg: EndpointConfig, timeout: int = core.DEFAULT_TIMEOUT) -> dict[str, Any]:
+def run_probe(
+    cfg: EndpointConfig,
+    timeout: int = 10,
+    proxy: str | None = None,
+) -> dict[str, Any]:
     """Probe live API page 1 without mutating repository files."""
-    session = core.build_session()
+    session = core.build_session(proxy=proxy, retries=0)
     try:
         resp = session.post(
             cfg.api_url,
@@ -379,6 +385,13 @@ def run_probe(cfg: EndpointConfig, timeout: int = core.DEFAULT_TIMEOUT) -> dict[
             "pagination": resp_block.get("pagination"),
             "page_1_count": len(data),
             "sample_keys": sorted(data[0].keys()) if data and isinstance(data[0], dict) else [],
+        }
+    except requests.exceptions.ConnectTimeout as exc:
+        return {
+            "endpoint": cfg.slug,
+            "url": cfg.api_url,
+            "error": str(exc),
+            "hint": core.GEO_BLOCK_HINT,
         }
     except (requests.RequestException, ValueError) as exc:
         return {"endpoint": cfg.slug, "url": cfg.api_url, "error": str(exc)}
@@ -431,7 +444,7 @@ def process_endpoint(
             deactivate_missing=True,
         )
     else:
-        session = core.build_session()
+        session = core.build_session(proxy=getattr(args, "proxy", None))
         max_pages = args.max_pages if args.max_pages is not None else cfg.default_max_pages
         checkpoint_path = args.checkpoint
         if checkpoint_path is not None and args.endpoint == "all":
@@ -443,6 +456,11 @@ def process_endpoint(
             page_size=args.page_size,
             max_pages=max_pages,
             start_page=args.start_page,
+            timeout=(
+                args.timeout
+                if getattr(args, "timeout", None) is not None
+                else core.DEFAULT_TIMEOUT
+            ),
             known_pks=set(prev_by_pk.keys()) if prev_by_pk else None,
             stop_after_seen_pages=args.stop_after_seen_pages,
             checkpoint_file=checkpoint_path,
@@ -606,6 +624,18 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Checkpoint JSON path (or directory when --endpoint all) for resumable pagination.",
     )
     parser.add_argument(
+        "--timeout",
+        type=int,
+        default=None,
+        help="HTTP timeout in seconds (default: 30 for extraction, 10 for --probe).",
+    )
+    parser.add_argument(
+        "--proxy",
+        type=str,
+        default=None,
+        help="Optional HTTP/HTTPS/SOCKS5 proxy URL (overrides MP_PROXY_URL).",
+    )
+    parser.add_argument(
         "--with-json",
         action="store_true",
         help="Also write monolithic *.json output for endpoints that default to CSV-only.",
@@ -638,7 +668,10 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     if args.probe:
-        probe_reports = [run_probe(cfg) for cfg in targets]
+        probe_timeout = args.timeout if args.timeout is not None else 10
+        probe_reports = [
+            run_probe(cfg, timeout=probe_timeout, proxy=args.proxy) for cfg in targets
+        ]
         print(json.dumps(probe_reports, ensure_ascii=False, indent=2))
         return 0 if all("error" not in r for r in probe_reports) else 1
 
@@ -653,7 +686,14 @@ def main(argv: list[str] | None = None) -> int:
             )
         else:
             target_dir = DATA_ROOT / cfg.folder_name
-        reports.append(process_endpoint(cfg, target_dir, args, run_ts))
+        try:
+            reports.append(process_endpoint(cfg, target_dir, args, run_ts))
+        except requests.exceptions.ConnectTimeout as exc:
+            print(
+                f"[ERROR] Endpoint '{cfg.slug}': {exc}\n[HINT] {core.GEO_BLOCK_HINT}",
+                file=sys.stderr,
+            )
+            return 1
 
     print(
         json.dumps(
