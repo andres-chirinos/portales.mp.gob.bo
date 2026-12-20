@@ -33,7 +33,7 @@ temporal:
   timezone: America/La_Paz
 generated:
   by: process:extract_personas_desaparecidas
-  at: '2026-11-29T04:51:11Z'
+  at: '2026-12-20T17:00:18Z'
 freshness:
   cadence: P1D
 sources:
@@ -131,11 +131,11 @@ semantic_fields:
   aggregation_behavior: none
 lineage:
   version: 1.0.0
-  updated_at: '2026-11-29T04:51:11Z'
+  updated_at: '2026-12-20T17:00:18Z'
   transformations:
   - step: extract_api
     tool: scripts/extract_personas_desaparecidas.py
-    hash: sha256:389000c6c3a0ffb48f39091eddb14288f5891010d2d0d1784bf07d551e19f560
+    hash: sha256:192959cda4c61c75b008e84cac8ff5ff84401f7b7120849f2adeef48b54b580c
 ---
 
 # Personas Desaparecidas — Ministerio Público
