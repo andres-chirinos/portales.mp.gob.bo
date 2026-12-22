@@ -33,7 +33,7 @@ temporal:
   timezone: America/La_Paz
 generated:
   by: process:extract_personas_desaparecidas
-  at: '2026-12-21T19:39:57Z'
+  at: '2026-12-22T17:23:11Z'
 freshness:
   cadence: P1D
 sources:
@@ -131,7 +131,7 @@ semantic_fields:
   aggregation_behavior: none
 lineage:
   version: 1.0.0
-  updated_at: '2026-12-21T19:39:57Z'
+  updated_at: '2026-12-22T17:23:11Z'
   transformations:
   - step: extract_api
     tool: scripts/extract_personas_desaparecidas.py
