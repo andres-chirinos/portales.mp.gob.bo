@@ -24,7 +24,7 @@ temporal:
 quality:
   status: curated
   completeness: 0.9322
-  row_count: 34094
+  row_count: 34097
 resources:
 - name: personas_rebeldia_csv
   title: Personas en Rebeldía (CSV)
@@ -33,11 +33,11 @@ resources:
   format: csv
   mediatype: text/csv
   encoding: utf-8
-  bytes: 5912895
-  bytes_count: 5912895
-  hash: sha256:045ae06e7f783127b0ded54290679c67197fa9d4726570c64553bb7f87c8a408
-  hash_sha256: sha256:045ae06e7f783127b0ded54290679c67197fa9d4726570c64553bb7f87c8a408
-  updated_at: '2026-12-23T17:48:50Z'
+  bytes: 5913423
+  bytes_count: 5913423
+  hash: sha256:324f0addb7c562dcac322b3b84cb4adf1eb88d9ee51e6e77cff7292e688d82ab
+  hash_sha256: sha256:324f0addb7c562dcac322b3b84cb4adf1eb88d9ee51e6e77cff7292e688d82ab
+  updated_at: '2026-12-24T17:38:16Z'
   x-policy: allow_all
   schema:
     missingValues:
