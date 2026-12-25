@@ -32,7 +32,7 @@ temporal:
   timezone: America/La_Paz
 generated:
   by: process:extract_mp_endpoints
-  at: '2026-12-24T17:38:16Z'
+  at: '2026-12-25T17:36:41Z'
 freshness:
   cadence: P1D
 sources:
@@ -107,7 +107,7 @@ semantic_fields:
   aggregation_behavior: none
 lineage:
   version: 1.0.0
-  updated_at: '2026-12-24T17:38:16Z'
+  updated_at: '2026-12-25T17:36:41Z'
   transformations:
   - step: extract_api
     tool: scripts/extract_mp_endpoints.py
