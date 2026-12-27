@@ -29,7 +29,7 @@
   "quality": {
     "status": "curated",
     "completeness": 0.9322,
-    "row_count": 34101
+    "row_count": 34106
   },
   "resources": [
     {
@@ -40,11 +40,11 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 5914096,
-      "bytes_count": 5914096,
-      "hash": "sha256:b6fb4b00c535b2aeafab013dcd1fd47f5e13332dcfe3ce845186b402ea6bdeda",
-      "hash_sha256": "sha256:b6fb4b00c535b2aeafab013dcd1fd47f5e13332dcfe3ce845186b402ea6bdeda",
-      "updated_at": "2026-12-26T16:49:32Z",
+      "bytes": 5914942,
+      "bytes_count": 5914942,
+      "hash": "sha256:e0d65bc91ee89b7d3c94a4f9829a6c6fb8bad5761f91b505c2c1b405f33da2cc",
+      "hash_sha256": "sha256:e0d65bc91ee89b7d3c94a4f9829a6c6fb8bad5761f91b505c2c1b405f33da2cc",
+      "updated_at": "2026-12-27T17:19:53Z",
       "x-policy": "allow_all",
       "schema": {
         "missingValues": [
