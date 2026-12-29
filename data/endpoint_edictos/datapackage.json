@@ -29,7 +29,7 @@
   "quality": {
     "status": "curated",
     "completeness": 1.0,
-    "row_count": 5993
+    "row_count": 6284
   },
   "resources": [
     {
@@ -44,7 +44,7 @@
       "bytes_count": 20226,
       "hash": "sha256:d01cad55883871d93739572a1f8ec29c34276766550a738b8fbf4df7b58c3892",
       "hash_sha256": "sha256:d01cad55883871d93739572a1f8ec29c34276766550a738b8fbf4df7b58c3892",
-      "updated_at": "2026-12-28T21:33:47Z",
+      "updated_at": "2026-12-29T18:51:20Z",
       "x-policy": "allow_all",
       "schema": {
         "missingValues": [
@@ -320,7 +320,7 @@
       "bytes_count": 418396,
       "hash": "sha256:0842115886140dc4e849aaf379e94ab6ca13309cff7aad791ef54221ddca8084",
       "hash_sha256": "sha256:0842115886140dc4e849aaf379e94ab6ca13309cff7aad791ef54221ddca8084",
-      "updated_at": "2026-12-28T21:33:47Z",
+      "updated_at": "2026-12-29T18:51:20Z",
       "x-policy": "allow_all",
       "schema": {
         "missingValues": [
@@ -592,11 +592,11 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 1559710,
-      "bytes_count": 1559710,
-      "hash": "sha256:9857cf6720c1d99b9e0a0ed730ffe2a3afcb715ba6051920b7fb83c773b32f0d",
-      "hash_sha256": "sha256:9857cf6720c1d99b9e0a0ed730ffe2a3afcb715ba6051920b7fb83c773b32f0d",
-      "updated_at": "2026-12-28T21:33:47Z",
+      "bytes": 1654922,
+      "bytes_count": 1654922,
+      "hash": "sha256:a1e1c6a771d241c9a84a474fb3c3e71d7ed5235406e7690700c1b7a9d9f542d4",
+      "hash_sha256": "sha256:a1e1c6a771d241c9a84a474fb3c3e71d7ed5235406e7690700c1b7a9d9f542d4",
+      "updated_at": "2026-12-29T18:51:20Z",
       "x-policy": "allow_all",
       "schema": {
         "missingValues": [
