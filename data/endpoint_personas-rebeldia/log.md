@@ -1,5 +1,9 @@
 # Bitácora de Cambios — Personas en Rebeldía (API)
 
+## 2026-12-30
+
+- Actualización automática: 34159 registros totales (30777 activos), +19 nuevos, 0 reactivados, 21 retirados (`activo=false`).
+
 ## 2026-12-29
 
 - Actualización automática: 34140 registros totales (30779 activos), +10 nuevos, 0 reactivados, 11 retirados (`activo=false`).
