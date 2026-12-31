@@ -24,7 +24,7 @@ temporal:
 quality:
   status: curated
   completeness: 1.0
-  row_count: 6588
+  row_count: 7075
 resources:
 - name: edictos_2026_03_csv
   title: Edictos 2026-03 (CSV)
@@ -37,7 +37,7 @@ resources:
   bytes_count: 20226
   hash: sha256:d01cad55883871d93739572a1f8ec29c34276766550a738b8fbf4df7b58c3892
   hash_sha256: sha256:d01cad55883871d93739572a1f8ec29c34276766550a738b8fbf4df7b58c3892
-  updated_at: '2026-12-30T18:28:58Z'
+  updated_at: '2026-12-31T18:43:06Z'
   x-policy: allow_all
   schema:
     missingValues:
@@ -247,7 +247,7 @@ resources:
   bytes_count: 418396
   hash: sha256:0842115886140dc4e849aaf379e94ab6ca13309cff7aad791ef54221ddca8084
   hash_sha256: sha256:0842115886140dc4e849aaf379e94ab6ca13309cff7aad791ef54221ddca8084
-  updated_at: '2026-12-30T18:28:58Z'
+  updated_at: '2026-12-31T18:43:06Z'
   x-policy: allow_all
   schema:
     missingValues:
@@ -453,11 +453,11 @@ resources:
   format: csv
   mediatype: text/csv
   encoding: utf-8
-  bytes: 1753059
-  bytes_count: 1753059
-  hash: sha256:1f96aa6754998627cb9cea10bd8144f5cbbb90f2032504842210b997d5aa8739
-  hash_sha256: sha256:1f96aa6754998627cb9cea10bd8144f5cbbb90f2032504842210b997d5aa8739
-  updated_at: '2026-12-30T18:28:58Z'
+  bytes: 1913455
+  bytes_count: 1913455
+  hash: sha256:1d54456341a64eca0ccb5b100a8dd4d0d3765686f67843a706d4dcec77eb51ff
+  hash_sha256: sha256:1d54456341a64eca0ccb5b100a8dd4d0d3765686f67843a706d4dcec77eb51ff
+  updated_at: '2026-12-31T18:43:06Z'
   x-policy: allow_all
   schema:
     missingValues:

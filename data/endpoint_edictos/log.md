@@ -1,5 +1,9 @@
 # Bitácora de Cambios — Edictos del Ministerio Público
 
+## 2026-12-31
+
+- Actualización automática: 7075 registros totales (7075 activos), +487 nuevos, 0 reactivados, 0 retirados (`activo=false`).
+
 ## 2026-12-30
 
 - Actualización automática: 6588 registros totales (6588 activos), +304 nuevos, 0 reactivados, 0 retirados (`activo=false`).
